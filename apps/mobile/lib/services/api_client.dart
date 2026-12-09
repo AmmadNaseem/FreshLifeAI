@@ -1,0 +1,127 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+
+import '../models/assessment.dart';
+
+class ApiFailure implements Exception {
+  final String message;
+  const ApiFailure(this.message);
+  @override
+  String toString() => message;
+}
+
+class ApiClient {
+  static const defaultBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8000',
+  );
+  final http.Client _client;
+  final Duration timeout;
+  String _baseUrl;
+
+  ApiClient({
+    http.Client? client,
+    String baseUrl = defaultBaseUrl,
+    this.timeout = const Duration(seconds: 90),
+  }) : _client = client ?? http.Client(),
+       _baseUrl = normalizeUrl(baseUrl);
+
+  String get baseUrl => _baseUrl;
+  void setBaseUrl(String value) => _baseUrl = normalizeUrl(value);
+
+  static String normalizeUrl(String value) {
+    final uri = Uri.tryParse(value.trim());
+    if (uri == null ||
+        !{'http', 'https'}.contains(uri.scheme) ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        uri.hasQuery ||
+        uri.hasFragment ||
+        (uri.path.isNotEmpty && uri.path != '/')) {
+      throw const ApiFailure(
+        'Enter a server address such as http://192.168.1.7:8000, without /api or credentials.',
+      );
+    }
+    return uri.replace(path: '').toString();
+  }
+
+  Future<T> _connected<T>(Future<T> Function() operation) async {
+    try {
+      return await operation().timeout(timeout);
+    } on TimeoutException {
+      throw ApiFailure(
+        'The request to $baseUrl timed out. Check that the API is running and the device can reach it.',
+      );
+    } on http.ClientException {
+      throw ApiFailure(
+        'Cannot reach $baseUrl. For USB use 127.0.0.1 with adb reverse; for Wi-Fi use your computer’s LAN address. Check Server connection.',
+      );
+    }
+  }
+
+  Map<String, dynamic> _decode(http.Response response) {
+    Object? body;
+    try {
+      body = jsonDecode(response.body);
+    } on FormatException {
+      throw ApiFailure(
+        'The server returned an unreadable response (HTTP ${response.statusCode}). Check the server address.',
+      );
+    }
+    if (body is! Map<String, dynamic>) {
+      throw const ApiFailure(
+        'The server returned an unexpected response. Check the server address.',
+      );
+    }
+    if (response.statusCode != 200) {
+      throw ApiFailure(
+        body['detail'] is String
+            ? body['detail'] as String
+            : 'The image could not be processed (HTTP ${response.statusCode}). Please try another photo.',
+      );
+    }
+    return body;
+  }
+
+  Future<Map<String, dynamic>> health() => _connected(() async {
+    final response = await _client.get(Uri.parse('$baseUrl/api/v1/health'));
+    final result = _decode(response);
+    if (result['status'] != 'ok' || result['model_ready'] is! bool) {
+      throw const ApiFailure('This address is not a compatible FreshLife API.');
+    }
+    return result;
+  });
+
+  Future<Map<String, dynamic>> _upload(
+    String endpoint,
+    Map<String, XFile> files,
+  ) => _connected(() async {
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$baseUrl/api/v1/$endpoint'),
+    );
+    for (final entry in files.entries) {
+      final bytes = await entry.value.readAsBytes();
+      if (bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
+        throw const ApiFailure('Choose a nonempty image under 10 MB.');
+      }
+      request.files.add(
+        http.MultipartFile.fromBytes(
+          entry.key,
+          bytes,
+          filename: entry.value.name,
+        ),
+      );
+    }
+    return _decode(await http.Response.fromStream(await _client.send(request)));
+  });
+
+  Future<Assessment> assess(XFile image) async =>
+      Assessment(await _upload('assessments', {'file': image}));
+  Future<Map<String, dynamic>> compare(XFile first, XFile second) =>
+      _upload('comparisons', {'first': first, 'second': second});
+  void close() => _client.close();
+}

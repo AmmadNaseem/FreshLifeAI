@@ -1,0 +1,48 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR EXPLORATION / SAVED LOCALLY</span>
+    <h1>A history of fresh perspectives.</h1>
+    <p>Your latest 30 reports live only in this browser. Photos are not retained.</p>
+  </div>
+  <button
+    type="button"
+    class="btn btn-outline"
+    [disabled]="!history.reports().length"
+    (click)="history.clear()"
+  >
+    Clear local history
+  </button>
+</div>
+@if (history.storageError()) {
+  <div class="alert" role="alert">{{ history.storageError() }}</div>
+}
+<section class="panel">
+  <div class="section-heading">
+    <h2>Assessment timeline</h2>
+    <span class="tag">{{ history.reports().length }} assessments</span>
+  </div>
+  @for (report of history.reports(); track report.id) {
+    <a class="timeline-row" [routerLink]="'/workspace/reports/' + report.id"
+      ><span class="timeline-node"><fl-icon name="leaf" /></span>
+      <div>
+        <strong>{{ report.prediction?.produce ?? 'Image quality assessment' }}</strong>
+        <p>
+          {{ report.prediction?.freshness ?? 'No prediction' }} ·
+          {{ report.created_at | date: 'medium' }}
+        </p>
+      </div>
+      <span class="status-pill" [class.verified]="report.status === 'verified'">{{
+        report.status.replace('_', ' ')
+      }}</span><fl-icon name="arrow" [size]="18"
+    /></a>
+  } @empty {
+    <div class="empty-state">
+      <fl-icon name="history" [size]="44" />
+      <h2>Your fresh start.</h2>
+      <p>Every informed choice starts with a closer look.</p>
+      <a class="btn btn-primary" routerLink="/workspace/analyze"
+        >Make your first discovery <fl-icon name="arrow"
+      /></a>
+    </div>
+  }
+</section>

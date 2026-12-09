@@ -1,0 +1,104 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR FRESH PERSPECTIVE</span>
+    <h1>A little insight. A fresher everyday.</h1>
+    <p>Your produce intelligence workspace, all in one place.</p>
+  </div>
+  <span class="tag"><fl-icon name="spark" [size]="14" /> Adaptive vision</span>
+</div>
+<section class="dashboard-hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div>
+    <span class="eyebrow">SEE BEYOND THE SURFACE</span>
+    <h2>Good food deserves<br />a closer look.</h2>
+    <p>Understand what you pick. Make more of what you keep.</p>
+    <a class="btn btn-lime" routerLink="/workspace/analyze"
+      >Start an analysis <fl-icon name="arrow"
+    /></a>
+  </div>
+  <div class="dashboard-orb">
+    <div class="orb-ring"></div>
+    <fl-icon name="leaf" [size]="90" /><span class="orb-label">FRESHLIFE VISION ENGINE</span>
+  </div>
+</section>
+<div class="stats-grid">
+  <article class="stat-card">
+    <span>LOCAL ASSESSMENTS</span><strong>{{ history.reports().length | number }}</strong
+    ><small>Saved in this browser</small>
+  </article>
+  <article class="stat-card">
+    <span>VERIFIED REPORTS</span
+    ><strong>{{ verified() | number }}<i class="stat-spark">↗</i></strong
+    ><small>Passed configured reliability checks</small>
+  </article>
+  <article class="stat-card">
+    <span>SUPPORTED PRODUCE</span><strong>08<span class="stat-unit">categories</span></strong
+    ><small>Fruit & vegetable recognition</small>
+  </article>
+  <article class="stat-card">
+    <span>ACTIVE FEATURE ENGINE</span
+    ><strong class="stat-mode">{{ system.health()?.feature_mode ?? 'Connecting' }}</strong
+    ><small>{{
+      system.health()?.model_ready ? 'Trained model available' : 'Waiting for a model-ready API'
+    }}</small>
+  </article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR NEXT STEP</span>
+        <h2>Make a fresh discovery.</h2>
+      </div>
+    </div>
+    <div class="action-grid">
+      <a class="action-card" routerLink="/workspace/analyze"
+        ><span class="action-icon"><fl-icon name="scan" [size]="25" /></span>
+        <h3>Analyze produce</h3>
+        <p>One photo. A clearer understanding of visible quality.</p>
+        <span class="text-link">Start scanning <fl-icon name="arrow" [size]="16" /></span></a
+      ><a class="action-card" routerLink="/workspace/compare"
+        ><span class="action-icon amber"><fl-icon name="compare" [size]="25" /></span>
+        <h3>Compare side by side</h3>
+        <p>Two similar items. A more informed freshness choice.</p>
+        <span class="text-link">Compare produce <fl-icon name="arrow" [size]="16" /></span
+      ></a>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="section-heading">
+      <h2>Recent activity</h2>
+      <a class="text-link" routerLink="/workspace/history">View all ↗</a>
+    </div>
+    @for (report of history.reports().slice(0, 3); track report.id) {
+      <a class="activity-row" [routerLink]="'/workspace/reports/' + report.id"
+        ><span class="activity-icon"><fl-icon name="leaf" /></span>
+        <div>
+          <strong>{{ report.prediction?.produce ?? 'Image assessment' }}</strong><small>{{
+            report.created_at | date: 'MMM d, h:mm a'
+          }}</small>
+        </div>
+        <span class="status-pill" [class.verified]="report.status === 'verified'">{{
+          report.status.replace('_', ' ')
+        }}</span></a
+      >
+    } @empty {
+      <div class="empty-state compact">
+        <fl-icon name="history" [size]="34" />
+        <h3>Your fresh start.</h3>
+        <p>Your assessments will appear here.</p>
+      </div>
+    }
+  </section>
+</div>
+<div class="insight-banner">
+  <fl-icon name="shield" />
+  <div>
+    <strong>Your confidence matters.</strong>
+    <p>
+      Unclear image or uncertain prediction? FreshLife asks for another look, instead of overstating
+      the result.
+    </p>
+  </div>
+  <a class="text-link" routerLink="/workspace/analyze">Take a closer look ↗</a>
+</div>

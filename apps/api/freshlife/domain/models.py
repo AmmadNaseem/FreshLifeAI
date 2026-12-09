@@ -1,0 +1,61 @@
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class ImageQuality(BaseModel):
+    blur_score: float
+    brightness: float
+    noise: float
+    acceptable: bool
+    issues: list[str] = Field(default_factory=list)
+
+
+class AnalysisPlan(BaseModel):
+    denoise: bool = False
+    enhance_contrast: bool = False
+    reason: str
+
+
+class Prediction(BaseModel):
+    produce: str
+    freshness: Literal["Fresh", "Semi-fresh", "Rotten"]
+    confidence: float = Field(ge=0, le=1)
+    margin: float = Field(ge=0, le=1)
+    alternatives: dict[str, float]
+
+
+class StorageGuidance(BaseModel):
+    advice: str
+    source: str
+    source_url: str
+
+
+class Assessment(BaseModel):
+    id: str
+    created_at: datetime
+    status: Literal["verified", "uncertain", "retake", "model_unavailable"]
+    quality: ImageQuality
+    plan: AnalysisPlan | None = None
+    prediction: Prediction | None = None
+    indicators: dict[str, float] = Field(default_factory=dict)
+    storage: StorageGuidance | None = None
+    stages: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+    model_mode: str
+
+
+class Comparison(BaseModel):
+    first: Assessment
+    second: Assessment
+    preferred: Literal["first", "second", "tie", "incomparable"]
+    reason: str
+
+
+class Inspection(BaseModel):
+    quality: ImageQuality
+    plan: AnalysisPlan
+    visualizations: dict[str, str]
+    histogram: dict[str, list[float]]
+    feature_mode: str

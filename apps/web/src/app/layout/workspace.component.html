@@ -1,0 +1,50 @@
+<div class="workspace-shell">
+  <aside class="sidebar">
+    <a class="brand brand-light" routerLink="/"
+      ><span class="logo-mark"><fl-icon name="leaf" [size]="25" /></span>FreshLife
+      <span class="brand-ai">AI</span></a
+    >
+    <div class="sidebar-caption">INTELLIGENCE WORKSPACE</div>
+    <nav aria-label="Workspace navigation">
+      @for (item of navigation; track item.path) {
+        <a [routerLink]="'/workspace/' + item.path" routerLinkActive="active"
+          ><fl-icon [name]="item.icon" />{{ item.label }}<span class="nav-dot"></span
+        ></a>
+      }
+    </nav>
+    <div class="sidebar-lab">
+      <span class="live-dot"></span> VISION LAB <span class="mono">01</span>
+      <h3>Better choices.<br />A fresher future.</h3>
+      <p>Computer vision for the food you bring home.</p>
+      <div class="sidebar-grid" aria-hidden="true"></div>
+    </div>
+    <a class="sidebar-home" routerLink="/">Back to FreshLife <span>↗</span></a>
+    <div class="sidebar-version">RESEARCH EDITION <span>v0.2</span></div>
+  </aside>
+  <div class="workspace-body">
+    <header class="workspace-topbar">
+      <div class="breadcrumb">
+        <span class="tiny-grid"><fl-icon name="grid" [size]="16" /></span> Workspace
+        <span>/</span> Produce intelligence
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="system-status" (click)="system.refresh()">
+          <span class="live-dot" [class.offline]="system.offline()"></span
+          >{{
+            system.health()
+              ? 'System connected'
+              : system.offline()
+                ? 'API offline · Retry'
+                : 'Connecting'
+          }}</button
+        ><span class="topbar-divider"></span>
+        <div class="user-avatar">FL</div>
+      </div>
+    </header>
+    <main class="workspace-content"><router-outlet /></main>
+    <footer class="workspace-footer">
+      <span><fl-icon name="leaf" [size]="14" /> A little intelligence. A lot less waste.</span
+      ><span>Visible quality assessment · Not a food safety guarantee</span>
+    </footer>
+  </div>
+</div>

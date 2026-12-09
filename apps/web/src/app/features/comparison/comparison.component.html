@@ -1,0 +1,64 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">SIDE BY SIDE / BETTER INFORMED</span>
+    <h1>A fresher choice, in perspective.</h1>
+    <p>Compare two items of the same produce category.</p>
+  </div>
+  <span class="tag"><fl-icon name="compare" [size]="15" /> Quality comparison</span>
+</div>
+@if (error()) {
+  <div class="alert" role="alert">{{ error() }}</div>
+}
+<div class="comparison-inputs">
+  @for (index of [0, 1]; track index) {
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Item {{ index === 0 ? 'A' : 'B' }}</h2>
+        <span class="tag">{{ index === 0 ? 'First perspective' : 'Second perspective' }}</span>
+      </div>
+      <fl-upload
+        [id]="'comparison-' + index"
+        [preview]="previews()[index]"
+        [disabled]="busy()"
+        (selected)="select($event, index)"
+      />
+    </section>
+  }
+</div>
+<div class="compare-action">
+  <p><fl-icon name="shield" [size]="16" /> Both predictions must pass reliability checks.</p>
+  <button
+    type="button"
+    class="btn btn-primary"
+    [disabled]="!files[0] || !files[1] || busy()"
+    (click)="compare()"
+  >
+    {{ busy() ? 'Comparing your produce…' : 'Compare quality' }}<fl-icon name="arrow" />
+  </button>
+</div>
+@if (result(); as result) {
+  <div class="comparison-verdict" aria-live="polite">
+    <fl-icon name="compare" [size]="30" />
+    <div>
+      <span class="eyebrow">COMPARISON RESULT</span>
+      <h2>
+        {{
+          result.preferred === 'first'
+            ? 'Item A has the fresher category'
+            : result.preferred === 'second'
+              ? 'Item B has the fresher category'
+              : result.preferred === 'tie'
+                ? 'Both share the same freshness category'
+                : 'A reliable comparison isn’t available'
+        }}
+      </h2>
+      <p>{{ result.reason }}</p>
+    </div>
+  </div>
+  <div class="comparison-reports">
+    <fl-report-card [report]="result.first" [preview]="previews()[0]" /><fl-report-card
+      [report]="result.second"
+      [preview]="previews()[1]"
+    />
+  </div>
+}

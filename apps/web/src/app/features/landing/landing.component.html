@@ -1,0 +1,131 @@
+<div class="landing">
+  <header class="landing-nav">
+    <a class="brand" routerLink="/"
+      ><span class="logo-mark"><fl-icon name="leaf" [size]="25" /></span>FreshLife
+      <span class="brand-ai">AI</span></a
+    >
+    <nav aria-label="Website navigation">
+      <a href="#features">Capabilities</a><a href="#how-it-works">How it works</a
+      ><a routerLink="/workspace/dashboard">Workspace</a>
+    </nav>
+    <a class="btn btn-dark" routerLink="/workspace/analyze"
+      >Launch workspace <fl-icon name="arrow" [size]="16"
+    /></a>
+  </header>
+  <main>
+    <section class="landing-hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="landing-copy">
+        <span class="eyebrow"><span class="live-dot"></span> THE NEXT PERSPECTIVE ON PRODUCE</span>
+        <h1>Freshness.<br />Seen in a<br /><em>new light.</em></h1>
+        <p>
+          Meet your intelligent produce companion. Turn a simple photo into a clearer understanding
+          of visible quality, freshness, and smarter storage.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-dark" routerLink="/workspace/analyze"
+            >Analyze your produce <fl-icon name="arrow" /></a
+          ><a class="btn btn-outline" href="#how-it-works">Explore the process ↗</a>
+        </div>
+        <div class="hero-footnote">
+          <fl-icon name="shield" [size]="15" /> Your photo. Processed privately. Never stored on our
+          server.
+        </div>
+      </div>
+      <div class="hero-lab">
+        <div class="lab-top">
+          <span class="live-dot"></span> FRESHLIFE / VISION STUDIO
+          <span class="mono">LIVE PREVIEW</span>
+        </div>
+        <div class="hero-scan">
+          <img src="/examples/banana.jpg" alt="Bananas from the local produce dataset" />
+          <div class="scan-corners"></div>
+          <div class="scan-line"></div>
+          <span class="scan-tag">VISUAL INTELLIGENCE</span>
+          <div class="scan-cross cross-one">+</div>
+          <div class="scan-cross cross-two">+</div>
+        </div>
+        <div class="hero-floating">
+          <fl-icon name="scan" />
+          <div>
+            <strong>A closer look, naturally.</strong
+            ><span>Image quality → Features → Verification</span>
+          </div>
+          <span class="floating-pulse"></span>
+        </div>
+        <div class="lab-bottom">
+          <span class="mono">8 PRODUCE CATEGORIES</span
+          ><span>Classical CV + adaptive planning</span>
+        </div>
+      </div>
+    </section>
+    <section class="capability-strip" id="features">
+      <div>
+        <fl-icon name="scan" /><strong>Recognize produce</strong
+        ><span>Eight everyday categories</span>
+      </div>
+      <div>
+        <fl-icon name="leaf" /><strong>Assess freshness</strong
+        ><span>Confidence-aware predictions</span>
+      </div>
+      <div>
+        <fl-icon name="image" /><strong>See the details</strong
+        ><span>Interpretable visual features</span>
+      </div>
+      <div>
+        <fl-icon name="compare" /><strong>Compare quality</strong
+        ><span>Make a more informed choice</span>
+      </div>
+      <div>
+        <fl-icon name="shield" /><strong>Store smarter</strong
+        ><span>General handling guidance</span>
+      </div>
+    </section>
+    <section class="landing-process" id="how-it-works">
+      <div>
+        <span class="eyebrow">A CLEARER PICTURE, STEP BY STEP</span>
+        <h2>From a photo<br />to a fresh perspective.</h2>
+        <p>
+          An adaptive workflow that knows when to take a closer look—and when to ask for another
+          photo.
+        </p>
+        <a routerLink="/workspace/dashboard" class="text-link"
+          >Explore your workspace <fl-icon name="arrow" [size]="16"
+        /></a>
+      </div>
+      <div class="process-list">
+        <article>
+          <span>01</span>
+          <div>
+            <h3>Capture the everyday.</h3>
+            <p>Upload or take a well-lit photo of one supported fruit or vegetable.</p>
+          </div>
+          <fl-icon name="camera" />
+        </article>
+        <article>
+          <span>02</span>
+          <div>
+            <h3>Let vision do the looking.</h3>
+            <p>
+              Check image quality, inspect real visual features, and run the trained classifier.
+            </p>
+          </div>
+          <fl-icon name="cpu" />
+        </article>
+        <article>
+          <span>03</span>
+          <div>
+            <h3>Make an informed next move.</h3>
+            <p>Review confidence, verification, and general storage guidance in one report.</p>
+          </div>
+          <fl-icon name="report" />
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="landing-footer">
+    <a class="brand" routerLink="/"><fl-icon name="leaf" /> FreshLife AI</a
+    ><span>Built for mindful choices. Designed for a fresher future.</span
+    ><span>RESEARCH EDITION / 2026</span>
+  </footer>
+</div>

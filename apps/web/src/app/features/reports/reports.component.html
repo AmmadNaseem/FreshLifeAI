@@ -1,0 +1,43 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR PRODUCE / THE COMPLETE PICTURE</span>
+    <h1>Quality reports.</h1>
+    <p>Measured insights, verification and general storage guidance.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/workspace/analyze"
+    ><fl-icon name="scan" [size]="17" /> New analysis</a
+  >
+</div>
+@if (selected(); as report) {
+  <fl-report-card [report]="report" />
+} @else {
+  <section class="panel">
+    <div class="section-heading">
+      <h2>{{ hasSelection() ? 'Report unavailable' : 'Your recent reports' }}</h2>
+      <span class="tag">Stored in this browser</span>
+    </div>
+    @for (report of history.reports(); track report.id) {
+      <a class="report-list-row" [routerLink]="'/workspace/reports/' + report.id"
+        ><span class="activity-icon"><fl-icon name="report" /></span>
+        <div>
+          <strong>{{ report.prediction?.produce ?? 'Image assessment' }}</strong><small
+            >{{ report.created_at | date: 'medium' }} ·
+            {{ report.prediction?.freshness ?? 'No reliable prediction' }}</small
+          >
+        </div>
+        <span class="status-pill" [class.verified]="report.status === 'verified'">{{
+          report.status.replace('_', ' ')
+        }}</span><fl-icon name="arrow" [size]="18"
+      /></a>
+    } @empty {
+      <div class="empty-state">
+        <fl-icon name="report" [size]="44" />
+        <h2>A fresh page.</h2>
+        <p>Complete an analysis to create your first quality report.</p>
+        <a class="btn btn-primary" routerLink="/workspace/analyze"
+          >Analyze produce <fl-icon name="arrow"
+        /></a>
+      </div>
+    }
+  </section>
+}

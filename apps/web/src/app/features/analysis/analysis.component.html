@@ -1,0 +1,361 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">THE VISION WORKSPACE</span>
+    <h1>Every detail tells a story.</h1>
+    <p>Capture. Inspect. Understand. Follow your produce through the analysis.</p>
+  </div>
+  <span class="tag"
+    ><span class="live-dot"></span>
+    {{ state.inspection()?.feature_mode ?? 'Adaptive' }} engine</span
+  >
+</div>
+<nav class="stage-navigation" aria-label="Analysis stages">
+  @for (stage of stages; track stage.id) {
+    <button
+      type="button"
+      [class.current]="state.stage() === stage.id"
+      [disabled]="
+        state.busy() ||
+        (stage.id !== 'upload' && !state.inspection()) ||
+        (['results', 'verification'].includes(stage.id) && !state.report())
+      "
+      (click)="state.navigate(stage.id)"
+    >
+      <span>{{ ('0' + ($index + 1)).slice(-2) }}</span>{{ stage.label }}
+    </button>
+  }
+</nav>
+@if (state.error()) {
+  <div class="alert" role="alert"><fl-icon name="warning" />{{ state.error() }}</div>
+}
+@if (state.busy()) {
+  <div class="processing-banner" role="status">
+    <span class="spinner"></span>
+    <div>
+      <strong>{{
+        state.stage() === 'upload' ? 'Inspecting your image' : 'Running the vision pipeline'
+      }}</strong>
+      <p>
+        {{
+          state.stage() === 'upload'
+            ? 'Measuring focus, illumination and noise.'
+            : 'Extracting features, classifying produce and checking prediction consistency.'
+        }}
+      </p>
+    </div>
+    <span class="mono">PROCESSING</span>
+  </div>
+}
+@if (state.stage() === 'upload') {
+  <div class="analysis-layout">
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / IMAGE INPUT</span>
+          <h2>Meet your produce.</h2>
+        </div>
+        <span class="tag">One item at a time</span>
+      </div>
+      <fl-upload
+        [preview]="state.preview()"
+        [disabled]="state.busy()"
+        (selected)="state.select($event)"
+      />
+      <div class="examples">
+        <span>Or explore with a dataset sample</span>
+        <div>
+          @for (name of examples; track name) {
+            <button type="button" (click)="state.example(name)" [disabled]="state.busy()">
+              <img [src]="'/examples/' + name + '.jpg'" [alt]="name + ' sample'" /><span>{{
+                name
+              }}</span>
+            </button>
+          }
+        </div>
+        <small
+          >Dataset examples demonstrate the workflow; they are not independent evaluation
+          images.</small
+        >
+      </div>
+      <div class="panel-bottom">
+        <span
+          ><fl-icon name="shield" [size]="15" /> Processed in memory. Never saved to the
+          server.</span
+        ><button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!state.file() || state.busy()"
+          (click)="state.inspect()"
+        >
+          Check image quality <fl-icon name="arrow" [size]="17" />
+        </button>
+      </div>
+    </section>
+    <aside class="analysis-aside">
+      <section class="panel tips-panel">
+        <span class="action-icon"><fl-icon name="sun" [size]="25" /></span>
+        <h2>A clearer photo.<br />A better perspective.</h2>
+        <p>Small details help us see the bigger picture.</p>
+        <ol>
+          <li>
+            <strong>Find your light</strong>
+            <p>Even, natural lighting. No harsh shadows.</p>
+          </li>
+          <li>
+            <strong>Keep things focused</strong>
+            <p>Hold steady and fill the frame with one item.</p>
+          </li>
+          <li>
+            <strong>Let produce stand out</strong>
+            <p>A clean, simple background works best.</p>
+          </li>
+        </ol>
+      </section>
+      <div class="aside-note">
+        <fl-icon name="leaf" />
+        <p>
+          Supported: banana, bitter melon, cucumber, eggplant, orange, papaya, pineapple and tomato.
+        </p>
+      </div>
+    </aside>
+  </div>
+}
+@if (state.inspection(); as inspection) {
+  @if (state.stage() === 'quality') {
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / IMAGE QUALITY</span>
+          <h2>A clear image comes first.</h2>
+        </div>
+        <span class="status-pill" [class.verified]="inspection.quality.acceptable">{{
+          inspection.quality.acceptable ? 'Ready for analysis' : 'Retake recommended'
+        }}</span>
+      </div>
+      <div class="quality-layout">
+        <div class="scan-image">
+          <img [src]="state.preview()" alt="Image being checked for quality" /><span
+            class="scan-image-label"
+            >INPUT / QUALITY ASSESSMENT</span
+          >
+        </div>
+        <div class="quality-readings">
+          <h3>Image quality assessment</h3>
+          <div>
+            <span><fl-icon name="scan" /> Focus / Laplacian variance</span
+            ><strong>{{ inspection.quality.blur_score | number: '1.0-1' }}</strong>
+          </div>
+          <div>
+            <span><fl-icon name="sun" /> Illumination / 255</span
+            ><strong>{{ inspection.quality.brightness | number: '1.0-1' }}</strong>
+          </div>
+          <div>
+            <span><fl-icon name="image" /> Noise estimate</span
+            ><strong>{{ inspection.quality.noise | number: '1.0-1' }}</strong>
+          </div>
+          <div class="quality-verdict" [class.warning]="!inspection.quality.acceptable">
+            <fl-icon [name]="inspection.quality.acceptable ? 'check' : 'warning'" />
+            <p>
+              {{
+                inspection.quality.acceptable
+                  ? 'Your image is suitable for the next step.'
+                  : inspection.quality.issues.join(' ')
+              }}
+            </p>
+          </div>
+          <p class="subtle">Measurements assess image suitability, not produce freshness.</p>
+        </div>
+      </div>
+      <div class="panel-bottom">
+        <button type="button" class="btn btn-outline" (click)="state.navigate('upload')">
+          Choose another photo</button
+        ><button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!inspection.quality.acceptable"
+          (click)="state.navigate('planner')"
+        >
+          Continue to agent plan <fl-icon name="arrow" />
+        </button>
+      </div>
+    </section>
+  }
+  @if (state.stage() === 'planner') {
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">03 / ADAPTIVE PLANNING</span>
+          <h2>The right tools for this image.</h2>
+        </div>
+        <span class="tag"><fl-icon name="cpu" [size]="15" /> Bounded tool selection</span>
+      </div>
+      <div class="agent-reasoning">
+        <span class="agent-avatar"><fl-icon name="cpu" [size]="28" /></span>
+        <div>
+          <span class="eyebrow">PREPROCESSING PLAN</span>
+          <p>{{ state.report()?.plan?.reason ?? inspection.plan.reason }}</p>
+        </div>
+      </div>
+      <div class="planner-layout">
+        <div class="tool-list">
+          <h3>Selected analysis tools</h3>
+          <div>
+            <fl-icon name="check" /> Contrast enhancement
+            <span>{{ inspection.plan.enhance_contrast ? 'CLAHE selected' : 'Not required' }}</span>
+          </div>
+          <div>
+            <fl-icon name="check" /> Noise reduction
+            <span>{{ inspection.plan.denoise ? 'Median filter selected' : 'Not required' }}</span>
+          </div>
+          <div><fl-icon name="check" /> Color & texture analysis <span>HSV · Lab · LBP</span></div>
+          <div><fl-icon name="check" /> Shape analysis <span>HOG · Canny</span></div>
+          <div>
+            <fl-icon name="cpu" /> DINOv3 embeddings
+            <span>{{
+              inspection.feature_mode === 'classical'
+                ? 'Inactive in classical mode'
+                : 'Enabled by model configuration'
+            }}</span>
+          </div>
+          <div>
+            <fl-icon name="shield" /> Verification <span>Confidence · Margin · Consistency</span>
+          </div>
+        </div>
+        <div class="plan-flow">
+          <h3>Analysis sequence</h3>
+          <span>Adaptive preprocessing</span><i>↓</i><span>Extract visual features</span><i>↓</i
+          ><span>Classify & verify</span><i>↓</i><span>Assemble quality report</span>
+        </div>
+      </div>
+      <div class="panel-bottom">
+        <button type="button" class="btn btn-outline" (click)="state.navigate('classical')">
+          Inspect visual features</button
+        ><button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="state.busy() || !inspection.quality.acceptable"
+          (click)="state.analyze()"
+        >
+          Run classification <fl-icon name="arrow" />
+        </button>
+      </div>
+      <p class="fine-print">
+        This preview plan uses the measured-quality rule policy. The assessment reports the actual
+        configured planner's decisions.
+      </p>
+    </section>
+  }
+  @if (state.stage() === 'classical') {
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / CLASSICAL COMPUTER VISION</span>
+          <h2>The details, made visible.</h2>
+        </div>
+        <span class="tag">Live OpenCV output</span>
+      </div>
+      <div class="visualization-grid">
+        @for (item of inspection.visualizations | keyvalue; track item.key) {
+          <figure>
+            <figcaption>
+              <span class="live-dot"></span>{{ previews[item.key] ?? item.key }}
+            </figcaption>
+            <img [src]="item.value" [alt]="previews[item.key] ?? item.key" />
+          </figure>
+        }
+      </div>
+      <div class="histogram-panel">
+        <div>
+          <h3>HSV color distribution</h3>
+          <p>Normalized histogram · 32 bins per channel</p>
+          <div class="chart-legend"><span>Hue</span><span>Saturation</span><span>Value</span></div>
+        </div>
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="Normalized hue, saturation and value histograms"
+        >
+          <path d="M0 25H100M0 50H100M0 75H100" class="chart-grid" />
+          @for (channel of inspection.histogram | keyvalue; track channel.key) {
+            <polyline
+              [attr.points]="line(channel.value)"
+              [attr.class]="'histogram-line ' + channel.key.toLowerCase()"
+            />
+          }
+        </svg>
+      </div>
+      <div class="panel-bottom">
+        <p class="subtle">
+          The color mask includes background pixels. It is not localized defect detection.
+        </p>
+        <button type="button" class="btn btn-primary" (click)="state.navigate('planner')">
+          Back to analysis plan <fl-icon name="arrow" />
+        </button>
+      </div>
+    </section>
+  }
+  @if (state.stage() === 'dino') {
+    <section class="panel dino-panel">
+      <span class="action-icon"><fl-icon name="cpu" [size]="34" /></span
+      ><span class="eyebrow">05 / FOUNDATION MODEL FEATURES</span>
+      <h2>DINOv3 feature analysis</h2>
+      <p>
+        The active model uses <strong>{{ inspection.feature_mode }}</strong> features.
+      </p>
+      @if (inspection.feature_mode === 'classical') {
+        <div class="info-message">
+          Deep visual features are not enabled for this assessment. Your report uses classical
+          color, texture and shape features.
+        </div>
+      } @else {
+        <div class="info-message">
+          Deep visual features contribute to classification. Visual similarity and projection charts
+          are not available for this assessment.
+        </div>
+      }
+      <button type="button" class="btn btn-primary" (click)="state.navigate('planner')">
+        Return to the analysis plan <fl-icon name="arrow" />
+      </button>
+    </section>
+  }
+}
+@if (
+  (state.stage() === 'results' || state.stage() === 'verification') && state.report();
+  as report
+) {
+  @if (report.status !== 'verified') {
+    <div class="recovery-panel">
+      <fl-icon name="warning" [size]="28" />
+      <div>
+        <h3>
+          {{
+            report.status === 'retake'
+              ? 'Let’s get a clearer picture.'
+              : report.status === 'model_unavailable'
+                ? 'The classifier is not available.'
+                : 'This prediction needs another look.'
+          }}
+        </h3>
+        <p>
+          {{
+            report.status === 'model_unavailable'
+              ? 'A trained model must be installed before classification.'
+              : 'Use a sharper, well-lit photo with one supported produce item clearly visible.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="btn btn-outline" (click)="state.navigate('upload')">
+        Try another image
+      </button>
+    </div>
+  }
+  <fl-report-card [report]="report" [preview]="state.preview()" />
+  <div class="after-report">
+    <a class="text-link" [routerLink]="'/workspace/reports/' + report.id"
+      >Open full report <fl-icon name="arrow" [size]="16" /></a
+    ><button type="button" class="btn btn-outline" (click)="state.navigate('upload')">
+      Analyze another item
+    </button>
+  </div>
+}

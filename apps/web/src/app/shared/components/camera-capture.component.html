@@ -1,0 +1,40 @@
+<button type="button" class="btn btn-outline" [disabled]="disabled()" (click)="open()">
+  <fl-icon name="camera" /> Open camera
+</button>
+<dialog #dialog class="camera-dialog" [attr.aria-labelledby]="id() + '-title'" (cancel)="close()">
+  <div class="camera-heading">
+    <h2 [id]="id() + '-title'"><span class="live-dot"></span> FRESHLIFE / VISION STUDIO</h2>
+    <button type="button" class="camera-close" aria-label="Close camera" (click)="close()">
+      <fl-icon name="close" />
+    </button>
+  </div>
+  <div class="camera-viewport">
+    <video #video autoplay playsinline muted aria-label="Live produce camera preview"></video>
+    <div class="camera-frame" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      @if (ready()) {
+        <span class="camera-scan-line"></span>
+      }
+    </div>
+    <span class="camera-live">{{ ready() ? 'LIVE PREVIEW' : 'CONNECTING CAMERA' }}</span
+    ><span class="camera-cross" aria-hidden="true">+</span>
+  </div>
+  @if (error()) {
+    <p class="camera-error" role="alert">{{ error() }}</p>
+  } @else {
+    <div class="camera-guidance">
+      <fl-icon name="scan" />
+      <div>
+        <strong>A closer look, naturally.</strong>
+        <p>Keep one item inside the frame. Use even light and hold steady.</p>
+      </div>
+      <span class="live-dot"></span>
+    </div>
+  }
+  <div class="camera-actions">
+    <p>Capture a photo to check image quality and assess freshness.</p>
+    <button type="button" class="btn btn-lime" [disabled]="!ready() || busy()" (click)="capture()">
+      <fl-icon name="camera" /> {{ busy() ? 'Capturing…' : 'Capture & use photo' }}
+    </button>
+  </div>
+</dialog>

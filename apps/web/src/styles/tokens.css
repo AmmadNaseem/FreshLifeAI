@@ -1,0 +1,13 @@
+:root {
+  --forest: #102f28;
+  --green: #24624b;
+  --lime: #c4ed86;
+  --ink: #21382e;
+  --muted: #78867c;
+  --line: #e0e8df;
+  --canvas: #f4f7f1;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  font-synthesis: none;
+}

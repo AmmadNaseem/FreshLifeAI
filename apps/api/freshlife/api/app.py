@@ -1,0 +1,37 @@
+import asyncio
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from freshlife.api.v1.routes import router
+from freshlife.core.bootstrap import build_inspector, build_pipeline
+from freshlife.core.config import Settings, get_settings
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    config = settings or get_settings()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        logging.basicConfig(level=logging.INFO)
+        application.state.settings = config
+        application.state.pipeline = build_pipeline(config)
+        application.state.model_ready = application.state.pipeline.classifier.ready
+        application.state.inspector = build_inspector(config)
+        application.state.inference_slots = asyncio.Semaphore(config.inference_concurrency)
+        yield
+
+    application = FastAPI(title=config.app_name, version="0.2.0", lifespan=lifespan)
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=config.cors_origins,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
+    application.include_router(router)
+    return application
+
+
+app = create_app()
