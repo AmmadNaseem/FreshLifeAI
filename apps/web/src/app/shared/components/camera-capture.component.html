@@ -16,8 +16,11 @@
         <span class="camera-scan-line"></span>
       }
     </div>
-    <span class="camera-live">{{ ready() ? 'LIVE PREVIEW' : 'CONNECTING CAMERA' }}</span
-    ><span class="camera-cross" aria-hidden="true">+</span>
+    <span class="camera-live">{{ ready() ? 'LIVE PREVIEW' : 'CONNECTING CAMERA' }}</span><span
+      class="camera-cross"
+      aria-hidden="true"
+      >+</span
+    >
   </div>
   @if (error()) {
     <p class="camera-error" role="alert">{{ error() }}</p>

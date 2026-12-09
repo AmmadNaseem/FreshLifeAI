@@ -13,6 +13,14 @@ class Assessment {
   double get confidence => (prediction?['confidence'] as num? ?? 0).toDouble();
   String? get storage =>
       (data['storage'] as Map<String, dynamic>?)?['advice'] as String?;
-  List<String> get notes => (data['notes'] as List<dynamic>).cast<String>();
-  List<String> get stages => (data['stages'] as List<dynamic>).cast<String>();
+  List<String> get notes =>
+      (data['notes'] as List<dynamic>? ?? []).cast<String>();
+  List<String> get stages =>
+      (data['stages'] as List<dynamic>? ?? []).cast<String>();
+  Map<String, dynamic> get quality =>
+      data['quality'] as Map<String, dynamic>? ?? {};
+  Map<String, dynamic> get indicators =>
+      data['indicators'] as Map<String, dynamic>? ?? {};
+  Map<String, dynamic>? get plan => data['plan'] as Map<String, dynamic>?;
+  String get planner => plan?['provider'] as String? ?? 'rules';
 }

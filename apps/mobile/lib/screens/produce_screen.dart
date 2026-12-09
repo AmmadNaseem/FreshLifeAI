@@ -1,635 +1,427 @@
-import 'dart:convert';
-
-import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-import '../models/assessment.dart';
+import '../controllers/freshlife_controller.dart';
+import '../core/config/app_config.dart';
+import '../core/theme/app_theme.dart';
 import '../services/api_client.dart';
-import 'live_camera_screen.dart';
+import '../widgets/result_report.dart';
 import '../widgets/scan_overlay.dart';
-import '../widgets/server_connection_dialog.dart';
+import '../widgets/studio_card.dart';
+import '../widgets/brand_splash.dart';
+import 'analysis_screen.dart';
+import 'comparison_screen.dart';
+import 'live_camera_screen.dart';
+import 'onboarding_screen.dart';
+import 'settings_screen.dart';
 
 class ProduceScreen extends StatefulWidget {
   final ApiClient? api;
   const ProduceScreen({super.key, this.api});
-
   @override
   State<ProduceScreen> createState() => _ProduceScreenState();
 }
 
 class _ProduceScreenState extends State<ProduceScreen> {
-  late final ApiClient _api;
+  late final FreshLifeController _controller = FreshLifeController(
+    api: widget.api,
+  );
   final _picker = ImagePicker();
-  final List<XFile?> _images = [null, null];
-  final List<Uint8List?> _previews = [null, null];
-  final List<Assessment> _history = [];
-  Assessment? _result;
-  Map<String, dynamic>? _comparison;
-  String? _error;
-  bool _busy = false;
   int _page = 0;
-  late final Future<void> _settingsReady;
-  final _resultKey = GlobalKey();
-  String _connectionStatus = 'Choose Connect to test the server.';
-
+  bool _picking = false;
+  String? _error;
   @override
   void initState() {
     super.initState();
-    _api = widget.api ?? ApiClient();
-    _settingsReady = _loadConnection();
-    _loadHistory();
-    _recoverImage();
+    _initialize();
   }
 
-  Future<void> _loadConnection() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final saved = prefs.getString('api-base-url');
-      if (saved != null) _api.setBaseUrl(saved);
-      if (mounted) setState(() {});
-    } on ApiFailure catch (error) {
-      if (mounted) setState(() => _error = error.message);
-    } on PlatformException {
-      if (mounted) {
-        setState(
-          () => _error =
-              'Server settings could not be loaded. Using the default connection.',
-        );
-      }
-    }
-  }
-
-  Future<void> _configureServer() async {
-    await _settingsReady;
-    if (!mounted) return;
-    final status = await showDialog<String>(
-      context: context,
-      builder: (context) => ServerConnectionDialog(
-        currentUrl: _api.baseUrl,
-        onApply: (address) async {
-          final probe = ApiClient(
-            baseUrl: address,
-            timeout: const Duration(seconds: 10),
-          );
-          try {
-            final health = await probe.health();
-            final prefs = await SharedPreferences.getInstance();
-            final saved = await prefs.setString('api-base-url', address);
-            if (!saved) {
-              throw const ApiFailure(
-                'Connection works, but settings could not be saved.',
-              );
-            }
-            _api.setBaseUrl(address);
-            return health['model_ready'] == true
-                ? 'Connected — classifier ready.'
-                : 'Connected — classifier not installed on the server.';
-          } finally {
-            probe.close();
-          }
-        },
-      ),
-    );
-    if (mounted && status != null) {
-      setState(() {
-        _connectionStatus = status;
-        _error = null;
-      });
-    }
-  }
-
-  void _showReport() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = _resultKey.currentContext;
-      if (mounted && target != null) {
-        Scrollable.ensureVisible(
-          target,
-          duration: const Duration(milliseconds: 250),
-        );
-      }
-    });
-  }
-
-  Future<void> _loadHistory() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final saved = prefs.getStringList('reports') ?? [];
-      final reports = saved
-          .map((item) => Assessment(jsonDecode(item) as Map<String, dynamic>))
-          .toList();
-      if (mounted) setState(() => _history.addAll(reports));
-    } on FormatException {
-      if (mounted) setState(() => _error = 'Saved history could not be read.');
-    } on PlatformException {
-      if (mounted) {
-        setState(() => _error = 'Local history is unavailable on this device.');
-      }
-    }
-  }
-
-  Future<void> _recoverImage() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    try {
-      final response = await _picker.retrieveLostData();
-      if (response.files?.isNotEmpty ?? false) {
-        await _setImage(response.files!.first, 0);
-      }
-    } on PlatformException {
-      if (mounted) {
-        setState(
-          () => _error =
-              'Camera recovery failed. Please choose your photo again.',
-        );
-      }
-    }
-  }
-
-  Future<void> _setImage(XFile image, int index) async {
-    final bytes = await image.readAsBytes();
-    if (!mounted) return;
-    if (bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
-      setState(() => _error = 'Choose a nonempty image under 10 MB.');
+  Future<void> _initialize() async {
+    await _controller.initialize();
+    if (!mounted || kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
       return;
     }
-    setState(() {
-      _images[index] = image;
-      _previews[index] = bytes;
-      _result = null;
-      _comparison = null;
-      _error = null;
-    });
-    if (_page == 0) await _analyze();
-  }
-
-  Future<void> _pick(ImageSource source, int index) async {
     try {
-      if (!mounted) return;
-      XFile? image;
-      if (source == ImageSource.camera) {
-        image = await Navigator.of(context).push<XFile>(
-          MaterialPageRoute(builder: (context) => const LiveCameraScreen()),
-        );
-      } else {
-        image = await _picker.pickImage(
-          source: ImageSource.gallery,
-          maxWidth: 2500,
-          imageQuality: 92,
-        );
-      }
-      if (!mounted) return;
-      if (image != null) await _setImage(image, index);
-    } on PlatformException {
-      if (mounted) {
-        setState(
-          () => _error =
-              'Camera or photo access is unavailable. Check device permissions.',
-        );
+      final lost = await _picker.retrieveLostData();
+      final files = lost.files;
+      if (mounted && files != null && files.isNotEmpty) {
+        await _openPhoto(files.first);
       }
     } on Exception {
       if (mounted) {
         setState(
           () => _error =
-              'The photo could not be read. Please choose another image.',
+              'Choose your photo again to recover the interrupted upload.',
         );
       }
     }
   }
 
-  Future<void> _saveReports(List<Assessment> reports) async {
-    _history.insertAll(0, reports);
-    if (_history.length > 30) _history.removeRange(30, _history.length);
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final saved = await prefs.setStringList(
-        'reports',
-        _history.map((report) => jsonEncode(report.data)).toList(),
-      );
-      if (!saved && mounted) {
-        setState(
-          () => _error =
-              'Analysis completed, but local history could not be saved.',
-        );
-      }
-    } on PlatformException {
-      if (mounted) {
-        setState(
-          () =>
-              _error = 'Analysis completed, but local history is unavailable.',
-        );
-      }
-    }
+  Future<void> _openPhoto(XFile photo) async {
+    final nextSource = await Navigator.push<ImageSource>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AnalysisScreen(photo: photo, controller: _controller),
+      ),
+    );
+    if (nextSource != null && mounted) await _pick(nextSource);
   }
 
-  Future<void> _analyze() async {
-    final first = _images[0];
-    final second = _images[1];
-    if (first == null || _busy || (_page == 1 && second == null)) return;
-    final comparing = _page == 1;
+  Future<void> _pick(ImageSource source) async {
+    if (_picking) return;
     setState(() {
-      _busy = true;
+      _picking = true;
       _error = null;
-      _result = null;
-      _comparison = null;
     });
+    XFile? image;
     try {
-      await _settingsReady;
-      if (comparing && second != null) {
-        final comparison = await _api.compare(first, second);
-        if (!mounted) return;
-        setState(() => _comparison = comparison);
-        await _saveReports([
-          Assessment(comparison['first'] as Map<String, dynamic>),
-          Assessment(comparison['second'] as Map<String, dynamic>),
-        ]);
-      } else {
-        final result = await _api.assess(first);
-        if (!mounted) return;
-        setState(() => _result = result);
-        await _saveReports([result]);
-      }
-    } on ApiFailure catch (error) {
-      if (mounted) setState(() => _error = error.message);
-    } on FormatException {
-      if (mounted) {
-        setState(
-          () => _error =
-              'The result could not be read. Check the API server version.',
-        );
-      }
+      image = source == ImageSource.camera
+          ? await Navigator.push<XFile>(
+              context,
+              MaterialPageRoute(builder: (_) => const LiveCameraScreen()),
+            )
+          : await _picker.pickImage(
+              source: source,
+              maxWidth: AppConfig.photoMaxWidth.toDouble(),
+              imageQuality: AppConfig.photoQuality,
+            );
     } on Exception {
       if (mounted) {
         setState(
           () => _error =
-              'The photo could not be processed. Try another image or check Server connection.',
+              'Camera or gallery could not open. Check device permissions.',
         );
       }
     } finally {
-      if (mounted) {
-        setState(() => _busy = false);
-        if (_result != null || _comparison != null) _showReport();
-      }
+      if (mounted) setState(() => _picking = false);
     }
+    if (image != null && mounted) await _openPhoto(image);
   }
 
-  Future<void> _clearHistory() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove('reports');
-      if (mounted) setState(_history.clear);
-    } on PlatformException {
-      if (mounted) {
-        setState(
-          () => _error = 'History could not be cleared. Please try again.',
-        );
-      }
-    }
-  }
+  void _go(int index) => setState(() {
+    _page = index;
+    _error = null;
+  });
 
-  Widget _imagePicker(int index) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(22),
-      child: Column(
-        children: [
-          if (_previews[index] case final bytes?)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: SizedBox(
-                height: 240,
-                width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.memory(
-                      bytes,
-                      fit: BoxFit.cover,
-                      semanticLabel: 'Selected produce',
-                    ),
-                    if (_busy) const ScanOverlay(label: 'ANALYZING PHOTO'),
-                  ],
+  Widget _home() => ListView(
+    padding: const EdgeInsets.all(22),
+    children: [
+      const SectionHeading(
+        eyebrow: 'FreshLife / vision studio',
+        title: 'Good food.\nBetter decisions.',
+        subtitle:
+            'Your produce, seen in a new light. Scan, understand, and store it smarter.',
+      ),
+      const SizedBox(height: 24),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: SizedBox(
+          height: 245,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'test_assets/produce.jpg',
+                fit: BoxFit.cover,
+                semanticLabel: 'Example banana, ready to scan',
+              ),
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.black12, Color(0xcc071c18)],
+                  ),
                 ),
               ),
-            )
-          else
-            const Padding(
-              padding: EdgeInsets.all(28),
-              child: Icon(
-                Icons.add_photo_alternate_outlined,
-                size: 68,
-                color: Color(0xff709052),
-              ),
-            ),
-          const SizedBox(height: 16),
-          Text(
-            _page == 1
-                ? 'Item ${index == 0 ? 'A' : 'B'}'
-                : 'A photo is all it takes',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _page == 0
-                ? 'Choose a photo or capture one to analyze automatically.'
-                : 'Choose two photos, then tap Compare produce.',
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 12,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: [
-              FilledButton.icon(
-                onPressed: _busy
-                    ? null
-                    : () => _pick(ImageSource.camera, index),
-                icon: const Icon(Icons.camera_alt_outlined),
-                label: const Text('Camera'),
-              ),
-              OutlinedButton.icon(
-                onPressed: _busy
-                    ? null
-                    : () => _pick(ImageSource.gallery, index),
-                icon: const Icon(Icons.photo_outlined),
-                label: const Text('Gallery'),
+              const ScanOverlay(active: false, label: 'A FRESH PERSPECTIVE'),
+              const Positioned(
+                bottom: 24,
+                left: 24,
+                right: 24,
+                child: Text(
+                  'One photo.\nA little more clarity.',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 26,
+                    height: 1.1,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ],
           ),
+        ),
+      ),
+      const SizedBox(height: 22),
+      Row(
+        children: [
+          Expanded(
+            child: _action(
+              Icons.camera_alt_outlined,
+              'Camera',
+              'Scan produce',
+              () => _pick(ImageSource.camera),
+              true,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _action(
+              Icons.photo_outlined,
+              'Gallery',
+              'Upload an image',
+              () => _pick(ImageSource.gallery),
+              false,
+            ),
+          ),
         ],
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          Expanded(
+            child: _action(
+              Icons.balance_outlined,
+              'Compare',
+              'Two fresh perspectives',
+              () => _go(1),
+              false,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _action(
+              Icons.history,
+              'My history',
+              '${_controller.reports.length} saved reports',
+              () => _go(2),
+              false,
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 22),
+      StudioCard(
+        child: Row(
+          children: [
+            const Icon(Icons.wifi_tethering, color: AppTheme.lime),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _controller.api.baseUrl,
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    _controller.connectionStatus,
+                    style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            TextButton(onPressed: () => _go(3), child: const Text('Connect')),
+          ],
+        ),
+      ),
+      const SizedBox(height: 24),
+      const Text(
+        'A thoughtful workflow',
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      ),
+      const SizedBox(height: 12),
+      const Text(
+        'Image quality → adaptive tools → produce & freshness → verification → storage guidance',
+        style: TextStyle(color: AppTheme.muted, height: 1.8),
+      ),
+      const SizedBox(height: 18),
+      const Text(
+        'Visible appearance is a guide, not a food safety test. An uncertain result asks for a clearer photo.',
+        style: TextStyle(color: AppTheme.muted, fontSize: 12, height: 1.6),
+      ),
+    ],
+  );
+
+  Widget _action(
+    IconData icon,
+    String title,
+    String subtitle,
+    VoidCallback onTap,
+    bool primary,
+  ) => Material(
+    color: primary ? AppTheme.lime : AppTheme.surface,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(22),
+      side: BorderSide(color: primary ? AppTheme.lime : AppTheme.border),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: _picking ? null : onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              icon,
+              size: 30,
+              color: primary ? AppTheme.background : AppTheme.lime,
+            ),
+            const SizedBox(height: 18),
+            Text(
+              title,
+              style: TextStyle(
+                color: primary ? AppTheme.background : Colors.white,
+                fontWeight: FontWeight.w700,
+                fontSize: 17,
+              ),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              subtitle,
+              style: TextStyle(
+                color: primary ? const Color(0xff36502a) : AppTheme.muted,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );
 
-  Widget _report(Assessment report) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+  Widget _history() => ListView(
+    padding: const EdgeInsets.all(22),
+    children: [
+      const SectionHeading(
+        eyebrow: 'Your collection',
+        title: 'Fresh insights, saved.',
+        subtitle: 'Revisit your quality reports. History stays on this device.',
+      ),
+      const SizedBox(height: 24),
+      if (_controller.reports.isEmpty)
+        const StudioCard(
+          child: Column(
             children: [
-              const Icon(Icons.eco_outlined),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  report.produce,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-              ),
+              Icon(Icons.inventory_2_outlined, size: 50, color: AppTheme.lime),
+              SizedBox(height: 18),
+              Text('Your first scan is a fresh start.'),
             ],
           ),
-          const SizedBox(height: 14),
-          Chip(label: Text(report.status.replaceAll('_', ' '))),
-          if (report.status != 'verified')
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Text(
-                report.notes.isNotEmpty
-                    ? report.notes.first
-                    : 'A reliable assessment is not available. Please try a clearer image.',
-              ),
-            ),
-          if (report.prediction != null) ...[
-            Text(
-              '${report.freshness} · ${(report.confidence * 100).toStringAsFixed(1)}% model confidence',
-            ),
-            const SizedBox(height: 12),
-            LinearProgressIndicator(
-              value: report.confidence,
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ],
-          if (report.storage case final storage?) ...[
-            const SizedBox(height: 20),
-            const Text(
-              'Store smarter',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            Text(storage),
-          ],
-          const SizedBox(height: 16),
-          ExpansionTile(
-            title: const Text('Analysis steps & limitations'),
-            tilePadding: EdgeInsets.zero,
-            children: [
-              Text(report.stages.join(' → ')),
-              ...report.notes.map(
-                (note) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Text(note),
-                ),
-              ),
-            ],
-          ),
-          TextButton.icon(
-            onPressed: () async {
-              await Clipboard.setData(
-                ClipboardData(
-                  text: const JsonEncoder.withIndent('  ').convert(report.data),
-                ),
-              );
+        ),
+      ..._controller.reports.map(
+        (report) => Padding(
+          padding: const EdgeInsets.only(bottom: 18),
+          child: ResultReport(report: report),
+        ),
+      ),
+      if (_controller.reports.isNotEmpty)
+        TextButton.icon(
+          onPressed: () async {
+            try {
+              await _controller.clearHistory();
+            } on Exception {
               if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Report JSON copied.')),
+                setState(
+                  () => _error = 'History could not be cleared. Please retry.',
                 );
               }
-            },
-            icon: const Icon(Icons.copy_outlined),
-            label: const Text('Copy report JSON'),
-          ),
-        ],
-      ),
-    ),
+            }
+          },
+          icon: const Icon(Icons.delete_outline),
+          label: const Text('Clear local history'),
+        ),
+    ],
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      actions: [
-        IconButton(
-          onPressed: _busy ? null : _configureServer,
-          tooltip: 'Server connection',
-          icon: const Icon(Icons.settings_ethernet),
-        ),
-      ],
-      title: const Row(
-        children: [
-          Icon(Icons.eco, color: Color(0xff4c7c38)),
-          SizedBox(width: 8),
-          Text('FreshLife AI', style: TextStyle(fontWeight: FontWeight.w700)),
-        ],
-      ),
-    ),
-    body: SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 650),
-          child: ListView(
-            padding: const EdgeInsets.all(20),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _controller,
+    builder: (context, _) {
+      if (!_controller.ready) {
+        return const BrandSplash();
+      }
+      if (!_controller.welcomeComplete) {
+        return OnboardingScreen(onComplete: _controller.finishWelcome);
+      }
+      return Scaffold(
+        appBar: AppBar(
+          title: const Row(
             children: [
+              Icon(Icons.eco, color: AppTheme.lime),
+              SizedBox(width: 9),
               Text(
-                _page == 2
-                    ? 'Your fresh perspective, saved.'
-                    : _page == 1
-                    ? 'Choose the fresher one.'
-                    : 'Fresh food. Less guesswork.',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xff21563f),
-                ),
+                AppConfig.appName,
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
               ),
-              const SizedBox(height: 10),
-              Text(
-                _page == 2
-                    ? 'Reports are stored only on this device.'
-                    : 'Understand visible quality. Make more of your produce.',
-              ),
-              const SizedBox(height: 15),
-              Card(
-                child: ListTile(
-                  dense: true,
-                  leading: const Icon(Icons.dns_outlined),
-                  title: Text(
-                    _api.baseUrl,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  subtitle: Text(
-                    _connectionStatus,
-                    style: const TextStyle(fontSize: 10),
-                  ),
-                  trailing: TextButton(
-                    onPressed: _busy ? null : _configureServer,
-                    child: const Text('Connect'),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              if (_error case final message?)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Text(
-                    message,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                ),
-              if (_page == 2) ...[
-                if (_history.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(40),
-                    child: Text('Your first assessment is a fresh start.'),
-                  ),
-                ..._history.map(
-                  (report) => Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: _report(report),
-                  ),
-                ),
-                if (_history.isNotEmpty)
-                  TextButton(
-                    onPressed: _clearHistory,
-                    child: const Text('Clear local history'),
-                  ),
-              ] else ...[
-                _imagePicker(0),
-                if (_page == 1) ...[
-                  const SizedBox(height: 16),
-                  _imagePicker(1),
-                ],
-                const SizedBox(height: 20),
-                FilledButton.icon(
-                  onPressed:
-                      _busy ||
-                          _images[0] == null ||
-                          (_page == 1 && _images[1] == null)
-                      ? null
-                      : _analyze,
-                  icon: const Icon(Icons.auto_awesome_outlined),
-                  label: Text(
-                    _busy
-                        ? 'Analyzing…'
-                        : _page == 1
-                        ? 'Compare produce'
-                        : 'Analyze produce',
-                  ),
-                ),
-                if (_busy)
-                  const Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Column(
-                      children: [
-                        LinearProgressIndicator(),
-                        SizedBox(height: 12),
-                        Text(
-                          'Checking quality, selecting tools and verifying predictions…',
+            ],
+          ),
+          actions: [
+            IconButton(
+              onPressed: () => _go(3),
+              tooltip: 'Settings',
+              icon: const Icon(Icons.tune),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 700),
+              child: Column(
+                children: [
+                  if (_error case final message?)
+                    MaterialBanner(
+                      content: Text(message),
+                      actions: [
+                        TextButton(
+                          onPressed: () => setState(() => _error = null),
+                          child: const Text('Dismiss'),
                         ),
                       ],
                     ),
-                  ),
-                const SizedBox(height: 22),
-                if (_page == 0 && _result != null)
-                  KeyedSubtree(key: _resultKey, child: _report(_result!)),
-                if (_page == 1 && _comparison != null) ...[
-                  Text(
-                    'Comparison: ${_comparison!['preferred']}',
-                    key: _resultKey,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  Text(_comparison!['reason'] as String),
-                  const SizedBox(height: 16),
-                  _report(
-                    Assessment(_comparison!['first'] as Map<String, dynamic>),
-                  ),
-                  const SizedBox(height: 16),
-                  _report(
-                    Assessment(_comparison!['second'] as Map<String, dynamic>),
+                  Expanded(
+                    child: switch (_page) {
+                      1 => ComparisonScreen(controller: _controller),
+                      2 => _history(),
+                      3 => SettingsScreen(controller: _controller),
+                      _ => _home(),
+                    },
                   ),
                 ],
-                const SizedBox(height: 22),
-                const Text(
-                  'Supported: banana, bitter melon, cucumber, eggplant, orange, papaya, pineapple and tomato.',
-                  style: TextStyle(color: Color(0xff6c7a60)),
-                ),
-              ],
-              const SizedBox(height: 28),
-              const Text(
-                'Visible quality assessment, not a food safety guarantee. Photos are processed in memory and not retained by the API.',
-                style: TextStyle(fontSize: 12, color: Color(0xff7e8974)),
               ),
-            ],
+            ),
           ),
         ),
-      ),
-    ),
-    bottomNavigationBar: NavigationBar(
-      selectedIndex: _page,
-      onDestinationSelected: _busy
-          ? null
-          : (page) => setState(() {
-              _page = page;
-              _error = null;
-            }),
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.center_focus_strong_outlined),
-          label: 'Analyze',
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _page,
+          onDestinationSelected: _picking ? null : _go,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.grid_view_outlined),
+              selectedIcon: Icon(Icons.grid_view_rounded),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.balance_outlined),
+              label: 'Compare',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.history_outlined),
+              label: 'History',
+            ),
+            NavigationDestination(icon: Icon(Icons.tune), label: 'Settings'),
+          ],
         ),
-        NavigationDestination(
-          icon: Icon(Icons.balance_outlined),
-          label: 'Compare',
-        ),
-        NavigationDestination(icon: Icon(Icons.history), label: 'History'),
-      ],
-    ),
+      );
+    },
   );
-
   @override
   void dispose() {
-    _api.close();
+    _controller.dispose();
     super.dispose();
   }
 }

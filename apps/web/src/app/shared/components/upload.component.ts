@@ -1,4 +1,5 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
+import { RuntimeConfigService } from '../../core/services/runtime-config.service';
 import { IconComponent } from './icon.component';
 import { CameraCaptureComponent } from './camera-capture.component';
 
@@ -32,7 +33,7 @@ import { CameraCaptureComponent } from './camera-capture.component';
           (captured)="accept($event)"
         />
       </div>
-      <small>JPG, PNG, WebP · Up to 10 MB · One item per photo</small>
+      <small>JPG, PNG, WebP · Up to {{ maxMegabytes }} MB · One item per photo</small>
     </div>
     @if (error()) {
       <p class="error-message" role="alert">{{ error() }}</p>
@@ -40,6 +41,8 @@ import { CameraCaptureComponent } from './camera-capture.component';
   `,
 })
 export class UploadComponent {
+  private readonly config = inject(RuntimeConfigService);
+  readonly maxMegabytes = (this.config.maxUploadBytes / 1048576).toFixed(1);
   readonly id = input('produce-upload');
   readonly preview = input('');
   readonly disabled = input(false);
@@ -60,10 +63,10 @@ export class UploadComponent {
     if (this.disabled()) return;
     if (
       !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-      file.size > 10 * 1024 * 1024 ||
+      file.size > this.config.maxUploadBytes ||
       file.size === 0
     ) {
-      this.error.set('Choose a nonempty JPG, PNG or WebP image under 10 MB.');
+      this.error.set(`Choose a nonempty JPG, PNG or WebP image under ${this.maxMegabytes} MB.`);
       return;
     }
     this.error.set('');

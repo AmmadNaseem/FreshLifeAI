@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prestart": "node ../../scripts/export-client-config.mjs",
+    "prebuild": "node ../../scripts/export-client-config.mjs",
     "start": "ng serve --host 127.0.0.1 --proxy-config proxy.conf.json",
     "build": "ng build",
     "format": "prettier --write src package.json angular.json tsconfig.json proxy.conf.json",

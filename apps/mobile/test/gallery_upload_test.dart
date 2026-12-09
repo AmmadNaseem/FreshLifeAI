@@ -30,7 +30,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'onboarding-complete': true});
       final previousPicker = ImagePickerPlatform.instance;
       ImagePickerPlatform.instance = _GalleryPicker(
         XFile.fromData(

@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 import '../models/assessment.dart';
+import '../core/config/app_config.dart';
 
 class ApiFailure implements Exception {
   final String message;
@@ -14,10 +15,8 @@ class ApiFailure implements Exception {
 }
 
 class ApiClient {
-  static const defaultBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:8000',
-  );
+  static const hotspotBaseUrl = AppConfig.apiBaseUrl;
+  static const defaultBaseUrl = AppConfig.apiBaseUrl;
   final http.Client _client;
   final Duration timeout;
   String _baseUrl;
@@ -25,7 +24,7 @@ class ApiClient {
   ApiClient({
     http.Client? client,
     String baseUrl = defaultBaseUrl,
-    this.timeout = const Duration(seconds: 90),
+    this.timeout = AppConfig.requestTimeout,
   }) : _client = client ?? http.Client(),
        _baseUrl = normalizeUrl(baseUrl);
 
@@ -42,7 +41,7 @@ class ApiClient {
         uri.hasFragment ||
         (uri.path.isNotEmpty && uri.path != '/')) {
       throw const ApiFailure(
-        'Enter a server address such as http://192.168.1.7:8000, without /api or credentials.',
+        'Enter an http:// or https:// server address, without /api or credentials.',
       );
     }
     return uri.replace(path: '').toString();
@@ -57,7 +56,7 @@ class ApiClient {
       );
     } on http.ClientException {
       throw ApiFailure(
-        'Cannot reach $baseUrl. For USB use 127.0.0.1 with adb reverse; for Wi-Fi use your computer’s LAN address. Check Server connection.',
+        'Cannot reach $baseUrl. Join the laptop hotspot and check Server connection in Settings.',
       );
     }
   }
@@ -105,8 +104,10 @@ class ApiClient {
     );
     for (final entry in files.entries) {
       final bytes = await entry.value.readAsBytes();
-      if (bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
-        throw const ApiFailure('Choose a nonempty image under 10 MB.');
+      if (bytes.isEmpty || bytes.length > AppConfig.maxUploadBytes) {
+        throw ApiFailure(
+          'Choose a nonempty image under ${(AppConfig.maxUploadBytes / 1048576).toStringAsFixed(1)} MB.',
+        );
       }
       request.files.add(
         http.MultipartFile.fromBytes(
@@ -121,6 +122,8 @@ class ApiClient {
 
   Future<Assessment> assess(XFile image) async =>
       Assessment(await _upload('assessments', {'file': image}));
+  Future<Map<String, dynamic>> inspect(XFile image) =>
+      _upload('inspections', {'file': image});
   Future<Map<String, dynamic>> compare(XFile first, XFile second) =>
       _upload('comparisons', {'first': first, 'second': second});
   void close() => _client.close();

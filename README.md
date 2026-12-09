@@ -55,18 +55,33 @@ proxy forwarding `/api` to FastAPI. Configure exact CORS origins for separate ho
 Install Flutter stable and the Android SDK. iOS builds require macOS and Xcode.
 
 ```powershell
+.\.venv\Scripts\python.exe scripts\export_client_config.py
 cd apps/mobile
 flutter pub get
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
+flutter run --dart-define-from-file=.env
 ```
 
-`10.0.2.2` points to the host from an Android emulator. For a physical device, start
+For portable cable-free testing, run `.\scripts\Start-HotspotBackend.ps1` from the
+project root and join the laptop's Windows hotspot on the phone. The default mobile
+address in new builds is `http://192.168.137.1:8000`.
+The app's **Settings → Server connection** tests and saves the server address without rebuilding.
+See [environment configuration and the mobile storyboard](Docs/environment-and-mobile.md).
+Build the updated Samsung APK with `.\scripts\Build-Mobile.ps1` from the project root.
+See [hotspot testing and daily startup](docs/hotspot-testing.md).
+`10.0.2.2` points to the host from an Android emulator; enter its URL in Settings.
+For Wi-Fi on a physical device, start
 the API on `0.0.0.0` in your trusted development network and pass the computer's LAN
 address. Production devices must use an HTTPS API URL. Android debug builds permit
 local HTTP only via the debug manifest. Set camera/photo permissions in iOS settings
 when requested. Android image-picker activity recovery is included.
 Release signing must be configured with your own Android keystore / Apple signing
 identity; no release build is signed with debug credentials.
+
+The mobile camera and web **Open camera** button show a live preview with scanning
+frame and sweep animation. Capture produces a photo for assessment; the animation
+does not make freshness predictions. Web camera access requires HTTPS or localhost
+and browser permission. Mobile gallery selection automatically starts single-image
+analysis in a dedicated photo/report screen. See [mobile connection instructions](apps/mobile/README.md).
 
 ## Vision and training
 
@@ -98,11 +113,12 @@ an artifact path from an HTTP request. Only install trusted joblib artifacts.
 ## LangChain orchestration
 
 The processing stages are LCEL `RunnableLambda` objects composed with `|`:
-inspect → plan/preprocess/extract/classify → verify/report. The default bounded planner
-invokes a LangChain `StructuredTool` using measured quality; no API key is needed.
-For optional LLM planning, install `apps/api[openai]` or `apps/api[anthropic]`, configure
-`FRESHLIFE_PLANNER_PROVIDER`, `FRESHLIFE_LLM_MODEL`, and the provider key in your local
-environment. The LLM uses `ChatPromptTemplate` and Pydantic structured output; it only
+inspect → plan/preprocess/extract/classify → verify/report. Configure Gemini or Groq
+in the private root `.env` and install `apps/api[cloud]`. Their model, endpoint,
+timeout, retries, and temperature are environment settings. Local rules provide a
+disclosed fallback when keys are missing or the provider is unavailable; set
+`FRESHLIFE_PLANNER_FALLBACK_ENABLED=false` to fail instead. OpenAI and Anthropic remain
+optional adapters. The LLM uses `ChatPromptTemplate` and Pydantic structured output; it only
 selects denoising/contrast operations. It cannot generate freshness labels, override
 confidence gates, or call arbitrary tools. No LangGraph or other agent framework is used.
 
@@ -135,7 +151,7 @@ remaining-shelf-life estimate. Do not use this application to decide food safety
 
 Photos are not written by the API. Report metadata is kept in browser/device local
 storage with a clear-history action. Web JSON downloads and print-to-PDF are available;
-mobile reports can be copied as JSON. There is no shared user account or cloud history.
+mobile reports can be copied as readable text. There is no shared user account or cloud history.
 
 See [architecture and deployment notes](docs/architecture.md) for scaling boundaries.
 

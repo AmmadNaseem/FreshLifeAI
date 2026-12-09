@@ -16,6 +16,7 @@ class AnalysisPlan(BaseModel):
     denoise: bool = False
     enhance_contrast: bool = False
     reason: str
+    provider: str = "rules"
 
 
 class Prediction(BaseModel):

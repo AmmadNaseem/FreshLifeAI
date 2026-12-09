@@ -1,0 +1,99 @@
+/* Shared brand finish: keep existing responsive layouts and analysis behavior. */
+:root {
+  --forest: #071c18;
+  --lime: #cefa84;
+  --muted: #5d7267;
+  --line: #d5e4d9;
+  --canvas: #eef4ee;
+}
+.logo-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #071c18;
+  box-shadow:
+    0 0 0 1px #cefa8433,
+    0 6px 20px #071c181a;
+}
+.logo-mark img,
+.footer-brand-mark,
+.engine-brand-mark {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.landing {
+  background: radial-gradient(ellipse at 85% 14%, #d9f5ba80, transparent 42%), #f4f8f2;
+}
+.landing-nav,
+.workspace-topbar {
+  background: #f7fbf2e8;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #b4cbbd80;
+}
+.landing-hero {
+  background-image:
+    linear-gradient(#265c3510 1px, transparent 1px),
+    linear-gradient(90deg, #265c3510 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.landing-copy h1 em {
+  color: #427824;
+  text-shadow: 0 0 35px #a9e86a55;
+}
+.hero-lab {
+  border: 1px solid #a7d28880;
+  box-shadow:
+    0 28px 75px #102f2824,
+    0 0 0 8px #c9efa612;
+}
+.sidebar {
+  background: radial-gradient(ellipse at top, #204632, transparent 60%), #071c18;
+  border-right: 1px solid #cefa8426;
+}
+.sidebar nav a.active {
+  background: #cefa84;
+  box-shadow: 0 6px 24px #a6e8641c;
+}
+.sidebar-caption {
+  color: #a9c1ad;
+}
+.workspace-body {
+  background-image: radial-gradient(ellipse at 95% 0%, #cceab64d, transparent 45%);
+}
+.dashboard-hero {
+  background: radial-gradient(ellipse at 85% 30%, #356745, transparent 65%), #0b2920;
+  border: 1px solid #cefa8440;
+  box-shadow: 0 18px 45px #071c1812;
+}
+.engine-brand-mark {
+  filter: drop-shadow(0 0 24px #b6f87130);
+  z-index: 1;
+}
+.stat-card,
+.panel,
+.upload-surface,
+.report-card {
+  border-color: #d1e2d5;
+  box-shadow: 0 8px 30px #0c302508;
+}
+.btn {
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+.btn:hover:not(:disabled) {
+  box-shadow: 0 8px 24px #174f3024;
+  transform: translateY(-2px);
+}
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #5e922e;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:hover:not(:disabled) {
+    transform: none;
+  }
+}

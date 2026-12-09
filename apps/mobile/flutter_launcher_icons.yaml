@@ -1,0 +1,11 @@
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/launcher.png
+  adaptive_icon_background: '#071C18'
+  adaptive_icon_foreground: assets/branding/freshlife-mark.png
+  adaptive_icon_foreground_inset: 16
+  remove_alpha_ios: true
+  background_color_ios: '#071C18'
+  web:
+    generate: false

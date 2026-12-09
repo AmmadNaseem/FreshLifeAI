@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'screens/produce_screen.dart';
+import 'core/config/app_config.dart';
+import 'core/theme/app_theme.dart';
 
 void main() => runApp(const FreshLifeApp());
 
@@ -9,15 +11,9 @@ class FreshLifeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'FreshLife AI',
+    title: AppConfig.appName,
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff21563f)),
-      scaffoldBackgroundColor: const Color(0xfff7f8f2),
-      useMaterial3: true,
-      appBarTheme: const AppBarTheme(backgroundColor: Color(0xfff7f8f2)),
-      cardTheme: const CardThemeData(elevation: 0, margin: EdgeInsets.zero),
-    ),
+    theme: AppTheme.theme,
     home: const ProduceScreen(),
   );
 }

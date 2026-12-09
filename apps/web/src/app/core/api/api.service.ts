@@ -1,31 +1,33 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Assessment, Comparison, Health, Inspection } from '../models/assessment';
+import { RuntimeConfigService } from '../services/runtime-config.service';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
+  private readonly config = inject(RuntimeConfigService);
 
   inspect(file: File) {
     const data = new FormData();
     data.append('file', file);
-    return this.http.post<Inspection>('/api/v1/inspections', data);
+    return this.http.post<Inspection>(`${this.config.apiBaseUrl}/inspections`, data);
   }
 
   health() {
-    return this.http.get<Health>('/api/v1/health');
+    return this.http.get<Health>(`${this.config.apiBaseUrl}/health`);
   }
 
   assess(file: File) {
     const data = new FormData();
     data.append('file', file);
-    return this.http.post<Assessment>('/api/v1/assessments', data);
+    return this.http.post<Assessment>(`${this.config.apiBaseUrl}/assessments`, data);
   }
 
   compare(first: File, second: File) {
     const data = new FormData();
     data.append('first', first);
     data.append('second', second);
-    return this.http.post<Comparison>('/api/v1/comparisons', data);
+    return this.http.post<Comparison>(`${this.config.apiBaseUrl}/comparisons`, data);
   }
 }

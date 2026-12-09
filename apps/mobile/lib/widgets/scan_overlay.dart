@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/config/app_config.dart';
 
 class ScanOverlay extends StatefulWidget {
   final bool active;
@@ -12,7 +13,7 @@ class _ScanOverlayState extends State<ScanOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _animation = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 3),
+    duration: AppConfig.scanDuration,
   );
 
   void _updateAnimation() {

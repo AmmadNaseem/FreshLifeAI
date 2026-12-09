@@ -12,6 +12,9 @@ dependencies:
   image_picker: ^1.2.0
   shared_preferences: ^2.5.3
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: 2.4.7
+  image: ^4.5.4
   image_picker_platform_interface: ^2.11.2
   integration_test:
     sdk: flutter
@@ -21,4 +24,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/branding/freshlife-mark.png
     - test_assets/produce.jpg

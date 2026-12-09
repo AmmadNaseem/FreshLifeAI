@@ -15,7 +15,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
-        logging.basicConfig(level=logging.INFO)
+        logging.basicConfig(level=config.log_level.upper())
         application.state.settings = config
         application.state.pipeline = build_pipeline(config)
         application.state.model_ready = application.state.pipeline.classifier.ready

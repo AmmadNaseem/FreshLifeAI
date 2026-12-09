@@ -16,6 +16,9 @@ def health(request: Request):
         "model_ready": request.app.state.model_ready,
         "feature_mode": settings.feature_mode,
         "app_name": settings.app_name,
+        "planner_provider": settings.planner_provider,
+        "planner_configured": settings.planner_provider == "rules"
+        or bool(getattr(settings, f"{settings.planner_provider}_api_key", None)),
     }
 
 
