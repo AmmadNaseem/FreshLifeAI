@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     dataset_path: Path = ROOT / "AgriFreshNETDataset"
     feature_mode: Literal["classical", "dino", "hybrid"] = "classical"
     dino_model: str = "facebook/dinov3-vits16-pretrain-lvd1689m"
+    dino_revision: str = "114c1379950215c8b35dfcd4e90a5c251dde0d32"
     planner_provider: Literal["rules", "gemini", "groq", "openai", "anthropic"] = "rules"
     llm_model: str = "openai/gpt-oss-20b"
     gemini_model: str = "gemini-3.1-flash-lite"
@@ -64,6 +65,8 @@ class Settings(BaseSettings):
     test_fraction: float = Field(default=0.2, gt=0, lt=0.5)
     svm_c: float = Field(default=10, gt=0)
     cv_folds: int = Field(default=3, ge=2)
+    dino_batch_size: int = Field(default=16, ge=1, le=128)
+    hf_token: SecretStr | None = Field(default=None, validation_alias="HF_TOKEN")
     course_preview_size: int = Field(default=256, ge=128, le=512)
     course_max_keypoints: int = Field(default=150, ge=10, le=500)
     course_frequency_sigma: float = Field(default=25, gt=0, le=128)

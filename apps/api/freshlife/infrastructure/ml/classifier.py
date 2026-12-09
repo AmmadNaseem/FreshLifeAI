@@ -28,6 +28,12 @@ class Classifier:
             and self.bundle["dino_model"] != settings.dino_model
         ):
             raise ValueError("DINO model does not match the training artifact.")
+        if (
+            self.bundle
+            and settings.feature_mode != "classical"
+            and self.bundle.get("dino_revision") != settings.dino_revision
+        ):
+            raise ValueError("DINO revision does not match the training artifact.")
 
     def predict(self, image: np.ndarray) -> Prediction | None:
         if self.bundle is None:

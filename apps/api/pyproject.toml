@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
-vision = ["torch>=2.6,<3", "transformers>=4.56,<6"]
+vision = ["torch>=2.6,<3", "transformers>=4.56,<6", "huggingface-hub>=1.16,<2"]
 openai = ["langchain-openai>=1,<2"]
 anthropic = ["langchain-anthropic>=1,<2"]
 cloud = ["langchain-openai>=1,<2"]

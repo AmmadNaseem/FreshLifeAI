@@ -145,6 +145,7 @@ def train(settings: Settings, max_per_class: int) -> dict:
             "feature_mode": settings.feature_mode,
             "image_size": settings.image_size,
             "dino_model": settings.dino_model,
+            "dino_revision": settings.dino_revision,
         },
         settings.model_path,
     )
