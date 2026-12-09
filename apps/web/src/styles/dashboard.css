@@ -14,18 +14,18 @@
 }
 .dashboard-hero .eyebrow {
   color: #9cbc77;
-  font-size: 8px;
+  font-size: 0.875rem;
 }
 .dashboard-hero h2 {
   color: #f0f6e6;
-  font-size: 33px;
+  font-size: 2.0625rem;
   line-height: 1.35;
   letter-spacing: -1px;
   margin: 15px 0;
 }
 .dashboard-hero p {
   color: #92ad8c;
-  font-size: 12px;
+  font-size: 0.875rem;
   margin-bottom: 22px;
 }
 .dashboard-orb {
@@ -50,7 +50,7 @@
 .orb-label {
   position: absolute;
   bottom: 0;
-  font-size: 7px;
+  font-size: 0.875rem;
   letter-spacing: 2px;
   color: #799e62;
 }
@@ -67,7 +67,7 @@
   padding: 22px;
 }
 .stat-card > span {
-  font-size: 8px;
+  font-size: 0.875rem;
   letter-spacing: 1.2px;
   color: #87957b;
 }
@@ -81,11 +81,11 @@
   letter-spacing: -1.5px;
 }
 .stat-card small {
-  font-size: 9px;
+  font-size: 0.875rem;
 }
 .stat-spark {
   float: right;
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-style: normal;
   color: #8ba86a;
 }
@@ -98,7 +98,7 @@
   margin-left: 10px;
 }
 .stat-card > .stat-mode {
-  font-size: 23px;
+  font-size: 1.4375rem;
   text-transform: capitalize;
   letter-spacing: -0.5px;
   margin: 20px 0 12px;
@@ -124,16 +124,16 @@
   border-color: #9fbf84;
 }
 .action-card h3 {
-  font-size: 14px;
+  font-size: 0.875rem;
   margin: 20px 0 9px;
 }
 .action-card p {
-  font-size: 11px;
+  font-size: 0.875rem;
   min-height: 42px;
 }
 .action-card .text-link {
   margin-top: 23px;
-  font-size: 10px;
+  font-size: 0.875rem;
 }
 .activity-row {
   display: flex;
@@ -157,14 +157,14 @@
 }
 .activity-row strong {
   display: block;
-  font-size: 12px;
+  font-size: 0.875rem;
   margin-bottom: 6px;
 }
 .activity-row small {
-  font-size: 9px;
+  font-size: 0.875rem;
 }
 .activity-row .status-pill {
-  font-size: 8px;
+  font-size: 0.875rem;
 }
 .insight-banner {
   display: flex;
@@ -180,15 +180,15 @@
   color: #7c9d57;
 }
 .insight-banner strong {
-  font-size: 11px;
+  font-size: 0.875rem;
   color: #526b3e;
 }
 .insight-banner p {
-  font-size: 10px;
+  font-size: 0.875rem;
   margin-top: 4px;
 }
 .insight-banner > .text-link {
   margin-left: auto;
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 0.875rem;
 }

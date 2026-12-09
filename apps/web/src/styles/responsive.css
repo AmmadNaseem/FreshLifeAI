@@ -17,7 +17,7 @@
     gap: 45px;
   }
   .landing-copy h1 {
-    font-size: 68px;
+    font-size: 4.25rem;
   }
   .hero-floating {
     left: -15px;
@@ -29,7 +29,7 @@
     padding: 28px 17px;
   }
   .sidebar .brand {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .workspace-body {
     margin-left: 215px;
@@ -63,7 +63,7 @@
     height: 45px;
   }
   .stage-navigation button {
-    font-size: 9px;
+    font-size: 0.875rem;
     padding: 11px 7px;
   }
   .stats-grid {
@@ -85,7 +85,7 @@
 }
 @media (max-width: 950px) {
   .landing-copy h1 {
-    font-size: 60px;
+    font-size: 3.75rem;
   }
   .landing-hero {
     gap: 30px;
@@ -95,14 +95,14 @@
     gap: 60px;
   }
   .capability-strip span {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .sidebar {
     width: 190px;
     padding: 24px 12px;
   }
   .sidebar .brand {
-    font-size: 18px;
+    font-size: 1.125rem;
     gap: 5px;
   }
   .sidebar .logo-mark {
@@ -110,7 +110,7 @@
     height: 32px;
   }
   .sidebar .brand-ai {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .workspace-body {
     margin-left: 190px;
@@ -124,17 +124,17 @@
     height: 68px;
   }
   .breadcrumb {
-    font-size: 9px;
+    font-size: 0.875rem;
     gap: 9px;
   }
   .topbar-actions {
     gap: 10px;
   }
   .system-status {
-    font-size: 9px;
+    font-size: 0.875rem;
   }
   .sidebar nav a {
-    font-size: 11px;
+    font-size: 0.875rem;
     gap: 10px;
     padding: 13px 11px;
   }
@@ -153,7 +153,7 @@
     display: none;
   }
   .dashboard-hero h2 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .dashboard-orb {
     width: 170px;
@@ -178,16 +178,16 @@
     gap: 20px;
   }
   .tool-list > div {
-    font-size: 10px;
+    font-size: 0.875rem;
   }
   .tool-list > div > span {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .visualization-grid {
     gap: 12px;
   }
   .visualization-grid figcaption {
-    font-size: 8px;
+    font-size: 0.875rem;
     padding: 12px 10px;
   }
   .histogram-panel {
@@ -201,26 +201,26 @@
     padding: 25px 12px;
   }
   .comparison-inputs .upload-surface h3 {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .comparison-reports {
     grid-template-columns: 1fr;
   }
   .workspace-footer {
     padding: 17px 22px;
-    font-size: 8px;
+    font-size: 0.875rem;
   }
 }
 @media (max-width: 700px) {
   h1 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .landing-nav {
     height: 80px;
     padding: 0 22px;
   }
   .landing-nav .brand {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .landing-nav .logo-mark {
     width: 32px;
@@ -231,7 +231,7 @@
     display: none;
   }
   .landing-nav > .btn {
-    font-size: 10px;
+    font-size: 0.875rem;
     padding: 10px 12px;
     gap: 7px;
     min-height: 38px;
@@ -243,25 +243,25 @@
     min-height: 0;
   }
   .landing-copy h1 {
-    font-size: 64px;
+    font-size: 4rem;
     letter-spacing: -3.7px;
   }
   .landing-copy > p {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .landing-copy > .eyebrow {
-    font-size: 7px;
+    font-size: 0.875rem;
     letter-spacing: 1.5px;
   }
   .hero-buttons {
     gap: 10px;
   }
   .hero-buttons .btn {
-    font-size: 10px;
+    font-size: 0.875rem;
     padding: 12px 15px;
   }
   .hero-footnote {
-    font-size: 8px;
+    font-size: 0.875rem;
     line-height: 1.8;
     max-width: 320px;
   }
@@ -290,7 +290,7 @@
     grid-column: 1/-1;
   }
   .capability-strip span {
-    font-size: 9px;
+    font-size: 0.875rem;
   }
   .landing-process {
     grid-template-columns: 1fr;
@@ -298,7 +298,7 @@
     padding: 55px 25px;
   }
   .landing-process h2 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .landing-footer {
     padding: 25px;
@@ -306,7 +306,7 @@
     gap: 18px;
   }
   .landing-footer > span {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .workspace-shell {
     display: block;
@@ -318,7 +318,7 @@
     display: block;
   }
   .sidebar > .brand {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .sidebar-caption,
   .sidebar-lab,
@@ -338,7 +338,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 7px;
-    font-size: 8px;
+    font-size: 0.875rem;
     padding: 10px 7px;
     text-align: center;
     white-space: nowrap;
@@ -355,7 +355,7 @@
     height: 56px;
   }
   .breadcrumb {
-    font-size: 8px;
+    font-size: 0.875rem;
     gap: 8px;
   }
   .tiny-grid,
@@ -364,7 +364,7 @@
     display: none;
   }
   .system-status {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .workspace-content {
     padding: 27px 18px;
@@ -376,29 +376,29 @@
     gap: 15px;
   }
   .page-heading > .tag {
-    font-size: 8px;
+    font-size: 0.875rem;
     padding: 7px 10px;
   }
   .page-heading p {
-    font-size: 11px;
+    font-size: 0.875rem;
   }
   .page-heading > .btn {
-    font-size: 10px;
+    font-size: 0.875rem;
     padding: 10px 12px;
     min-height: 38px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 0.875rem;
     letter-spacing: 1.6px;
   }
   .dashboard-hero {
     padding: 28px 25px;
   }
   .dashboard-hero h2 {
-    font-size: 27px;
+    font-size: 1.6875rem;
   }
   .dashboard-hero p {
-    font-size: 10px;
+    font-size: 0.875rem;
     max-width: 220px;
   }
   .dashboard-hero > .dashboard-orb {
@@ -408,7 +408,7 @@
     width: 190px;
   }
   .dashboard-hero .eyebrow {
-    font-size: 7px;
+    font-size: 0.875rem;
   }
   .dashboard-orb .orb-label {
     display: none;
@@ -421,22 +421,22 @@
     padding: 18px 15px;
   }
   .stat-card > span {
-    font-size: 7px;
+    font-size: 0.875rem;
     letter-spacing: 0.8px;
   }
   .stat-card > strong {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .stat-card small {
-    font-size: 8px;
+    font-size: 0.875rem;
     line-height: 1.7;
     display: block;
   }
   .stat-card > .stat-mode {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .stat-unit {
-    font-size: 8px;
+    font-size: 0.875rem;
     margin-left: 6px;
   }
   .panel {
@@ -449,10 +449,10 @@
     flex-wrap: wrap;
   }
   .section-heading h2 {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .section-heading > .tag {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .action-grid {
     gap: 12px;
@@ -461,15 +461,15 @@
     padding: 18px 13px;
   }
   .action-card h3 {
-    font-size: 13px;
+    font-size: 0.875rem;
     line-height: 1.6;
   }
   .action-card p {
-    font-size: 10px;
+    font-size: 0.875rem;
     min-height: 58px;
   }
   .action-card .text-link {
-    font-size: 9px;
+    font-size: 0.875rem;
     gap: 5px;
   }
   .action-icon {
@@ -489,7 +489,7 @@
     padding: 6px;
   }
   .stage-navigation button {
-    font-size: 9px;
+    font-size: 0.875rem;
     flex-shrink: 0;
     padding: 11px 12px;
   }
@@ -501,22 +501,22 @@
     min-height: 300px;
   }
   .upload-surface h3 {
-    font-size: 16px;
+    font-size: 1rem;
     text-align: center;
     line-height: 1.6;
   }
   .upload-surface p {
-    font-size: 10px;
+    font-size: 0.875rem;
     text-align: center;
   }
   .upload-surface small {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .upload-actions {
     gap: 8px;
   }
   .upload-actions .btn {
-    font-size: 10px;
+    font-size: 0.875rem;
     padding: 11px 12px;
     gap: 8px;
   }
@@ -524,10 +524,10 @@
     height: 42px;
   }
   .examples button {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .examples small {
-    font-size: 7px;
+    font-size: 0.875rem;
     line-height: 1.8;
     display: block;
   }
@@ -538,18 +538,18 @@
   .panel-bottom > .btn {
     flex: 1;
     white-space: nowrap;
-    font-size: 10px;
+    font-size: 0.875rem;
     padding: 12px;
   }
   .panel-bottom > span {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .tips-panel ol {
     grid-template-columns: 1fr;
     gap: 23px;
   }
   .tips-panel h2 {
-    font-size: 18px;
+    font-size: 1.125rem;
     margin-top: 3px;
   }
   .tips-panel li {
@@ -560,7 +560,7 @@
     gap: 12px;
   }
   .processing-banner p {
-    font-size: 9px;
+    font-size: 0.875rem;
   }
   .processing-banner > .mono {
     display: none;
@@ -579,11 +579,11 @@
     padding: 0;
   }
   .quality-readings h3 {
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 8px;
   }
   .quality-readings > div:not(.quality-verdict) {
-    font-size: 10px;
+    font-size: 0.875rem;
   }
   .agent-reasoning {
     padding: 18px;
@@ -595,18 +595,18 @@
     flex-shrink: 0;
   }
   .agent-reasoning p {
-    font-size: 10px;
+    font-size: 0.875rem;
   }
   .planner-layout {
     grid-template-columns: 1fr;
     gap: 23px;
   }
   .tool-list > div {
-    font-size: 10px;
+    font-size: 0.875rem;
     gap: 8px;
   }
   .tool-list > div > span {
-    font-size: 8px;
+    font-size: 0.875rem;
     max-width: 135px;
     text-align: right;
   }
@@ -615,7 +615,7 @@
     gap: 11px;
   }
   .visualization-grid figcaption {
-    font-size: 8px;
+    font-size: 0.875rem;
     padding: 10px 8px;
     gap: 5px;
   }
@@ -627,10 +627,10 @@
     gap: 21px;
   }
   .dino-panel h2 {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .dino-panel .info-message {
-    font-size: 11px;
+    font-size: 0.875rem;
     padding: 18px;
   }
   .recovery-panel {
@@ -643,7 +643,7 @@
     min-width: 180px;
   }
   .recovery-panel h3 {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .report-summary {
     gap: 16px;
@@ -655,17 +655,17 @@
     height: 80px;
   }
   .report-summary > div > h2 {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
   .report-summary > div > p {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .report-summary > .confidence-score {
-    font-size: 25px;
+    font-size: 1.5625rem;
     margin-top: 12px;
   }
   .report-summary .subtle {
-    font-size: 9px;
+    font-size: 0.875rem;
   }
   .report-columns {
     grid-template-columns: 1fr;
@@ -676,18 +676,18 @@
     padding: 22px 0;
   }
   .measurement-strip span {
-    font-size: 8px;
+    font-size: 0.875rem;
     line-height: 1.6;
   }
   .measurement-strip strong {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .report-actions {
     gap: 9px;
     flex-wrap: wrap;
   }
   .report-actions .btn {
-    font-size: 10px;
+    font-size: 0.875rem;
     padding: 11px 12px;
     gap: 7px;
   }
@@ -697,7 +697,7 @@
   }
   .after-report .text-link,
   .after-report .btn {
-    font-size: 10px;
+    font-size: 0.875rem;
   }
   .comparison-inputs {
     grid-template-columns: 1fr;
@@ -713,7 +713,7 @@
     gap: 17px;
   }
   .comparison-verdict h2 {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.6;
   }
   .report-list-row,
@@ -728,7 +728,7 @@
   }
   .report-list-row small,
   .timeline-row p {
-    font-size: 9px;
+    font-size: 0.875rem;
   }
   .report-list-row > fl-icon,
   .timeline-row > fl-icon {
@@ -742,7 +742,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    font-size: 8px;
+    font-size: 0.875rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

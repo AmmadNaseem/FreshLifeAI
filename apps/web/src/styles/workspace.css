@@ -14,7 +14,7 @@
   z-index: 20;
 }
 .sidebar-caption {
-  font-size: 8px;
+  font-size: 0.875rem;
   letter-spacing: 1.8px;
   color: #6e927d;
   margin: 50px 13px 18px;
@@ -30,7 +30,7 @@
   display: flex;
   gap: 13px;
   align-items: center;
-  font-size: 12px;
+  font-size: 0.875rem;
   color: #a6bca8;
 }
 .sidebar nav a:hover {
@@ -58,7 +58,7 @@
   padding: 20px 17px 0;
   position: relative;
   overflow: hidden;
-  font-size: 8px;
+  font-size: 0.875rem;
   letter-spacing: 1.3px;
   color: #a9c08e;
   background: linear-gradient(145deg, #36583938, transparent);
@@ -68,17 +68,17 @@
 }
 .sidebar-lab > .mono {
   float: right;
-  font-size: 8px;
+  font-size: 0.875rem;
   color: #5d825d;
 }
 .sidebar-lab h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #dce8c9;
   line-height: 1.5;
   margin: 20px 0 10px;
 }
 .sidebar-lab p {
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #7e9c7c;
   letter-spacing: 0;
   line-height: 1.9;
@@ -95,7 +95,7 @@
 .sidebar-home {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #91ac90;
   margin: 23px 8px;
 }
@@ -103,7 +103,7 @@
   display: flex;
   justify-content: space-between;
   letter-spacing: 1px;
-  font-size: 7px;
+  font-size: 0.875rem;
   color: #5d816d;
   border-top: 1px solid #2b4838;
   padding: 18px 8px 0;
@@ -130,7 +130,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  font-size: 11px;
+  font-size: 0.875rem;
   color: #8e9a87;
 }
 .breadcrumb > span:not(.tiny-grid) {
@@ -156,7 +156,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #7b8d6c;
 }
 .topbar-divider {
@@ -171,7 +171,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #687d4d;
 }
 .workspace-content {
@@ -188,7 +188,7 @@
   align-items: center;
   border-top: 1px solid var(--line);
   padding: 19px 42px;
-  font-size: 9px;
+  font-size: 0.875rem;
   color: #96a18b;
 }
 .workspace-footer > span:first-child {

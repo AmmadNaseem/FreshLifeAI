@@ -27,7 +27,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 10px;
+  font-size: 0.875rem;
   letter-spacing: 1.8px;
   font-weight: 500;
   margin: 0;
@@ -103,7 +103,7 @@
   position: absolute;
   top: 16px;
   right: 18px;
-  font-size: 8px;
+  font-size: 0.875rem;
   letter-spacing: 1.5px;
   color: #dcffac;
   background: #12382d99;
@@ -114,7 +114,7 @@
   position: absolute;
   left: 18px;
   top: 18px;
-  font-size: 22px;
+  font-size: 1.375rem;
   color: #ddffae;
 }
 .camera-guidance {
@@ -128,10 +128,10 @@
   margin: 17px 0;
 }
 .camera-guidance strong {
-  font-size: 12px;
+  font-size: 0.875rem;
 }
 .camera-guidance p {
-  font-size: 10px;
+  font-size: 0.875rem;
   line-height: 1.8;
   margin-top: 4px;
   color: #7b8f65;
@@ -147,16 +147,16 @@
   margin-top: 20px;
 }
 .camera-actions p {
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #a3bc8c;
   max-width: 250px;
 }
 .camera-actions .btn {
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 .camera-error {
   padding: 18px;
-  font-size: 12px;
+  font-size: 0.875rem;
   color: #ffe3a0;
   line-height: 1.8;
   background: #ffffff09;
@@ -177,7 +177,7 @@
     padding: 15px;
   }
   .camera-heading h2 {
-    font-size: 8px;
+    font-size: 0.875rem;
     letter-spacing: 1px;
   }
   .camera-actions {
@@ -187,7 +187,7 @@
   }
   .camera-actions p {
     max-width: none;
-    font-size: 10px;
+    font-size: 0.875rem;
   }
   .camera-guidance {
     padding: 14px;
@@ -200,7 +200,7 @@
     inset: 15% 10%;
   }
   .camera-guidance p {
-    font-size: 9px;
+    font-size: 0.875rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,170 @@
+/* Readable defaults and contrast pairs on the existing light and forest surfaces. */
+:root {
+  --muted: #4c6256;
+  font-size: 100%;
+}
+body {
+  line-height: 1.6;
+}
+p,
+.page-heading p,
+.landing-copy > p,
+.action-card p,
+.upload-surface p {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.eyebrow,
+.fine-print,
+.subtle,
+small,
+.tag,
+.hero-footnote,
+.landing-copy > p,
+.landing-nav nav,
+.capability-strip span,
+.landing-footer > span,
+.workspace-footer,
+.breadcrumb,
+.panel-bottom > span,
+.stat-card > span,
+.stat-card small,
+.stat-unit,
+.action-card p,
+.action-card .text-link,
+.examples small,
+.report-summary .subtle,
+.measurement-strip span,
+.hero-floating span {
+  color: #4c6256;
+}
+.status-pill {
+  color: #694500;
+  background: #fff1d8;
+}
+.status-pill.verified {
+  color: #285536;
+  background: #e5f2df;
+}
+.alert,
+.error-message {
+  color: #71490c;
+}
+.text-link {
+  color: #285b35;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sidebar-caption,
+.sidebar-version,
+.sidebar-lab p,
+.sidebar-home,
+.sidebar-lab .mono,
+.sidebar nav a,
+.lab-top,
+.lab-bottom,
+.dashboard-hero p,
+.dashboard-hero .eyebrow,
+.orb-label {
+  color: #c3d6c4;
+}
+.sidebar nav a.active {
+  color: #17351f;
+}
+.sidebar nav a,
+.btn,
+.system-status,
+.stage-navigation button,
+.text-link,
+.examples button {
+  min-height: 44px;
+}
+.btn,
+.stage-navigation button,
+.tag,
+.status-pill {
+  white-space: normal;
+}
+.page-heading,
+.panel-bottom,
+.report-actions,
+.landing-nav {
+  flex-wrap: wrap;
+}
+.landing-nav,
+.workspace-topbar {
+  height: auto;
+  min-height: 78px;
+  padding-block: 16px;
+}
+.hero-floating {
+  min-width: 0;
+  max-width: 100%;
+}
+.logo-mark {
+  flex-shrink: 0;
+}
+.logo-mark img {
+  max-width: 100%;
+  height: auto;
+}
+:is(button, a, input, select, textarea, summary):focus-visible,
+label:has(+ input:focus-visible) {
+  outline: 3px solid #125126;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  transform: translateY(-200%);
+  padding: 12px 20px;
+  background: #071c18;
+  color: #fff;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  transform: none;
+}
+@media (max-width: 700px) {
+  .landing-copy h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    letter-spacing: -0.04em;
+  }
+  .sidebar nav a {
+    min-width: 7rem;
+  }
+  .stats-grid,
+  .action-grid,
+  .visualization-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-heading,
+  .report-summary,
+  .panel-bottom {
+    align-items: flex-start;
+  }
+  .workspace-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+@media (forced-colors: active) {
+  .btn,
+  .tag,
+  .status-pill,
+  .panel {
+    border: 1px solid ButtonText;
+  }
+}

@@ -15,7 +15,7 @@
   flex: 1;
   white-space: nowrap;
   padding: 12px 9px;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #88957f;
   display: flex;
   align-items: center;
@@ -23,7 +23,7 @@
   gap: 7px;
 }
 .stage-navigation button > span {
-  font-size: 8px;
+  font-size: 0.875rem;
   color: #a6b299;
 }
 .stage-navigation button.current {
@@ -40,12 +40,12 @@
   background: #fdfef9;
 }
 .tips-panel h2 {
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.5;
   margin: 23px 0 12px;
 }
 .tips-panel > p {
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 .tips-panel ol {
   padding: 0;
@@ -61,7 +61,7 @@
 }
 .tips-panel li:before {
   content: '0' counter(tips);
-  font-size: 9px;
+  font-size: 0.875rem;
   border: 1px solid #dce6cf;
   background: #f5f8ee;
   color: #8b9f71;
@@ -75,10 +75,10 @@
   top: -3px;
 }
 .tips-panel li strong {
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 .tips-panel li p {
-  font-size: 10px;
+  font-size: 0.875rem;
   margin-top: 6px;
 }
 .aside-note {
@@ -88,14 +88,14 @@
   color: #849c68;
 }
 .aside-note p {
-  font-size: 10px;
+  font-size: 0.875rem;
   line-height: 2;
 }
 .examples {
   margin: 23px 0;
 }
 .examples > span {
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #88987a;
 }
 .examples > div {
@@ -112,7 +112,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: 0.875rem;
   text-transform: capitalize;
   color: #738963;
 }
@@ -123,7 +123,7 @@
   border-radius: 5px;
 }
 .examples small {
-  font-size: 8px;
+  font-size: 0.875rem;
   color: #a0ac93;
 }
 .processing-banner {
@@ -137,15 +137,15 @@
   margin-bottom: 25px;
 }
 .processing-banner strong {
-  font-size: 12px;
+  font-size: 0.875rem;
 }
 .processing-banner p {
-  font-size: 11px;
+  font-size: 0.875rem;
   margin-top: 4px;
 }
 .processing-banner > .mono {
   margin-left: auto;
-  font-size: 8px;
+  font-size: 0.875rem;
   color: #83a267;
 }
 .spinner {
@@ -179,7 +179,7 @@
   position: absolute;
   bottom: 13px;
   left: 15px;
-  font-size: 7px;
+  font-size: 0.875rem;
   letter-spacing: 1.6px;
   color: #6e8656;
   background: #ffffffd9;
@@ -198,7 +198,7 @@
   align-items: center;
   border-bottom: 1px solid var(--line);
   padding: 18px 0;
-  font-size: 12px;
+  font-size: 0.875rem;
 }
 .quality-readings > div > span {
   display: flex;
@@ -208,7 +208,7 @@
 }
 .quality-readings strong {
   color: #43643b;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .quality-verdict {
@@ -223,7 +223,7 @@
   color: #5f8e44;
 }
 .quality-verdict p {
-  font-size: 11px;
+  font-size: 0.875rem;
   color: #5f7d4b;
 }
 .quality-verdict.warning {
@@ -250,7 +250,7 @@
   color: #577f3d;
 }
 .agent-reasoning p {
-  font-size: 12px;
+  font-size: 0.875rem;
   color: #617b4f;
   margin-top: 8px;
 }
@@ -262,7 +262,7 @@
 }
 .tool-list h3,
 .plan-flow h3 {
-  font-size: 13px;
+  font-size: 0.875rem;
   margin-bottom: 17px;
 }
 .tool-list > div {
@@ -271,14 +271,14 @@
   gap: 10px;
   border-bottom: 1px solid #edf0e7;
   padding: 15px 0;
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 .tool-list > div > fl-icon {
   color: #7a9b59;
   width: 18px;
 }
 .tool-list > div > span {
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #92a17f;
   margin-left: auto;
 }
@@ -293,7 +293,7 @@
   justify-content: center;
 }
 .plan-flow > span {
-  font-size: 11px;
+  font-size: 0.875rem;
   border: 1px solid #cfdcbe;
   border-radius: 6px;
   background: #fff;
@@ -306,7 +306,7 @@
   font-style: normal;
   color: #a0b38b;
   padding: 6px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 .visualization-grid {
   display: grid;
@@ -326,7 +326,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #6e8259;
   border-bottom: 1px solid #e5ecdd;
 }
@@ -348,10 +348,10 @@
   align-items: center;
 }
 .histogram-panel h3 {
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .histogram-panel p {
-  font-size: 10px;
+  font-size: 0.875rem;
 }
 .histogram-panel svg {
   width: 100%;
@@ -381,7 +381,7 @@
   display: flex;
   gap: 15px;
   margin-top: 17px;
-  font-size: 9px;
+  font-size: 0.875rem;
   color: #8a9c76;
 }
 .chart-legend span:before {
@@ -408,7 +408,7 @@
   gap: 23px;
 }
 .dino-panel h2 {
-  font-size: 26px;
+  font-size: 1.625rem;
   margin: 0;
 }
 .dino-panel .info-message {
@@ -429,12 +429,12 @@
   color: #a87e39;
 }
 .recovery-panel h3 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #84652d;
   margin-bottom: 5px;
 }
 .recovery-panel p {
-  font-size: 11px;
+  font-size: 0.875rem;
   color: #a28a5e;
 }
 .recovery-panel .btn {

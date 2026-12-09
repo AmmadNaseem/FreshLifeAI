@@ -12,12 +12,12 @@
   border: 1px solid #e5ebdc;
 }
 .report-summary > div > h2 {
-  font-size: 27px;
+  font-size: 1.6875rem;
   margin: 10px 0;
 }
 .report-summary > div > p {
   color: #64814c;
-  font-size: 15px;
+  font-size: 0.9375rem;
   margin-bottom: 10px;
 }
 .confidence-score {
@@ -57,14 +57,14 @@
   gap: 30px;
 }
 .report-columns h3 {
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .probability-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 7px;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: #7c8c70;
   margin: 18px 0;
 }
@@ -95,13 +95,13 @@
   margin-bottom: 12px;
 }
 .storage-block p {
-  font-size: 11px;
+  font-size: 0.875rem;
   color: #7c8f66;
   margin: 10px 0;
 }
 .storage-block small {
   display: block;
-  font-size: 8px;
+  font-size: 0.875rem;
   line-height: 1.9;
   margin-top: 10px;
 }
@@ -118,17 +118,17 @@
 }
 .measurement-strip span {
   display: block;
-  font-size: 9px;
+  font-size: 0.875rem;
   color: #97a28b;
   margin-bottom: 10px;
 }
 .measurement-strip strong {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #708655;
   font-weight: 500;
 }
 .report-panel details {
-  font-size: 11px;
+  font-size: 0.875rem;
   line-height: 1.8;
   margin: 24px 0;
   color: #8b9a7c;
@@ -139,7 +139,7 @@
   color: #637f4f;
 }
 .report-panel details p {
-  font-size: 10px;
+  font-size: 0.875rem;
   margin: 7px 0;
 }
 .trace-steps {
@@ -156,7 +156,7 @@
   background: #f3f7ed;
   border: 1px solid #e4ebda;
   border-radius: 5px;
-  font-size: 9px;
+  font-size: 0.875rem;
 }
 .report-actions {
   display: flex;
@@ -166,7 +166,7 @@
 .report-actions .mono {
   margin-left: auto;
   color: #b4bda9;
-  font-size: 8px;
+  font-size: 0.875rem;
 }
 .comparison-inputs,
 .comparison-reports {
@@ -185,7 +185,7 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 .comparison-verdict {
   background: #e8f3db;
@@ -199,11 +199,11 @@
   color: #789c51;
 }
 .comparison-verdict h2 {
-  font-size: 20px;
+  font-size: 1.25rem;
   margin: 10px 0 7px;
 }
 .comparison-verdict p {
-  font-size: 11px;
+  font-size: 0.875rem;
 }
 .comparison-reports .report-summary {
   flex-wrap: wrap;
@@ -214,7 +214,7 @@
   height: 80px;
 }
 .comparison-reports .confidence-score {
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 .comparison-reports .report-columns {
   grid-template-columns: 1fr;
@@ -243,12 +243,12 @@
 }
 .report-list-row strong,
 .timeline-row strong {
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .report-list-row small {
   display: block;
   margin-top: 7px;
-  font-size: 10px;
+  font-size: 0.875rem;
 }
 .timeline-node {
   width: 42px;
@@ -261,7 +261,7 @@
   place-items: center;
 }
 .timeline-row p {
-  font-size: 11px;
+  font-size: 0.875rem;
   margin-top: 6px;
 }
 .timeline-row > .status-pill {
