@@ -85,6 +85,10 @@ analysis in a dedicated photo/report screen. See [mobile connection instructions
 
 ## Vision and training
 
+The web and mobile apps include a **Classical vision course lab** covering the taught
+enhancement, filtering, edge, corner, SIFT, HOG and two-frame optical-flow techniques.
+See [course alignment, purposes and visual outputs](Docs/classical-vision-course.md).
+
 The default baseline uses HSV histograms, uniform LBP texture and HOG gradients,
 with standardized SVM features and group-separated sigmoid calibration. Training
 uses the same deterministic preprocessing policy as inference. A held-out split

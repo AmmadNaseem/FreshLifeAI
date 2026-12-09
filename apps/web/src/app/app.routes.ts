@@ -13,6 +13,12 @@ export const routes: Routes = [
     path: 'workspace',
     component: WorkspaceComponent,
     children: [
+      {
+        path: 'course-lab',
+        title: 'Classical vision lab · FreshLife AI',
+        loadComponent: () =>
+          import('./features/course-lab/course-lab.component').then((m) => m.CourseLabComponent),
+      },
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',

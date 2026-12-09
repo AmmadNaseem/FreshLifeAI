@@ -14,6 +14,7 @@ export class WorkspaceComponent {
   readonly navigation: { path: string; label: string; icon: IconName }[] = [
     { path: 'dashboard', label: 'Overview', icon: 'grid' },
     { path: 'analyze', label: 'Analyze produce', icon: 'scan' },
+    { path: 'course-lab', label: 'Vision course lab', icon: 'scan' },
     { path: 'compare', label: 'Compare produce', icon: 'compare' },
     { path: 'reports', label: 'Quality reports', icon: 'report' },
     { path: 'history', label: 'History', icon: 'history' },

@@ -124,6 +124,8 @@ class ApiClient {
       Assessment(await _upload('assessments', {'file': image}));
   Future<Map<String, dynamic>> inspect(XFile image) =>
       _upload('inspections', {'file': image});
+  Future<Map<String, dynamic>> courseLab(XFile first, XFile? second) =>
+      _upload('course-lab', {'file': first, 'second': ?second});
   Future<Map<String, dynamic>> compare(XFile first, XFile second) =>
       _upload('comparisons', {'first': first, 'second': second});
   void close() => _client.close();

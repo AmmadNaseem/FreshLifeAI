@@ -64,6 +64,9 @@ class Settings(BaseSettings):
     test_fraction: float = Field(default=0.2, gt=0, lt=0.5)
     svm_c: float = Field(default=10, gt=0)
     cv_folds: int = Field(default=3, ge=2)
+    course_preview_size: int = Field(default=256, ge=128, le=512)
+    course_max_keypoints: int = Field(default=150, ge=10, le=500)
+    course_frequency_sigma: float = Field(default=25, gt=0, le=128)
 
     @field_validator("model_path", "dataset_path")
     @classmethod

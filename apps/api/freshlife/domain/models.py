@@ -60,3 +60,18 @@ class Inspection(BaseModel):
     visualizations: dict[str, str]
     histogram: dict[str, list[float]]
     feature_mode: str
+
+
+class TechniqueOutput(BaseModel):
+    id: str
+    title: str
+    purpose: str
+    interpretation: str
+    image: str | None = None
+    status: Literal["complete", "requires_second_frame", "no_features"] = "complete"
+    metrics: dict[str, float] = Field(default_factory=dict)
+
+
+class CourseLab(BaseModel):
+    techniques: list[TechniqueOutput]
+    notes: list[str]

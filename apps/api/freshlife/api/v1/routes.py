@@ -1,11 +1,30 @@
-from fastapi import APIRouter, Request, UploadFile
+from fastapi import APIRouter, HTTPException, Request, UploadFile
 
 from freshlife.api.dependencies import InspectorDependency, PipelineDependency
 from freshlife.api.uploads import process_upload
 from freshlife.application.pipeline import compare
-from freshlife.domain.models import Assessment, Comparison, Inspection
+from freshlife.domain.models import Assessment, Comparison, CourseLab, Inspection
 
 router = APIRouter(prefix="/api/v1")
+
+
+@router.post("/course-lab", response_model=CourseLab, tags=["analysis"])
+async def course_lab(file: UploadFile, request: Request, second: UploadFile | None = None):
+    try:
+        later = None
+        if second is not None:
+            later = await second.read(request.app.state.settings.max_upload_bytes + 1)
+            if len(later) > request.app.state.settings.max_upload_bytes:
+                raise HTTPException(
+                    status_code=413, detail="Second image exceeds the upload limit."
+                )
+        return await process_upload(
+            file, request, lambda content: request.app.state.course_lab(content, second=later)
+        )
+    finally:
+        await file.close()
+        if second is not None:
+            await second.close()
 
 
 @router.get("/health", tags=["system"])

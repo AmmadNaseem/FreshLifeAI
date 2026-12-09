@@ -10,6 +10,7 @@ import '../widgets/scan_overlay.dart';
 import '../widgets/studio_card.dart';
 import '../widgets/brand_splash.dart';
 import 'analysis_screen.dart';
+import 'course_lab_screen.dart';
 import 'comparison_screen.dart';
 import 'live_camera_screen.dart';
 import 'onboarding_screen.dart';
@@ -231,6 +232,17 @@ class _ProduceScreenState extends State<ProduceScreen> {
       const Text(
         'A thoughtful workflow',
         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      ),
+      const SizedBox(height: 12),
+      OutlinedButton.icon(
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => CourseLabScreen(api: _controller.api),
+          ),
+        ),
+        icon: const Icon(Icons.science_outlined),
+        label: const Text('Explore classical vision techniques'),
       ),
       const SizedBox(height: 12),
       const Text(

@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from freshlife.api.v1.routes import router
-from freshlife.core.bootstrap import build_inspector, build_pipeline
+from freshlife.core.bootstrap import build_course_lab, build_inspector, build_pipeline
 from freshlife.core.config import Settings, get_settings
 
 
@@ -20,6 +20,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         application.state.pipeline = build_pipeline(config)
         application.state.model_ready = application.state.pipeline.classifier.ready
         application.state.inspector = build_inspector(config)
+        application.state.course_lab = build_course_lab(config)
         application.state.inference_slots = asyncio.Semaphore(config.inference_concurrency)
         yield
 
