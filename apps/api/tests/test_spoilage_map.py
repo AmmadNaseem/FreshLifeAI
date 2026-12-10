@@ -211,3 +211,13 @@ def test_pipeline_returns_the_spoilage_map(trained_classifier):
     assert SPOILAGE_STAGE in report.stages
     disabled = settings.model_copy(update={"spoilage_map_enabled": False})
     assert build_pipeline(disabled).run(buffer.getvalue()).spoilage_map is None
+
+
+def test_colour_map_for_unknown_items_has_outlines_but_no_heat():
+    explainer = OcclusionSpoilageExplainer(load_settings(), DarkSpotScorer())
+    result = explainer.explain_colour(produce_photo())
+    assert result is not None
+    assert result.method == "lab_defect_segmentation"
+    assert result.peak_evidence == 0 and result.regions
+    assert all(region.model_evidence == 0 for region in result.regions)
+    assert base64.b64decode(result.overlay.split(",", 1)[1])

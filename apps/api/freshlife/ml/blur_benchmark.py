@@ -9,6 +9,10 @@ Configurations:
   no_recovery  one pass, sharpening disabled (what the classifier sees unaided)
   single_pass  one pass with the rule planner's first choice (sharpening if blurred)
   agent_loop   up to FRESHLIFE_AGENT_MAX_ATTEMPTS passes, re-planning when uncertain
+               and the photo needs recovery (FRESHLIFE_AGENT_RETRY_SCOPE=recovery)
+  agent_always the same, re-planning after any uncertain result (scope always)
+
+The open-set check is off too: every test image is one of the trained kinds.
 
 Usage:
   python -m freshlife.ml.blur_benchmark --manifest artifacts/<run>/manifest.json
@@ -98,12 +102,14 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
-def configurations(settings: Settings) -> dict[str, tuple[int, list[str]]]:
+def configurations(settings: Settings) -> dict[str, tuple[int, list[str], str]]:
     methods = list(settings.sharpen_methods)
+    attempts = settings.agent_max_attempts
     return {
-        "no_recovery": (1, []),
-        "single_pass": (1, methods),
-        "agent_loop": (settings.agent_max_attempts, methods),
+        "no_recovery": (1, [], "recovery"),
+        "single_pass": (1, methods, "recovery"),
+        "agent_loop": (attempts, methods, "recovery"),
+        "agent_always": (attempts, methods, "always"),
     }
 
 
@@ -113,10 +119,10 @@ def run(settings: Settings, items, sigmas: list[float]) -> dict:
         raise SystemExit(f"No classifier at {settings.model_path}; train one first.")
     base_policy = pipeline.policy
     results: dict = {}
-    for name, (attempts, methods) in configurations(settings).items():
+    for name, (attempts, methods, scope) in configurations(settings).items():
         variant = settings.model_copy(update={"sharpen_methods": methods})
         pipeline.policy = replace(
-            base_policy, max_attempts=attempts, sharpen_methods=tuple(methods)
+            base_policy, max_attempts=attempts, sharpen_methods=tuple(methods), retry_scope=scope
         )
         pipeline.planner = RulePlanner(variant)
         pipeline.processor.settings = variant
@@ -180,12 +186,15 @@ def main() -> None:
     args = parser.parse_args()
     settings = load_settings(
         produce_gate="off",
+        open_set_enabled=False,
         spoilage_map_enabled=False,
         planner_provider="rules",
         advice_writer="template",
     )
-    manifest = args.manifest if args.manifest is None or args.manifest.is_absolute() else (
-        ROOT / args.manifest
+    manifest = (
+        args.manifest
+        if args.manifest is None or args.manifest.is_absolute()
+        else (ROOT / args.manifest)
     )
     items = test_images(settings, manifest, args.limit_per_class)
     sigmas = [float(value) for value in args.sigmas.split(",")]
@@ -200,8 +209,8 @@ def main() -> None:
                 "manifest": str(manifest) if manifest else None,
                 "sigmas": sigmas,
                 "configurations": {
-                    name: {"max_attempts": a, "sharpen_methods": m}
-                    for name, (a, m) in configurations(settings).items()
+                    name: {"max_attempts": a, "sharpen_methods": m, "retry_scope": scope}
+                    for name, (a, m, scope) in configurations(settings).items()
                 },
                 "results": results,
             },

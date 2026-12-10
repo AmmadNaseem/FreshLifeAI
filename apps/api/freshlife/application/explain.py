@@ -29,3 +29,14 @@ def explain_spoilage(
     except Exception:
         logger.exception("spoilage map failed; returning the assessment without it")
         return None
+
+
+def explain_colour(explainer: SpoilageExplainer | None, image: np.ndarray) -> SpoilageMap | None:
+    """Colour and texture outlines for an item outside the trained classes."""
+    if explainer is None:
+        return None
+    try:
+        return explainer.explain_colour(image)
+    except Exception:
+        logger.exception("colour spoilage map failed; returning the assessment without it")
+        return None

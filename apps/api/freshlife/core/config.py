@@ -127,6 +127,36 @@ class Settings(BaseSettings):
     # Versioned, cited storage knowledge base, and who phrases the advice from it.
     knowledge_path: Path
     advice_writer: Literal["template", "llm"]
+    # recovery: re-plan only photos that need recovery (blur or bad exposure).
+    agent_retry_scope: Literal["recovery", "always"]
+    # A Fresh result is not verified above this discoloured share (spoilage map, %).
+    fresh_max_discoloured_percent: float = Field(gt=0, le=100)
+    # Open-set check: is the item one of the trained produce kinds?
+    open_set_enabled: bool
+    open_set_rule: Literal["either", "both", "clip", "ood"]
+    open_set_clip_threshold: float = Field(ge=0, le=1)
+    open_set_ood_threshold: float = Field(gt=0)
+    open_set_stats_path: Path
+    open_set_target_accept: float = Field(gt=0.5, lt=1)
+    # Items outside the trained classes: CLIP vocabulary plus a vision language model.
+    produce_vocabulary_path: Path
+    estimate_top_k: int = Field(ge=1, le=20)
+    estimate_clip_min_probability: float = Field(ge=0, le=1)
+    estimate_vision_min_confidence: float = Field(ge=0, le=1)
+    vision_provider: Literal["gemini", "groq", "openai", "anthropic", "off"]
+    vision_model: str
+    vision_image_size: int = Field(ge=224, le=2048)
+    vision_jpeg_quality: int = Field(ge=1, le=100)
+    # Retrieval (RAG) over the storage sources, for items outside the trained classes.
+    rag_sources_path: Path
+    rag_index_path: Path
+    rag_embedding_model: str
+    rag_embedding_revision: str
+    rag_query_prefix: str
+    rag_pooling: Literal["cls", "mean"]
+    rag_top_k: int = Field(ge=1, le=50)
+    rag_min_score: float = Field(ge=-1, le=1)
+    rag_batch_size: int = Field(ge=1, le=256)
 
     @model_validator(mode="after")
     def check_quality_bounds(self) -> "Settings":
@@ -154,7 +184,15 @@ class Settings(BaseSettings):
             raise ValueError("FRESHLIFE_LOCAL_HOST must be a loopback address, such as 127.0.0.1.")
         return value
 
-    @field_validator("model_path", "dataset_path", "knowledge_path")
+    @field_validator(
+        "model_path",
+        "dataset_path",
+        "knowledge_path",
+        "open_set_stats_path",
+        "produce_vocabulary_path",
+        "rag_sources_path",
+        "rag_index_path",
+    )
     @classmethod
     def resolve_project_path(cls, value: Path) -> Path:
         return value if value.is_absolute() else ROOT / value

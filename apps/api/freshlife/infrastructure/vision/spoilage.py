@@ -27,6 +27,7 @@ from freshlife.domain.models import Prediction, SpoilageMap, SpoilageRegion
 from freshlife.domain.ports import SpoilageScorer
 
 METHOD = "occlusion_sensitivity+lab_defect_segmentation"
+COLOUR_METHOD = "lab_defect_segmentation"
 TARGET = "Semi-fresh or Rotten"
 # Outline tint (BGR): a cool cyan that contrasts with the warm heatmap colours.
 OUTLINE_BGR = (212, 227, 127)
@@ -35,6 +36,9 @@ OUTLINE_BGR = (212, 227, 127)
 LEGEND = (
     "Glowing areas are where the app sees signs of spoilage. Outlined, tinted spots look "
     "darker, greyer or more wrinkled than healthy skin."
+)
+COLOUR_LEGEND = (
+    "Outlined, tinted spots look darker, greyer or more wrinkled than the rest of the item."
 )
 
 
@@ -243,6 +247,19 @@ def defect_regions(
     return regions[: settings.spoilage_map_max_regions]
 
 
+def kept_defects(defects: np.ndarray, produce: np.ndarray, settings: Settings) -> np.ndarray:
+    """Defect pixels in regions large enough to outline."""
+    kept = np.zeros_like(defects)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(defects.astype(np.uint8), 8)
+    produce_area = max(int(produce.sum()), 1)
+    for label in range(1, count):
+        if stats[label, cv2.CC_STAT_AREA] / produce_area >= (
+            settings.spoilage_map_min_region_fraction
+        ):
+            kept |= labels == label
+    return kept
+
+
 class OcclusionSpoilageExplainer:
     """Builds the spoilage overlay from a classifier scorer and colour analysis."""
 
@@ -266,14 +283,7 @@ class OcclusionSpoilageExplainer:
         )
         heat = upsample_heat(grid_heat, view.shape[:2], produce)
         regions = defect_regions(defects, produce, heat, settings)
-        kept = np.zeros_like(defects)
-        count, labels, stats, _ = cv2.connectedComponentsWithStats(defects.astype(np.uint8), 8)
-        produce_area = max(int(produce.sum()), 1)
-        for label in range(1, count):
-            if stats[label, cv2.CC_STAT_AREA] / produce_area >= (
-                settings.spoilage_map_min_region_fraction
-            ):
-                kept |= labels == label
+        kept = kept_defects(defects, produce, settings)
         notes = [
             "This is a visual guide, not a food-safety test.",
             "Stems, stickers and natural marks can be outlined too. An item that is dark "
@@ -296,8 +306,49 @@ class OcclusionSpoilageExplainer:
             height=view.shape[0],
             baseline_score=baseline,
             peak_evidence=min(1.0, float(grid_heat.max()) / settings.spoilage_map_heat_scale),
-            affected_area_percent=None if whole_frame else 100 * float(kept.sum()) / produce_area,
+            affected_area_percent=None
+            if whole_frame
+            else 100 * float(kept.sum()) / max(int(produce.sum()), 1),
             regions=regions,
             legend=LEGEND,
+            notes=notes,
+        )
+
+    def explain_colour(self, original: np.ndarray) -> SpoilageMap | None:
+        """Outlines only: the classifier was not trained on this item, so there is no
+        model evidence (no heatmap), just colour and texture analysis."""
+        settings = self.settings
+        view = resize_longest(original, settings.spoilage_map_size)
+        lab = cv2.cvtColor(view, cv2.COLOR_BGR2LAB)
+        produce, whole_frame = foreground_mask(lab, settings)
+        defects = defect_mask(lab, produce, settings)
+        empty = np.zeros(view.shape[:2], dtype=np.float32)
+        kept = kept_defects(defects, produce, settings)
+        regions = defect_regions(defects, produce, empty, settings)
+        notes = [
+            "This item is outside the trained model, so only colour and texture are "
+            "outlined; there is no model heatmap.",
+            "This is a visual guide, not a food-safety test. Natural colour patterns, "
+            "stems and stickers can be outlined too.",
+        ]
+        if whole_frame:
+            regions, kept = [], np.zeros_like(kept)
+            notes.append(
+                "The item could not be told apart from the background, so no damaged area "
+                "is given. A plain background that contrasts with the item works best."
+            )
+        return SpoilageMap(
+            method=COLOUR_METHOD,
+            target=TARGET,
+            overlay=render_overlay(view, empty, kept, settings),
+            width=view.shape[1],
+            height=view.shape[0],
+            baseline_score=0.0,
+            peak_evidence=0.0,
+            affected_area_percent=None
+            if whole_frame
+            else 100 * float(kept.sum()) / max(int(produce.sum()), 1),
+            regions=regions,
+            legend=COLOUR_LEGEND,
             notes=notes,
         )

@@ -5,7 +5,14 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from freshlife.domain.models import Citation, FreshnessRule, KnowledgeEntry, ProduceFacts
+from freshlife.domain.models import (
+    Citation,
+    FreshnessRule,
+    GeneralKnowledge,
+    KnowledgeEntry,
+    ProduceFacts,
+    SourcedNote,
+)
 
 
 class _Source(BaseModel):
@@ -28,6 +35,7 @@ class _KnowledgeFile(BaseModel):
     sources: dict[str, _Source]
     freshness: dict[str, FreshnessRule]
     rotten_safety: _RottenSafety
+    general: list[SourcedNote]
     items: dict[str, _ItemFacts]
 
 
@@ -36,7 +44,7 @@ class JsonStorageKnowledge:
 
     def __init__(self, path: Path):
         data = _KnowledgeFile.model_validate(json.loads(path.read_text(encoding="utf-8")))
-        used = {data.rotten_safety.source}
+        used = {data.rotten_safety.source, *(note.source for note in data.general)}
         for item in data.items.values():
             used.update(entry.source for entry in item.shelf_life)
             used.update(
@@ -55,6 +63,22 @@ class JsonStorageKnowledge:
     def produce(self) -> set[str]:
         return set(self.data.items)
 
+    def citations(self) -> dict[str, Citation]:
+        return {
+            key: Citation(id=key, title=source.title, url=source.url)
+            for key, source in self.data.sources.items()
+        }
+
+    def general(self) -> GeneralKnowledge:
+        return GeneralKnowledge(
+            version=self.data.version,
+            freshness=self.data.freshness,
+            rotten_safety=self.data.rotten_safety.steps,
+            rotten_safety_source=self.data.rotten_safety.source,
+            general=self.data.general,
+            citations=self.citations(),
+        )
+
     def lookup(self, produce: str) -> KnowledgeEntry | None:
         item = self.data.items.get(produce)
         if item is None:
@@ -65,8 +89,5 @@ class JsonStorageKnowledge:
             freshness=self.data.freshness,
             rotten_safety=self.data.rotten_safety.steps,
             rotten_safety_source=self.data.rotten_safety.source,
-            citations={
-                key: Citation(id=key, title=source.title, url=source.url)
-                for key, source in self.data.sources.items()
-            },
+            citations=self.citations(),
         )

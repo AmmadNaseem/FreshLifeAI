@@ -81,8 +81,10 @@ class RunnablePlanner:
         return self.runnable.invoke(PlanRequest.of(quality, tried))
 
 
-def build_chat_model(settings: Settings):
-    provider = settings.planner_provider
+def build_chat_model(settings: Settings, provider: str | None = None, model: str | None = None):
+    """Chat model for a provider (the planner's by default) and model name (the
+    provider's configured model by default)."""
+    provider = provider or settings.planner_provider
     key = getattr(settings, f"{provider}_api_key")
     if not key or not key.get_secret_value().strip():
         raise ValueError(f"Set {provider.upper()}_API_KEY in the backend .env file.")
@@ -95,16 +97,16 @@ def build_chat_model(settings: Settings):
     if provider == "anthropic":
         from langchain_anthropic import ChatAnthropic
 
-        return ChatAnthropic(model_name=settings.llm_model, **options)
+        return ChatAnthropic(model_name=model or settings.llm_model, **options)
     from langchain_openai import ChatOpenAI
 
     if provider in {"gemini", "groq"}:
         return ChatOpenAI(
-            model=getattr(settings, f"{provider}_model"),
+            model=model or getattr(settings, f"{provider}_model"),
             base_url=getattr(settings, f"{provider}_base_url"),
             **options,
         )
-    return ChatOpenAI(model=settings.llm_model, **options)
+    return ChatOpenAI(model=model or settings.llm_model, **options)
 
 
 def build_planner(settings: Settings) -> RunnablePlanner:

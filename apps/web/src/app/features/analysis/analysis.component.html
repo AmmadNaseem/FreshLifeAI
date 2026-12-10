@@ -375,7 +375,21 @@
   (state.stage() === 'results' || state.stage() === 'verification') && state.report();
   as report
 ) {
-  @if (report.status !== 'verified') {
+  @if (report.status === 'estimated') {
+    <div class="recovery-panel estimate-banner">
+      <fl-icon name="leaf" [size]="28" />
+      <div>
+        <h3>Estimated: this item is outside the trained model.</h3>
+        <p>{{ report.explanation?.summary }}</p>
+        @if (report.explanation; as explanation) {
+          <p>{{ explanation.next_step }}</p>
+        }
+      </div>
+      <button type="button" class="btn btn-outline" (click)="state.navigate('upload')">
+        Try another image
+      </button>
+    </div>
+  } @else if (report.status !== 'verified') {
     <div class="recovery-panel">
       <fl-icon name="warning" [size]="28" />
       <div>

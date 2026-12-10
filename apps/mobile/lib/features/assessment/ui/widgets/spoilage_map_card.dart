@@ -54,33 +54,34 @@ class _SpoilageMapCardState extends State<SpoilageMapCard> {
     final aspect = map.width > 0 && map.height > 0
         ? map.width / map.height
         : 1.0;
+    final colourOnly = map.colourOnly;
     return StudioCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Where we see spoilage',
+          Text(
+            colourOnly ? 'Discoloured areas' : 'Where we see spoilage',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           if (preview != null && overlay != null) ...[
             const SizedBox(height: 12),
             SegmentedButton<_SpoilageView>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(
+              segments: [
+                const ButtonSegment(
                   value: _SpoilageView.both,
                   icon: Icon(Icons.compare_outlined),
                   label: Text('Both'),
                 ),
-                ButtonSegment(
+                const ButtonSegment(
                   value: _SpoilageView.photo,
                   icon: Icon(Icons.photo_outlined),
                   label: Text('Photo'),
                 ),
                 ButtonSegment(
                   value: _SpoilageView.heatmap,
-                  icon: Icon(Icons.local_fire_department_outlined),
-                  label: Text('Heatmap'),
+                  icon: const Icon(Icons.local_fire_department_outlined),
+                  label: Text(colourOnly ? 'Outlines' : 'Heatmap'),
                 ),
               ],
               selected: {_view},
@@ -111,12 +112,14 @@ class _SpoilageMapCardState extends State<SpoilageMapCard> {
             final area? => _percent(area / 100),
             null => 'Not estimated',
           }),
-          _row('Spoilage score', _percent(map.baselineScore, 0)),
-          _row('Strongest glow', _percent(map.peakEvidence, 0)),
+          if (!colourOnly) ...[
+            _row('Spoilage score', _percent(map.baselineScore, 0)),
+            _row('Strongest glow', _percent(map.peakEvidence, 0)),
+          ],
           ...map.regions.indexed.map(
             (entry) => _row(
               'Spot ${entry.$1 + 1} · ${_percent(entry.$2.areaPercent / 100)} of the item',
-              'glow ${_percent(entry.$2.modelEvidence, 0)}',
+              colourOnly ? '' : 'glow ${_percent(entry.$2.modelEvidence, 0)}',
             ),
           ),
           Material(
@@ -125,12 +128,13 @@ class _SpoilageMapCardState extends State<SpoilageMapCard> {
               tilePadding: EdgeInsets.zero,
               title: const Text('How to read this map'),
               children: [
-                const Text(
-                  'We hide one part of the photo at a time and check it again. '
-                  'If the item looks less spoiled with a spot hidden, that spot glows. '
-                  'The brighter the glow, the more it counted.',
-                  style: TextStyle(height: 1.6),
-                ),
+                if (!colourOnly)
+                  const Text(
+                    'We hide one part of the photo at a time and check it again. '
+                    'If the item looks less spoiled with a spot hidden, that spot glows. '
+                    'The brighter the glow, the more it counted.',
+                    style: TextStyle(height: 1.6),
+                  ),
                 ...map.notes.map(
                   (note) => Padding(
                     padding: const EdgeInsets.only(top: 8),

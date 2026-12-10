@@ -2050,7 +2050,7 @@ as String,
 /// @nodoc
 mixin _$StorageGuidance {
 
- String get advice; String? get source; String? get sourceUrl; String? get produce; String? get freshness;@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) AdviceAction? get action; String? get freshnessGuidance; String? get location; List<ShelfLife> get shelfLife; String? get idealTemperature; String? get ethylene; String? get keepApart; List<String> get safety; List<Citation> get citations; String get phrasedBy; String? get knowledgeVersion;
+ String get advice; String? get source; String? get sourceUrl; String? get produce; String? get freshness;@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) AdviceAction? get action; String? get freshnessGuidance; String? get location; List<ShelfLife> get shelfLife; String? get idealTemperature; String? get ethylene; String? get keepApart; List<String> get safety; List<Citation> get citations; String get phrasedBy; String? get knowledgeVersion;@JsonKey(unknownEnumValue: AdviceGrounding.direct) AdviceGrounding get grounding; List<String> get matched;
 /// Create a copy of StorageGuidance
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2064,20 +2064,20 @@ $StorageGuidanceCopyWith<StorageGuidance> get copyWith => _$StorageGuidanceCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as StorageGuidance;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageGuidance&&(identical(other.advice, _this.advice) || other.advice == _this.advice)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.sourceUrl, _this.sourceUrl) || other.sourceUrl == _this.sourceUrl)&&(identical(other.produce, _this.produce) || other.produce == _this.produce)&&(identical(other.freshness, _this.freshness) || other.freshness == _this.freshness)&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.freshnessGuidance, _this.freshnessGuidance) || other.freshnessGuidance == _this.freshnessGuidance)&&(identical(other.location, _this.location) || other.location == _this.location)&&const DeepCollectionEquality().equals(other.shelfLife, _this.shelfLife)&&(identical(other.idealTemperature, _this.idealTemperature) || other.idealTemperature == _this.idealTemperature)&&(identical(other.ethylene, _this.ethylene) || other.ethylene == _this.ethylene)&&(identical(other.keepApart, _this.keepApart) || other.keepApart == _this.keepApart)&&const DeepCollectionEquality().equals(other.safety, _this.safety)&&const DeepCollectionEquality().equals(other.citations, _this.citations)&&(identical(other.phrasedBy, _this.phrasedBy) || other.phrasedBy == _this.phrasedBy)&&(identical(other.knowledgeVersion, _this.knowledgeVersion) || other.knowledgeVersion == _this.knowledgeVersion));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageGuidance&&(identical(other.advice, _this.advice) || other.advice == _this.advice)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.sourceUrl, _this.sourceUrl) || other.sourceUrl == _this.sourceUrl)&&(identical(other.produce, _this.produce) || other.produce == _this.produce)&&(identical(other.freshness, _this.freshness) || other.freshness == _this.freshness)&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.freshnessGuidance, _this.freshnessGuidance) || other.freshnessGuidance == _this.freshnessGuidance)&&(identical(other.location, _this.location) || other.location == _this.location)&&const DeepCollectionEquality().equals(other.shelfLife, _this.shelfLife)&&(identical(other.idealTemperature, _this.idealTemperature) || other.idealTemperature == _this.idealTemperature)&&(identical(other.ethylene, _this.ethylene) || other.ethylene == _this.ethylene)&&(identical(other.keepApart, _this.keepApart) || other.keepApart == _this.keepApart)&&const DeepCollectionEquality().equals(other.safety, _this.safety)&&const DeepCollectionEquality().equals(other.citations, _this.citations)&&(identical(other.phrasedBy, _this.phrasedBy) || other.phrasedBy == _this.phrasedBy)&&(identical(other.knowledgeVersion, _this.knowledgeVersion) || other.knowledgeVersion == _this.knowledgeVersion)&&(identical(other.grounding, _this.grounding) || other.grounding == _this.grounding)&&const DeepCollectionEquality().equals(other.matched, _this.matched));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as StorageGuidance;
-  return Object.hash(runtimeType,_this.advice,_this.source,_this.sourceUrl,_this.produce,_this.freshness,_this.action,_this.freshnessGuidance,_this.location,const DeepCollectionEquality().hash(_this.shelfLife),_this.idealTemperature,_this.ethylene,_this.keepApart,const DeepCollectionEquality().hash(_this.safety),const DeepCollectionEquality().hash(_this.citations),_this.phrasedBy,_this.knowledgeVersion);
+  return Object.hash(runtimeType,_this.advice,_this.source,_this.sourceUrl,_this.produce,_this.freshness,_this.action,_this.freshnessGuidance,_this.location,const DeepCollectionEquality().hash(_this.shelfLife),_this.idealTemperature,_this.ethylene,_this.keepApart,const DeepCollectionEquality().hash(_this.safety),const DeepCollectionEquality().hash(_this.citations),_this.phrasedBy,_this.knowledgeVersion,_this.grounding,const DeepCollectionEquality().hash(_this.matched));
 }
 
 @override
 String toString() {
   final _this = this as StorageGuidance;
-  return 'StorageGuidance(advice: ${_this.advice}, source: ${_this.source}, sourceUrl: ${_this.sourceUrl}, produce: ${_this.produce}, freshness: ${_this.freshness}, action: ${_this.action}, freshnessGuidance: ${_this.freshnessGuidance}, location: ${_this.location}, shelfLife: ${_this.shelfLife}, idealTemperature: ${_this.idealTemperature}, ethylene: ${_this.ethylene}, keepApart: ${_this.keepApart}, safety: ${_this.safety}, citations: ${_this.citations}, phrasedBy: ${_this.phrasedBy}, knowledgeVersion: ${_this.knowledgeVersion})';
+  return 'StorageGuidance(advice: ${_this.advice}, source: ${_this.source}, sourceUrl: ${_this.sourceUrl}, produce: ${_this.produce}, freshness: ${_this.freshness}, action: ${_this.action}, freshnessGuidance: ${_this.freshnessGuidance}, location: ${_this.location}, shelfLife: ${_this.shelfLife}, idealTemperature: ${_this.idealTemperature}, ethylene: ${_this.ethylene}, keepApart: ${_this.keepApart}, safety: ${_this.safety}, citations: ${_this.citations}, phrasedBy: ${_this.phrasedBy}, knowledgeVersion: ${_this.knowledgeVersion}, grounding: ${_this.grounding}, matched: ${_this.matched})';
 }
 
 
@@ -2088,7 +2088,7 @@ abstract mixin class $StorageGuidanceCopyWith<$Res>  {
   factory $StorageGuidanceCopyWith(StorageGuidance value, $Res Function(StorageGuidance) _then) = _$StorageGuidanceCopyWithImpl;
 @useResult
 $Res call({
- String advice, String? source, String? sourceUrl, String? produce, String? freshness,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) AdviceAction? action, String? freshnessGuidance, String? location, List<ShelfLife> shelfLife, String? idealTemperature, String? ethylene, String? keepApart, List<String> safety, List<Citation> citations, String phrasedBy, String? knowledgeVersion
+ String advice, String? source, String? sourceUrl, String? produce, String? freshness,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) AdviceAction? action, String? freshnessGuidance, String? location, List<ShelfLife> shelfLife, String? idealTemperature, String? ethylene, String? keepApart, List<String> safety, List<Citation> citations, String phrasedBy, String? knowledgeVersion,@JsonKey(unknownEnumValue: AdviceGrounding.direct) AdviceGrounding grounding, List<String> matched
 });
 
 
@@ -2105,7 +2105,7 @@ class _$StorageGuidanceCopyWithImpl<$Res>
 
 /// Create a copy of StorageGuidance
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? advice = null,Object? source = freezed,Object? sourceUrl = freezed,Object? produce = freezed,Object? freshness = freezed,Object? action = freezed,Object? freshnessGuidance = freezed,Object? location = freezed,Object? shelfLife = null,Object? idealTemperature = freezed,Object? ethylene = freezed,Object? keepApart = freezed,Object? safety = null,Object? citations = null,Object? phrasedBy = null,Object? knowledgeVersion = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? advice = null,Object? source = freezed,Object? sourceUrl = freezed,Object? produce = freezed,Object? freshness = freezed,Object? action = freezed,Object? freshnessGuidance = freezed,Object? location = freezed,Object? shelfLife = null,Object? idealTemperature = freezed,Object? ethylene = freezed,Object? keepApart = freezed,Object? safety = null,Object? citations = null,Object? phrasedBy = null,Object? knowledgeVersion = freezed,Object? grounding = null,Object? matched = null,}) {
   return _then(StorageGuidance(
 advice: null == advice ? _self.advice : advice // ignore: cast_nullable_to_non_nullable
 as String,source: freezed == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
@@ -2123,7 +2123,9 @@ as String?,safety: null == safety ? _self.safety : safety // ignore: cast_nullab
 as List<String>,citations: null == citations ? _self.citations : citations // ignore: cast_nullable_to_non_nullable
 as List<Citation>,phrasedBy: null == phrasedBy ? _self.phrasedBy : phrasedBy // ignore: cast_nullable_to_non_nullable
 as String,knowledgeVersion: freezed == knowledgeVersion ? _self.knowledgeVersion : knowledgeVersion // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,grounding: null == grounding ? _self.grounding : grounding // ignore: cast_nullable_to_non_nullable
+as AdviceGrounding,matched: null == matched ? _self.matched : matched // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -2208,10 +2210,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String advice,  String? source,  String? sourceUrl,  String? produce,  String? freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  AdviceAction? action,  String? freshnessGuidance,  String? location,  List<ShelfLife> shelfLife,  String? idealTemperature,  String? ethylene,  String? keepApart,  List<String> safety,  List<Citation> citations,  String phrasedBy,  String? knowledgeVersion)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String advice,  String? source,  String? sourceUrl,  String? produce,  String? freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  AdviceAction? action,  String? freshnessGuidance,  String? location,  List<ShelfLife> shelfLife,  String? idealTemperature,  String? ethylene,  String? keepApart,  List<String> safety,  List<Citation> citations,  String phrasedBy,  String? knowledgeVersion, @JsonKey(unknownEnumValue: AdviceGrounding.direct)  AdviceGrounding grounding,  List<String> matched)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StorageGuidance() when $default != null:
-return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.freshness,_that.action,_that.freshnessGuidance,_that.location,_that.shelfLife,_that.idealTemperature,_that.ethylene,_that.keepApart,_that.safety,_that.citations,_that.phrasedBy,_that.knowledgeVersion);case _:
+return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.freshness,_that.action,_that.freshnessGuidance,_that.location,_that.shelfLife,_that.idealTemperature,_that.ethylene,_that.keepApart,_that.safety,_that.citations,_that.phrasedBy,_that.knowledgeVersion,_that.grounding,_that.matched);case _:
   return orElse();
 
 }
@@ -2229,10 +2231,10 @@ return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.fr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String advice,  String? source,  String? sourceUrl,  String? produce,  String? freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  AdviceAction? action,  String? freshnessGuidance,  String? location,  List<ShelfLife> shelfLife,  String? idealTemperature,  String? ethylene,  String? keepApart,  List<String> safety,  List<Citation> citations,  String phrasedBy,  String? knowledgeVersion)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String advice,  String? source,  String? sourceUrl,  String? produce,  String? freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  AdviceAction? action,  String? freshnessGuidance,  String? location,  List<ShelfLife> shelfLife,  String? idealTemperature,  String? ethylene,  String? keepApart,  List<String> safety,  List<Citation> citations,  String phrasedBy,  String? knowledgeVersion, @JsonKey(unknownEnumValue: AdviceGrounding.direct)  AdviceGrounding grounding,  List<String> matched)  $default,) {final _that = this;
 switch (_that) {
 case _StorageGuidance():
-return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.freshness,_that.action,_that.freshnessGuidance,_that.location,_that.shelfLife,_that.idealTemperature,_that.ethylene,_that.keepApart,_that.safety,_that.citations,_that.phrasedBy,_that.knowledgeVersion);case _:
+return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.freshness,_that.action,_that.freshnessGuidance,_that.location,_that.shelfLife,_that.idealTemperature,_that.ethylene,_that.keepApart,_that.safety,_that.citations,_that.phrasedBy,_that.knowledgeVersion,_that.grounding,_that.matched);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2249,10 +2251,10 @@ return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.fr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String advice,  String? source,  String? sourceUrl,  String? produce,  String? freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  AdviceAction? action,  String? freshnessGuidance,  String? location,  List<ShelfLife> shelfLife,  String? idealTemperature,  String? ethylene,  String? keepApart,  List<String> safety,  List<Citation> citations,  String phrasedBy,  String? knowledgeVersion)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String advice,  String? source,  String? sourceUrl,  String? produce,  String? freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)  AdviceAction? action,  String? freshnessGuidance,  String? location,  List<ShelfLife> shelfLife,  String? idealTemperature,  String? ethylene,  String? keepApart,  List<String> safety,  List<Citation> citations,  String phrasedBy,  String? knowledgeVersion, @JsonKey(unknownEnumValue: AdviceGrounding.direct)  AdviceGrounding grounding,  List<String> matched)?  $default,) {final _that = this;
 switch (_that) {
 case _StorageGuidance() when $default != null:
-return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.freshness,_that.action,_that.freshnessGuidance,_that.location,_that.shelfLife,_that.idealTemperature,_that.ethylene,_that.keepApart,_that.safety,_that.citations,_that.phrasedBy,_that.knowledgeVersion);case _:
+return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.freshness,_that.action,_that.freshnessGuidance,_that.location,_that.shelfLife,_that.idealTemperature,_that.ethylene,_that.keepApart,_that.safety,_that.citations,_that.phrasedBy,_that.knowledgeVersion,_that.grounding,_that.matched);case _:
   return null;
 
 }
@@ -2264,7 +2266,7 @@ return $default(_that.advice,_that.source,_that.sourceUrl,_that.produce,_that.fr
 @JsonSerializable()
 
 class _StorageGuidance extends StorageGuidance {
-  const _StorageGuidance({required this.advice, this.source, this.sourceUrl, this.produce, this.freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.action, this.freshnessGuidance, this.location,  List<ShelfLife> shelfLife = const <ShelfLife>[], this.idealTemperature, this.ethylene, this.keepApart,  List<String> safety = const <String>[],  List<Citation> citations = const <Citation>[], this.phrasedBy = 'template', this.knowledgeVersion}): _shelfLife = shelfLife,_safety = safety,_citations = citations,super._();
+  const _StorageGuidance({required this.advice, this.source, this.sourceUrl, this.produce, this.freshness, @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.action, this.freshnessGuidance, this.location,  List<ShelfLife> shelfLife = const <ShelfLife>[], this.idealTemperature, this.ethylene, this.keepApart,  List<String> safety = const <String>[],  List<Citation> citations = const <Citation>[], this.phrasedBy = 'template', this.knowledgeVersion, @JsonKey(unknownEnumValue: AdviceGrounding.direct) this.grounding = AdviceGrounding.direct,  List<String> matched = const <String>[]}): _shelfLife = shelfLife,_safety = safety,_citations = citations,_matched = matched,super._();
   factory _StorageGuidance.fromJson(Map<String, dynamic> json) => _$StorageGuidanceFromJson(json);
 
 @override final  String advice;
@@ -2301,6 +2303,14 @@ class _StorageGuidance extends StorageGuidance {
 
 @override@JsonKey() final  String phrasedBy;
 @override final  String? knowledgeVersion;
+@override@JsonKey(unknownEnumValue: AdviceGrounding.direct) final  AdviceGrounding grounding;
+ final  List<String> _matched;
+@override@JsonKey() List<String> get matched {
+  if (_matched is EqualUnmodifiableListView) return _matched;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_matched);
+}
+
 
 /// Create a copy of StorageGuidance
 /// with the given fields replaced by the non-null parameter values.
@@ -2315,18 +2325,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageGuidance&&(identical(other.advice, advice) || other.advice == advice)&&(identical(other.source, source) || other.source == source)&&(identical(other.sourceUrl, sourceUrl) || other.sourceUrl == sourceUrl)&&(identical(other.produce, produce) || other.produce == produce)&&(identical(other.freshness, freshness) || other.freshness == freshness)&&(identical(other.action, action) || other.action == action)&&(identical(other.freshnessGuidance, freshnessGuidance) || other.freshnessGuidance == freshnessGuidance)&&(identical(other.location, location) || other.location == location)&&const DeepCollectionEquality().equals(other.shelfLife, _shelfLife)&&(identical(other.idealTemperature, idealTemperature) || other.idealTemperature == idealTemperature)&&(identical(other.ethylene, ethylene) || other.ethylene == ethylene)&&(identical(other.keepApart, keepApart) || other.keepApart == keepApart)&&const DeepCollectionEquality().equals(other.safety, _safety)&&const DeepCollectionEquality().equals(other.citations, _citations)&&(identical(other.phrasedBy, phrasedBy) || other.phrasedBy == phrasedBy)&&(identical(other.knowledgeVersion, knowledgeVersion) || other.knowledgeVersion == knowledgeVersion));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageGuidance&&(identical(other.advice, advice) || other.advice == advice)&&(identical(other.source, source) || other.source == source)&&(identical(other.sourceUrl, sourceUrl) || other.sourceUrl == sourceUrl)&&(identical(other.produce, produce) || other.produce == produce)&&(identical(other.freshness, freshness) || other.freshness == freshness)&&(identical(other.action, action) || other.action == action)&&(identical(other.freshnessGuidance, freshnessGuidance) || other.freshnessGuidance == freshnessGuidance)&&(identical(other.location, location) || other.location == location)&&const DeepCollectionEquality().equals(other.shelfLife, _shelfLife)&&(identical(other.idealTemperature, idealTemperature) || other.idealTemperature == idealTemperature)&&(identical(other.ethylene, ethylene) || other.ethylene == ethylene)&&(identical(other.keepApart, keepApart) || other.keepApart == keepApart)&&const DeepCollectionEquality().equals(other.safety, _safety)&&const DeepCollectionEquality().equals(other.citations, _citations)&&(identical(other.phrasedBy, phrasedBy) || other.phrasedBy == phrasedBy)&&(identical(other.knowledgeVersion, knowledgeVersion) || other.knowledgeVersion == knowledgeVersion)&&(identical(other.grounding, grounding) || other.grounding == grounding)&&const DeepCollectionEquality().equals(other.matched, _matched));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,advice,source,sourceUrl,produce,freshness,action,freshnessGuidance,location,const DeepCollectionEquality().hash(_shelfLife),idealTemperature,ethylene,keepApart,const DeepCollectionEquality().hash(_safety),const DeepCollectionEquality().hash(_citations),phrasedBy,knowledgeVersion);
+    return Object.hash(runtimeType,advice,source,sourceUrl,produce,freshness,action,freshnessGuidance,location,const DeepCollectionEquality().hash(_shelfLife),idealTemperature,ethylene,keepApart,const DeepCollectionEquality().hash(_safety),const DeepCollectionEquality().hash(_citations),phrasedBy,knowledgeVersion,grounding,const DeepCollectionEquality().hash(_matched));
 }
 
 @override
 String toString() {
-    return 'StorageGuidance(advice: $advice, source: $source, sourceUrl: $sourceUrl, produce: $produce, freshness: $freshness, action: $action, freshnessGuidance: $freshnessGuidance, location: $location, shelfLife: $shelfLife, idealTemperature: $idealTemperature, ethylene: $ethylene, keepApart: $keepApart, safety: $safety, citations: $citations, phrasedBy: $phrasedBy, knowledgeVersion: $knowledgeVersion)';
+    return 'StorageGuidance(advice: $advice, source: $source, sourceUrl: $sourceUrl, produce: $produce, freshness: $freshness, action: $action, freshnessGuidance: $freshnessGuidance, location: $location, shelfLife: $shelfLife, idealTemperature: $idealTemperature, ethylene: $ethylene, keepApart: $keepApart, safety: $safety, citations: $citations, phrasedBy: $phrasedBy, knowledgeVersion: $knowledgeVersion, grounding: $grounding, matched: $matched)';
 }
 
 
@@ -2337,7 +2347,7 @@ abstract mixin class _$StorageGuidanceCopyWith<$Res> implements $StorageGuidance
   factory _$StorageGuidanceCopyWith(_StorageGuidance value, $Res Function(_StorageGuidance) _then) = __$StorageGuidanceCopyWithImpl;
 @override @useResult
 $Res call({
- String advice, String? source, String? sourceUrl, String? produce, String? freshness,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) AdviceAction? action, String? freshnessGuidance, String? location, List<ShelfLife> shelfLife, String? idealTemperature, String? ethylene, String? keepApart, List<String> safety, List<Citation> citations, String phrasedBy, String? knowledgeVersion
+ String advice, String? source, String? sourceUrl, String? produce, String? freshness,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) AdviceAction? action, String? freshnessGuidance, String? location, List<ShelfLife> shelfLife, String? idealTemperature, String? ethylene, String? keepApart, List<String> safety, List<Citation> citations, String phrasedBy, String? knowledgeVersion,@JsonKey(unknownEnumValue: AdviceGrounding.direct) AdviceGrounding grounding, List<String> matched
 });
 
 
@@ -2354,7 +2364,7 @@ class __$StorageGuidanceCopyWithImpl<$Res>
 
 /// Create a copy of StorageGuidance
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? advice = null,Object? source = freezed,Object? sourceUrl = freezed,Object? produce = freezed,Object? freshness = freezed,Object? action = freezed,Object? freshnessGuidance = freezed,Object? location = freezed,Object? shelfLife = null,Object? idealTemperature = freezed,Object? ethylene = freezed,Object? keepApart = freezed,Object? safety = null,Object? citations = null,Object? phrasedBy = null,Object? knowledgeVersion = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? advice = null,Object? source = freezed,Object? sourceUrl = freezed,Object? produce = freezed,Object? freshness = freezed,Object? action = freezed,Object? freshnessGuidance = freezed,Object? location = freezed,Object? shelfLife = null,Object? idealTemperature = freezed,Object? ethylene = freezed,Object? keepApart = freezed,Object? safety = null,Object? citations = null,Object? phrasedBy = null,Object? knowledgeVersion = freezed,Object? grounding = null,Object? matched = null,}) {
   return _then(_StorageGuidance(
 advice: null == advice ? _self.advice : advice // ignore: cast_nullable_to_non_nullable
 as String,source: freezed == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
@@ -2372,7 +2382,9 @@ as String?,safety: null == safety ? _self._safety : safety // ignore: cast_nulla
 as List<String>,citations: null == citations ? _self._citations : citations // ignore: cast_nullable_to_non_nullable
 as List<Citation>,phrasedBy: null == phrasedBy ? _self.phrasedBy : phrasedBy // ignore: cast_nullable_to_non_nullable
 as String,knowledgeVersion: freezed == knowledgeVersion ? _self.knowledgeVersion : knowledgeVersion // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,grounding: null == grounding ? _self.grounding : grounding // ignore: cast_nullable_to_non_nullable
+as AdviceGrounding,matched: null == matched ? _self._matched : matched // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -3340,9 +3352,897 @@ $ImageQualityCopyWith<$Res>? get qualityAfter {
 
 
 /// @nodoc
+mixin _$OpenSetCheck {
+
+ bool get supported; String get rule; double? get clipScore; String? get clipLabel; double? get clipThreshold; double? get oodDistance; double? get oodThreshold; List<String> get reasons;
+/// Create a copy of OpenSetCheck
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OpenSetCheckCopyWith<OpenSetCheck> get copyWith => _$OpenSetCheckCopyWithImpl<OpenSetCheck>(this as OpenSetCheck, _$identity);
+
+  /// Serializes this OpenSetCheck to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as OpenSetCheck;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OpenSetCheck&&(identical(other.supported, _this.supported) || other.supported == _this.supported)&&(identical(other.rule, _this.rule) || other.rule == _this.rule)&&(identical(other.clipScore, _this.clipScore) || other.clipScore == _this.clipScore)&&(identical(other.clipLabel, _this.clipLabel) || other.clipLabel == _this.clipLabel)&&(identical(other.clipThreshold, _this.clipThreshold) || other.clipThreshold == _this.clipThreshold)&&(identical(other.oodDistance, _this.oodDistance) || other.oodDistance == _this.oodDistance)&&(identical(other.oodThreshold, _this.oodThreshold) || other.oodThreshold == _this.oodThreshold)&&const DeepCollectionEquality().equals(other.reasons, _this.reasons));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as OpenSetCheck;
+  return Object.hash(runtimeType,_this.supported,_this.rule,_this.clipScore,_this.clipLabel,_this.clipThreshold,_this.oodDistance,_this.oodThreshold,const DeepCollectionEquality().hash(_this.reasons));
+}
+
+@override
+String toString() {
+  final _this = this as OpenSetCheck;
+  return 'OpenSetCheck(supported: ${_this.supported}, rule: ${_this.rule}, clipScore: ${_this.clipScore}, clipLabel: ${_this.clipLabel}, clipThreshold: ${_this.clipThreshold}, oodDistance: ${_this.oodDistance}, oodThreshold: ${_this.oodThreshold}, reasons: ${_this.reasons})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OpenSetCheckCopyWith<$Res>  {
+  factory $OpenSetCheckCopyWith(OpenSetCheck value, $Res Function(OpenSetCheck) _then) = _$OpenSetCheckCopyWithImpl;
+@useResult
+$Res call({
+ bool supported, String rule, double? clipScore, String? clipLabel, double? clipThreshold, double? oodDistance, double? oodThreshold, List<String> reasons
+});
+
+
+
+
+}
+/// @nodoc
+class _$OpenSetCheckCopyWithImpl<$Res>
+    implements $OpenSetCheckCopyWith<$Res> {
+  _$OpenSetCheckCopyWithImpl(this._self, this._then);
+
+  final OpenSetCheck _self;
+  final $Res Function(OpenSetCheck) _then;
+
+/// Create a copy of OpenSetCheck
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? supported = null,Object? rule = null,Object? clipScore = freezed,Object? clipLabel = freezed,Object? clipThreshold = freezed,Object? oodDistance = freezed,Object? oodThreshold = freezed,Object? reasons = null,}) {
+  return _then(OpenSetCheck(
+supported: null == supported ? _self.supported : supported // ignore: cast_nullable_to_non_nullable
+as bool,rule: null == rule ? _self.rule : rule // ignore: cast_nullable_to_non_nullable
+as String,clipScore: freezed == clipScore ? _self.clipScore : clipScore // ignore: cast_nullable_to_non_nullable
+as double?,clipLabel: freezed == clipLabel ? _self.clipLabel : clipLabel // ignore: cast_nullable_to_non_nullable
+as String?,clipThreshold: freezed == clipThreshold ? _self.clipThreshold : clipThreshold // ignore: cast_nullable_to_non_nullable
+as double?,oodDistance: freezed == oodDistance ? _self.oodDistance : oodDistance // ignore: cast_nullable_to_non_nullable
+as double?,oodThreshold: freezed == oodThreshold ? _self.oodThreshold : oodThreshold // ignore: cast_nullable_to_non_nullable
+as double?,reasons: null == reasons ? _self.reasons : reasons // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OpenSetCheck].
+extension OpenSetCheckPatterns on OpenSetCheck {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OpenSetCheck value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OpenSetCheck() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OpenSetCheck value)  $default,){
+final _that = this;
+switch (_that) {
+case _OpenSetCheck():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OpenSetCheck value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OpenSetCheck() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool supported,  String rule,  double? clipScore,  String? clipLabel,  double? clipThreshold,  double? oodDistance,  double? oodThreshold,  List<String> reasons)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OpenSetCheck() when $default != null:
+return $default(_that.supported,_that.rule,_that.clipScore,_that.clipLabel,_that.clipThreshold,_that.oodDistance,_that.oodThreshold,_that.reasons);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool supported,  String rule,  double? clipScore,  String? clipLabel,  double? clipThreshold,  double? oodDistance,  double? oodThreshold,  List<String> reasons)  $default,) {final _that = this;
+switch (_that) {
+case _OpenSetCheck():
+return $default(_that.supported,_that.rule,_that.clipScore,_that.clipLabel,_that.clipThreshold,_that.oodDistance,_that.oodThreshold,_that.reasons);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool supported,  String rule,  double? clipScore,  String? clipLabel,  double? clipThreshold,  double? oodDistance,  double? oodThreshold,  List<String> reasons)?  $default,) {final _that = this;
+switch (_that) {
+case _OpenSetCheck() when $default != null:
+return $default(_that.supported,_that.rule,_that.clipScore,_that.clipLabel,_that.clipThreshold,_that.oodDistance,_that.oodThreshold,_that.reasons);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OpenSetCheck implements OpenSetCheck {
+  const _OpenSetCheck({this.supported = true, this.rule = 'either', this.clipScore, this.clipLabel, this.clipThreshold, this.oodDistance, this.oodThreshold,  List<String> reasons = const <String>[]}): _reasons = reasons;
+  factory _OpenSetCheck.fromJson(Map<String, dynamic> json) => _$OpenSetCheckFromJson(json);
+
+@override@JsonKey() final  bool supported;
+@override@JsonKey() final  String rule;
+@override final  double? clipScore;
+@override final  String? clipLabel;
+@override final  double? clipThreshold;
+@override final  double? oodDistance;
+@override final  double? oodThreshold;
+ final  List<String> _reasons;
+@override@JsonKey() List<String> get reasons {
+  if (_reasons is EqualUnmodifiableListView) return _reasons;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_reasons);
+}
+
+
+/// Create a copy of OpenSetCheck
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OpenSetCheckCopyWith<_OpenSetCheck> get copyWith => __$OpenSetCheckCopyWithImpl<_OpenSetCheck>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OpenSetCheckToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OpenSetCheck&&(identical(other.supported, supported) || other.supported == supported)&&(identical(other.rule, rule) || other.rule == rule)&&(identical(other.clipScore, clipScore) || other.clipScore == clipScore)&&(identical(other.clipLabel, clipLabel) || other.clipLabel == clipLabel)&&(identical(other.clipThreshold, clipThreshold) || other.clipThreshold == clipThreshold)&&(identical(other.oodDistance, oodDistance) || other.oodDistance == oodDistance)&&(identical(other.oodThreshold, oodThreshold) || other.oodThreshold == oodThreshold)&&const DeepCollectionEquality().equals(other.reasons, _reasons));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,supported,rule,clipScore,clipLabel,clipThreshold,oodDistance,oodThreshold,const DeepCollectionEquality().hash(_reasons));
+}
+
+@override
+String toString() {
+    return 'OpenSetCheck(supported: $supported, rule: $rule, clipScore: $clipScore, clipLabel: $clipLabel, clipThreshold: $clipThreshold, oodDistance: $oodDistance, oodThreshold: $oodThreshold, reasons: $reasons)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OpenSetCheckCopyWith<$Res> implements $OpenSetCheckCopyWith<$Res> {
+  factory _$OpenSetCheckCopyWith(_OpenSetCheck value, $Res Function(_OpenSetCheck) _then) = __$OpenSetCheckCopyWithImpl;
+@override @useResult
+$Res call({
+ bool supported, String rule, double? clipScore, String? clipLabel, double? clipThreshold, double? oodDistance, double? oodThreshold, List<String> reasons
+});
+
+
+
+
+}
+/// @nodoc
+class __$OpenSetCheckCopyWithImpl<$Res>
+    implements _$OpenSetCheckCopyWith<$Res> {
+  __$OpenSetCheckCopyWithImpl(this._self, this._then);
+
+  final _OpenSetCheck _self;
+  final $Res Function(_OpenSetCheck) _then;
+
+/// Create a copy of OpenSetCheck
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? supported = null,Object? rule = null,Object? clipScore = freezed,Object? clipLabel = freezed,Object? clipThreshold = freezed,Object? oodDistance = freezed,Object? oodThreshold = freezed,Object? reasons = null,}) {
+  return _then(_OpenSetCheck(
+supported: null == supported ? _self.supported : supported // ignore: cast_nullable_to_non_nullable
+as bool,rule: null == rule ? _self.rule : rule // ignore: cast_nullable_to_non_nullable
+as String,clipScore: freezed == clipScore ? _self.clipScore : clipScore // ignore: cast_nullable_to_non_nullable
+as double?,clipLabel: freezed == clipLabel ? _self.clipLabel : clipLabel // ignore: cast_nullable_to_non_nullable
+as String?,clipThreshold: freezed == clipThreshold ? _self.clipThreshold : clipThreshold // ignore: cast_nullable_to_non_nullable
+as double?,oodDistance: freezed == oodDistance ? _self.oodDistance : oodDistance // ignore: cast_nullable_to_non_nullable
+as double?,oodThreshold: freezed == oodThreshold ? _self.oodThreshold : oodThreshold // ignore: cast_nullable_to_non_nullable
+as double?,reasons: null == reasons ? _self._reasons : reasons // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$EstimateCandidate {
+
+ String get name; String? get freshness; double get probability; String get source;
+/// Create a copy of EstimateCandidate
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EstimateCandidateCopyWith<EstimateCandidate> get copyWith => _$EstimateCandidateCopyWithImpl<EstimateCandidate>(this as EstimateCandidate, _$identity);
+
+  /// Serializes this EstimateCandidate to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as EstimateCandidate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EstimateCandidate&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.freshness, _this.freshness) || other.freshness == _this.freshness)&&(identical(other.probability, _this.probability) || other.probability == _this.probability)&&(identical(other.source, _this.source) || other.source == _this.source));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as EstimateCandidate;
+  return Object.hash(runtimeType,_this.name,_this.freshness,_this.probability,_this.source);
+}
+
+@override
+String toString() {
+  final _this = this as EstimateCandidate;
+  return 'EstimateCandidate(name: ${_this.name}, freshness: ${_this.freshness}, probability: ${_this.probability}, source: ${_this.source})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EstimateCandidateCopyWith<$Res>  {
+  factory $EstimateCandidateCopyWith(EstimateCandidate value, $Res Function(EstimateCandidate) _then) = _$EstimateCandidateCopyWithImpl;
+@useResult
+$Res call({
+ String name, String? freshness, double probability, String source
+});
+
+
+
+
+}
+/// @nodoc
+class _$EstimateCandidateCopyWithImpl<$Res>
+    implements $EstimateCandidateCopyWith<$Res> {
+  _$EstimateCandidateCopyWithImpl(this._self, this._then);
+
+  final EstimateCandidate _self;
+  final $Res Function(EstimateCandidate) _then;
+
+/// Create a copy of EstimateCandidate
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? freshness = freezed,Object? probability = null,Object? source = null,}) {
+  return _then(EstimateCandidate(
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,freshness: freezed == freshness ? _self.freshness : freshness // ignore: cast_nullable_to_non_nullable
+as String?,probability: null == probability ? _self.probability : probability // ignore: cast_nullable_to_non_nullable
+as double,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [EstimateCandidate].
+extension EstimateCandidatePatterns on EstimateCandidate {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EstimateCandidate value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EstimateCandidate() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EstimateCandidate value)  $default,){
+final _that = this;
+switch (_that) {
+case _EstimateCandidate():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EstimateCandidate value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EstimateCandidate() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? freshness,  double probability,  String source)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EstimateCandidate() when $default != null:
+return $default(_that.name,_that.freshness,_that.probability,_that.source);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? freshness,  double probability,  String source)  $default,) {final _that = this;
+switch (_that) {
+case _EstimateCandidate():
+return $default(_that.name,_that.freshness,_that.probability,_that.source);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? freshness,  double probability,  String source)?  $default,) {final _that = this;
+switch (_that) {
+case _EstimateCandidate() when $default != null:
+return $default(_that.name,_that.freshness,_that.probability,_that.source);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _EstimateCandidate extends EstimateCandidate {
+  const _EstimateCandidate({this.name = '', this.freshness, this.probability = 0, this.source = 'clip'}): super._();
+  factory _EstimateCandidate.fromJson(Map<String, dynamic> json) => _$EstimateCandidateFromJson(json);
+
+@override@JsonKey() final  String name;
+@override final  String? freshness;
+@override@JsonKey() final  double probability;
+@override@JsonKey() final  String source;
+
+/// Create a copy of EstimateCandidate
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EstimateCandidateCopyWith<_EstimateCandidate> get copyWith => __$EstimateCandidateCopyWithImpl<_EstimateCandidate>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$EstimateCandidateToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EstimateCandidate&&(identical(other.name, name) || other.name == name)&&(identical(other.freshness, freshness) || other.freshness == freshness)&&(identical(other.probability, probability) || other.probability == probability)&&(identical(other.source, source) || other.source == source));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,name,freshness,probability,source);
+}
+
+@override
+String toString() {
+    return 'EstimateCandidate(name: $name, freshness: $freshness, probability: $probability, source: $source)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EstimateCandidateCopyWith<$Res> implements $EstimateCandidateCopyWith<$Res> {
+  factory _$EstimateCandidateCopyWith(_EstimateCandidate value, $Res Function(_EstimateCandidate) _then) = __$EstimateCandidateCopyWithImpl;
+@override @useResult
+$Res call({
+ String name, String? freshness, double probability, String source
+});
+
+
+
+
+}
+/// @nodoc
+class __$EstimateCandidateCopyWithImpl<$Res>
+    implements _$EstimateCandidateCopyWith<$Res> {
+  __$EstimateCandidateCopyWithImpl(this._self, this._then);
+
+  final _EstimateCandidate _self;
+  final $Res Function(_EstimateCandidate) _then;
+
+/// Create a copy of EstimateCandidate
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? freshness = freezed,Object? probability = null,Object? source = null,}) {
+  return _then(_EstimateCandidate(
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,freshness: freezed == freshness ? _self.freshness : freshness // ignore: cast_nullable_to_non_nullable
+as String?,probability: null == probability ? _self.probability : probability // ignore: cast_nullable_to_non_nullable
+as double,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ProduceEstimate {
+
+ String get label; bool get abstained; String? get name; String? get freshness; double? get confidence;@JsonKey(unknownEnumValue: EstimateAgreement.none) EstimateAgreement get agreement; String get reason; List<String> get evidence; List<EstimateCandidate> get candidates; String? get visionModel; String? get trainedClass;
+/// Create a copy of ProduceEstimate
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProduceEstimateCopyWith<ProduceEstimate> get copyWith => _$ProduceEstimateCopyWithImpl<ProduceEstimate>(this as ProduceEstimate, _$identity);
+
+  /// Serializes this ProduceEstimate to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProduceEstimate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProduceEstimate&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.abstained, _this.abstained) || other.abstained == _this.abstained)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.freshness, _this.freshness) || other.freshness == _this.freshness)&&(identical(other.confidence, _this.confidence) || other.confidence == _this.confidence)&&(identical(other.agreement, _this.agreement) || other.agreement == _this.agreement)&&(identical(other.reason, _this.reason) || other.reason == _this.reason)&&const DeepCollectionEquality().equals(other.evidence, _this.evidence)&&const DeepCollectionEquality().equals(other.candidates, _this.candidates)&&(identical(other.visionModel, _this.visionModel) || other.visionModel == _this.visionModel)&&(identical(other.trainedClass, _this.trainedClass) || other.trainedClass == _this.trainedClass));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProduceEstimate;
+  return Object.hash(runtimeType,_this.label,_this.abstained,_this.name,_this.freshness,_this.confidence,_this.agreement,_this.reason,const DeepCollectionEquality().hash(_this.evidence),const DeepCollectionEquality().hash(_this.candidates),_this.visionModel,_this.trainedClass);
+}
+
+@override
+String toString() {
+  final _this = this as ProduceEstimate;
+  return 'ProduceEstimate(label: ${_this.label}, abstained: ${_this.abstained}, name: ${_this.name}, freshness: ${_this.freshness}, confidence: ${_this.confidence}, agreement: ${_this.agreement}, reason: ${_this.reason}, evidence: ${_this.evidence}, candidates: ${_this.candidates}, visionModel: ${_this.visionModel}, trainedClass: ${_this.trainedClass})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProduceEstimateCopyWith<$Res>  {
+  factory $ProduceEstimateCopyWith(ProduceEstimate value, $Res Function(ProduceEstimate) _then) = _$ProduceEstimateCopyWithImpl;
+@useResult
+$Res call({
+ String label, bool abstained, String? name, String? freshness, double? confidence,@JsonKey(unknownEnumValue: EstimateAgreement.none) EstimateAgreement agreement, String reason, List<String> evidence, List<EstimateCandidate> candidates, String? visionModel, String? trainedClass
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProduceEstimateCopyWithImpl<$Res>
+    implements $ProduceEstimateCopyWith<$Res> {
+  _$ProduceEstimateCopyWithImpl(this._self, this._then);
+
+  final ProduceEstimate _self;
+  final $Res Function(ProduceEstimate) _then;
+
+/// Create a copy of ProduceEstimate
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? label = null,Object? abstained = null,Object? name = freezed,Object? freshness = freezed,Object? confidence = freezed,Object? agreement = null,Object? reason = null,Object? evidence = null,Object? candidates = null,Object? visionModel = freezed,Object? trainedClass = freezed,}) {
+  return _then(ProduceEstimate(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,abstained: null == abstained ? _self.abstained : abstained // ignore: cast_nullable_to_non_nullable
+as bool,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,freshness: freezed == freshness ? _self.freshness : freshness // ignore: cast_nullable_to_non_nullable
+as String?,confidence: freezed == confidence ? _self.confidence : confidence // ignore: cast_nullable_to_non_nullable
+as double?,agreement: null == agreement ? _self.agreement : agreement // ignore: cast_nullable_to_non_nullable
+as EstimateAgreement,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as String,evidence: null == evidence ? _self.evidence : evidence // ignore: cast_nullable_to_non_nullable
+as List<String>,candidates: null == candidates ? _self.candidates : candidates // ignore: cast_nullable_to_non_nullable
+as List<EstimateCandidate>,visionModel: freezed == visionModel ? _self.visionModel : visionModel // ignore: cast_nullable_to_non_nullable
+as String?,trainedClass: freezed == trainedClass ? _self.trainedClass : trainedClass // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProduceEstimate].
+extension ProduceEstimatePatterns on ProduceEstimate {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProduceEstimate value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProduceEstimate() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProduceEstimate value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProduceEstimate():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProduceEstimate value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProduceEstimate() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String label,  bool abstained,  String? name,  String? freshness,  double? confidence, @JsonKey(unknownEnumValue: EstimateAgreement.none)  EstimateAgreement agreement,  String reason,  List<String> evidence,  List<EstimateCandidate> candidates,  String? visionModel,  String? trainedClass)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProduceEstimate() when $default != null:
+return $default(_that.label,_that.abstained,_that.name,_that.freshness,_that.confidence,_that.agreement,_that.reason,_that.evidence,_that.candidates,_that.visionModel,_that.trainedClass);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String label,  bool abstained,  String? name,  String? freshness,  double? confidence, @JsonKey(unknownEnumValue: EstimateAgreement.none)  EstimateAgreement agreement,  String reason,  List<String> evidence,  List<EstimateCandidate> candidates,  String? visionModel,  String? trainedClass)  $default,) {final _that = this;
+switch (_that) {
+case _ProduceEstimate():
+return $default(_that.label,_that.abstained,_that.name,_that.freshness,_that.confidence,_that.agreement,_that.reason,_that.evidence,_that.candidates,_that.visionModel,_that.trainedClass);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String label,  bool abstained,  String? name,  String? freshness,  double? confidence, @JsonKey(unknownEnumValue: EstimateAgreement.none)  EstimateAgreement agreement,  String reason,  List<String> evidence,  List<EstimateCandidate> candidates,  String? visionModel,  String? trainedClass)?  $default,) {final _that = this;
+switch (_that) {
+case _ProduceEstimate() when $default != null:
+return $default(_that.label,_that.abstained,_that.name,_that.freshness,_that.confidence,_that.agreement,_that.reason,_that.evidence,_that.candidates,_that.visionModel,_that.trainedClass);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ProduceEstimate implements ProduceEstimate {
+  const _ProduceEstimate({this.label = 'Estimated (outside the trained model)', this.abstained = true, this.name, this.freshness, this.confidence, @JsonKey(unknownEnumValue: EstimateAgreement.none) this.agreement = EstimateAgreement.none, this.reason = '',  List<String> evidence = const <String>[],  List<EstimateCandidate> candidates = const <EstimateCandidate>[], this.visionModel, this.trainedClass}): _evidence = evidence,_candidates = candidates;
+  factory _ProduceEstimate.fromJson(Map<String, dynamic> json) => _$ProduceEstimateFromJson(json);
+
+@override@JsonKey() final  String label;
+@override@JsonKey() final  bool abstained;
+@override final  String? name;
+@override final  String? freshness;
+@override final  double? confidence;
+@override@JsonKey(unknownEnumValue: EstimateAgreement.none) final  EstimateAgreement agreement;
+@override@JsonKey() final  String reason;
+ final  List<String> _evidence;
+@override@JsonKey() List<String> get evidence {
+  if (_evidence is EqualUnmodifiableListView) return _evidence;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_evidence);
+}
+
+ final  List<EstimateCandidate> _candidates;
+@override@JsonKey() List<EstimateCandidate> get candidates {
+  if (_candidates is EqualUnmodifiableListView) return _candidates;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_candidates);
+}
+
+@override final  String? visionModel;
+@override final  String? trainedClass;
+
+/// Create a copy of ProduceEstimate
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProduceEstimateCopyWith<_ProduceEstimate> get copyWith => __$ProduceEstimateCopyWithImpl<_ProduceEstimate>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProduceEstimateToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProduceEstimate&&(identical(other.label, label) || other.label == label)&&(identical(other.abstained, abstained) || other.abstained == abstained)&&(identical(other.name, name) || other.name == name)&&(identical(other.freshness, freshness) || other.freshness == freshness)&&(identical(other.confidence, confidence) || other.confidence == confidence)&&(identical(other.agreement, agreement) || other.agreement == agreement)&&(identical(other.reason, reason) || other.reason == reason)&&const DeepCollectionEquality().equals(other.evidence, _evidence)&&const DeepCollectionEquality().equals(other.candidates, _candidates)&&(identical(other.visionModel, visionModel) || other.visionModel == visionModel)&&(identical(other.trainedClass, trainedClass) || other.trainedClass == trainedClass));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,label,abstained,name,freshness,confidence,agreement,reason,const DeepCollectionEquality().hash(_evidence),const DeepCollectionEquality().hash(_candidates),visionModel,trainedClass);
+}
+
+@override
+String toString() {
+    return 'ProduceEstimate(label: $label, abstained: $abstained, name: $name, freshness: $freshness, confidence: $confidence, agreement: $agreement, reason: $reason, evidence: $evidence, candidates: $candidates, visionModel: $visionModel, trainedClass: $trainedClass)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProduceEstimateCopyWith<$Res> implements $ProduceEstimateCopyWith<$Res> {
+  factory _$ProduceEstimateCopyWith(_ProduceEstimate value, $Res Function(_ProduceEstimate) _then) = __$ProduceEstimateCopyWithImpl;
+@override @useResult
+$Res call({
+ String label, bool abstained, String? name, String? freshness, double? confidence,@JsonKey(unknownEnumValue: EstimateAgreement.none) EstimateAgreement agreement, String reason, List<String> evidence, List<EstimateCandidate> candidates, String? visionModel, String? trainedClass
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProduceEstimateCopyWithImpl<$Res>
+    implements _$ProduceEstimateCopyWith<$Res> {
+  __$ProduceEstimateCopyWithImpl(this._self, this._then);
+
+  final _ProduceEstimate _self;
+  final $Res Function(_ProduceEstimate) _then;
+
+/// Create a copy of ProduceEstimate
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? label = null,Object? abstained = null,Object? name = freezed,Object? freshness = freezed,Object? confidence = freezed,Object? agreement = null,Object? reason = null,Object? evidence = null,Object? candidates = null,Object? visionModel = freezed,Object? trainedClass = freezed,}) {
+  return _then(_ProduceEstimate(
+label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,abstained: null == abstained ? _self.abstained : abstained // ignore: cast_nullable_to_non_nullable
+as bool,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,freshness: freezed == freshness ? _self.freshness : freshness // ignore: cast_nullable_to_non_nullable
+as String?,confidence: freezed == confidence ? _self.confidence : confidence // ignore: cast_nullable_to_non_nullable
+as double?,agreement: null == agreement ? _self.agreement : agreement // ignore: cast_nullable_to_non_nullable
+as EstimateAgreement,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as String,evidence: null == evidence ? _self._evidence : evidence // ignore: cast_nullable_to_non_nullable
+as List<String>,candidates: null == candidates ? _self._candidates : candidates // ignore: cast_nullable_to_non_nullable
+as List<EstimateCandidate>,visionModel: freezed == visionModel ? _self.visionModel : visionModel // ignore: cast_nullable_to_non_nullable
+as String?,trainedClass: freezed == trainedClass ? _self.trainedClass : trainedClass // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$Assessment {
 
- String get id; DateTime? get createdAt;@JsonKey(unknownEnumValue: AssessmentStatus.uncertain) AssessmentStatus get status; ImageQuality? get quality; AnalysisPlan? get plan; Prediction? get prediction; Map<String, double> get indicators; StorageGuidance? get storage; List<String> get stages; List<String> get notes; String? get modelMode; DecisionExplanation? get explanation; SpoilageMap? get spoilageMap; List<AgentStep> get agentTrace;
+ String get id; DateTime? get createdAt;@JsonKey(unknownEnumValue: AssessmentStatus.uncertain) AssessmentStatus get status; ImageQuality? get quality; AnalysisPlan? get plan; Prediction? get prediction; Map<String, double> get indicators; StorageGuidance? get storage; List<String> get stages; List<String> get notes; String? get modelMode; DecisionExplanation? get explanation; SpoilageMap? get spoilageMap; List<AgentStep> get agentTrace; OpenSetCheck? get openSet; ProduceEstimate? get estimate;
 /// Create a copy of Assessment
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3356,20 +4256,20 @@ $AssessmentCopyWith<Assessment> get copyWith => _$AssessmentCopyWithImpl<Assessm
 @override
 bool operator ==(Object other) {
   final _this = this as Assessment;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Assessment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.quality, _this.quality) || other.quality == _this.quality)&&(identical(other.plan, _this.plan) || other.plan == _this.plan)&&(identical(other.prediction, _this.prediction) || other.prediction == _this.prediction)&&const DeepCollectionEquality().equals(other.indicators, _this.indicators)&&(identical(other.storage, _this.storage) || other.storage == _this.storage)&&const DeepCollectionEquality().equals(other.stages, _this.stages)&&const DeepCollectionEquality().equals(other.notes, _this.notes)&&(identical(other.modelMode, _this.modelMode) || other.modelMode == _this.modelMode)&&(identical(other.explanation, _this.explanation) || other.explanation == _this.explanation)&&(identical(other.spoilageMap, _this.spoilageMap) || other.spoilageMap == _this.spoilageMap)&&const DeepCollectionEquality().equals(other.agentTrace, _this.agentTrace));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Assessment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.quality, _this.quality) || other.quality == _this.quality)&&(identical(other.plan, _this.plan) || other.plan == _this.plan)&&(identical(other.prediction, _this.prediction) || other.prediction == _this.prediction)&&const DeepCollectionEquality().equals(other.indicators, _this.indicators)&&(identical(other.storage, _this.storage) || other.storage == _this.storage)&&const DeepCollectionEquality().equals(other.stages, _this.stages)&&const DeepCollectionEquality().equals(other.notes, _this.notes)&&(identical(other.modelMode, _this.modelMode) || other.modelMode == _this.modelMode)&&(identical(other.explanation, _this.explanation) || other.explanation == _this.explanation)&&(identical(other.spoilageMap, _this.spoilageMap) || other.spoilageMap == _this.spoilageMap)&&const DeepCollectionEquality().equals(other.agentTrace, _this.agentTrace)&&(identical(other.openSet, _this.openSet) || other.openSet == _this.openSet)&&(identical(other.estimate, _this.estimate) || other.estimate == _this.estimate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Assessment;
-  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.status,_this.quality,_this.plan,_this.prediction,const DeepCollectionEquality().hash(_this.indicators),_this.storage,const DeepCollectionEquality().hash(_this.stages),const DeepCollectionEquality().hash(_this.notes),_this.modelMode,_this.explanation,_this.spoilageMap,const DeepCollectionEquality().hash(_this.agentTrace));
+  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.status,_this.quality,_this.plan,_this.prediction,const DeepCollectionEquality().hash(_this.indicators),_this.storage,const DeepCollectionEquality().hash(_this.stages),const DeepCollectionEquality().hash(_this.notes),_this.modelMode,_this.explanation,_this.spoilageMap,const DeepCollectionEquality().hash(_this.agentTrace),_this.openSet,_this.estimate);
 }
 
 @override
 String toString() {
   final _this = this as Assessment;
-  return 'Assessment(id: ${_this.id}, createdAt: ${_this.createdAt}, status: ${_this.status}, quality: ${_this.quality}, plan: ${_this.plan}, prediction: ${_this.prediction}, indicators: ${_this.indicators}, storage: ${_this.storage}, stages: ${_this.stages}, notes: ${_this.notes}, modelMode: ${_this.modelMode}, explanation: ${_this.explanation}, spoilageMap: ${_this.spoilageMap}, agentTrace: ${_this.agentTrace})';
+  return 'Assessment(id: ${_this.id}, createdAt: ${_this.createdAt}, status: ${_this.status}, quality: ${_this.quality}, plan: ${_this.plan}, prediction: ${_this.prediction}, indicators: ${_this.indicators}, storage: ${_this.storage}, stages: ${_this.stages}, notes: ${_this.notes}, modelMode: ${_this.modelMode}, explanation: ${_this.explanation}, spoilageMap: ${_this.spoilageMap}, agentTrace: ${_this.agentTrace}, openSet: ${_this.openSet}, estimate: ${_this.estimate})';
 }
 
 
@@ -3380,11 +4280,11 @@ abstract mixin class $AssessmentCopyWith<$Res>  {
   factory $AssessmentCopyWith(Assessment value, $Res Function(Assessment) _then) = _$AssessmentCopyWithImpl;
 @useResult
 $Res call({
- String id, DateTime? createdAt,@JsonKey(unknownEnumValue: AssessmentStatus.uncertain) AssessmentStatus status, ImageQuality? quality, AnalysisPlan? plan, Prediction? prediction, Map<String, double> indicators, StorageGuidance? storage, List<String> stages, List<String> notes, String? modelMode, DecisionExplanation? explanation, SpoilageMap? spoilageMap, List<AgentStep> agentTrace
+ String id, DateTime? createdAt,@JsonKey(unknownEnumValue: AssessmentStatus.uncertain) AssessmentStatus status, ImageQuality? quality, AnalysisPlan? plan, Prediction? prediction, Map<String, double> indicators, StorageGuidance? storage, List<String> stages, List<String> notes, String? modelMode, DecisionExplanation? explanation, SpoilageMap? spoilageMap, List<AgentStep> agentTrace, OpenSetCheck? openSet, ProduceEstimate? estimate
 });
 
 
-$ImageQualityCopyWith<$Res>? get quality;$AnalysisPlanCopyWith<$Res>? get plan;$PredictionCopyWith<$Res>? get prediction;$StorageGuidanceCopyWith<$Res>? get storage;$DecisionExplanationCopyWith<$Res>? get explanation;$SpoilageMapCopyWith<$Res>? get spoilageMap;
+$ImageQualityCopyWith<$Res>? get quality;$AnalysisPlanCopyWith<$Res>? get plan;$PredictionCopyWith<$Res>? get prediction;$StorageGuidanceCopyWith<$Res>? get storage;$DecisionExplanationCopyWith<$Res>? get explanation;$SpoilageMapCopyWith<$Res>? get spoilageMap;$OpenSetCheckCopyWith<$Res>? get openSet;$ProduceEstimateCopyWith<$Res>? get estimate;
 
 }
 /// @nodoc
@@ -3397,7 +4297,7 @@ class _$AssessmentCopyWithImpl<$Res>
 
 /// Create a copy of Assessment
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = freezed,Object? status = null,Object? quality = freezed,Object? plan = freezed,Object? prediction = freezed,Object? indicators = null,Object? storage = freezed,Object? stages = null,Object? notes = null,Object? modelMode = freezed,Object? explanation = freezed,Object? spoilageMap = freezed,Object? agentTrace = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = freezed,Object? status = null,Object? quality = freezed,Object? plan = freezed,Object? prediction = freezed,Object? indicators = null,Object? storage = freezed,Object? stages = null,Object? notes = null,Object? modelMode = freezed,Object? explanation = freezed,Object? spoilageMap = freezed,Object? agentTrace = null,Object? openSet = freezed,Object? estimate = freezed,}) {
   return _then(Assessment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -3413,7 +4313,9 @@ as List<String>,modelMode: freezed == modelMode ? _self.modelMode : modelMode //
 as String?,explanation: freezed == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
 as DecisionExplanation?,spoilageMap: freezed == spoilageMap ? _self.spoilageMap : spoilageMap // ignore: cast_nullable_to_non_nullable
 as SpoilageMap?,agentTrace: null == agentTrace ? _self.agentTrace : agentTrace // ignore: cast_nullable_to_non_nullable
-as List<AgentStep>,
+as List<AgentStep>,openSet: freezed == openSet ? _self.openSet : openSet // ignore: cast_nullable_to_non_nullable
+as OpenSetCheck?,estimate: freezed == estimate ? _self.estimate : estimate // ignore: cast_nullable_to_non_nullable
+as ProduceEstimate?,
   ));
 }
 /// Create a copy of Assessment
@@ -3487,6 +4389,30 @@ $SpoilageMapCopyWith<$Res>? get spoilageMap {
 
   return $SpoilageMapCopyWith<$Res>(_self.spoilageMap!, (value) {
     return _then(_self.copyWith(spoilageMap: value));
+  });
+}/// Create a copy of Assessment
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OpenSetCheckCopyWith<$Res>? get openSet {
+    if (_self.openSet == null) {
+    return null;
+  }
+
+  return $OpenSetCheckCopyWith<$Res>(_self.openSet!, (value) {
+    return _then(_self.copyWith(openSet: value));
+  });
+}/// Create a copy of Assessment
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProduceEstimateCopyWith<$Res>? get estimate {
+    if (_self.estimate == null) {
+    return null;
+  }
+
+  return $ProduceEstimateCopyWith<$Res>(_self.estimate!, (value) {
+    return _then(_self.copyWith(estimate: value));
   });
 }
 }
@@ -3570,10 +4496,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime? createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain)  AssessmentStatus status,  ImageQuality? quality,  AnalysisPlan? plan,  Prediction? prediction,  Map<String, double> indicators,  StorageGuidance? storage,  List<String> stages,  List<String> notes,  String? modelMode,  DecisionExplanation? explanation,  SpoilageMap? spoilageMap,  List<AgentStep> agentTrace)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime? createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain)  AssessmentStatus status,  ImageQuality? quality,  AnalysisPlan? plan,  Prediction? prediction,  Map<String, double> indicators,  StorageGuidance? storage,  List<String> stages,  List<String> notes,  String? modelMode,  DecisionExplanation? explanation,  SpoilageMap? spoilageMap,  List<AgentStep> agentTrace,  OpenSetCheck? openSet,  ProduceEstimate? estimate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Assessment() when $default != null:
-return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_that.prediction,_that.indicators,_that.storage,_that.stages,_that.notes,_that.modelMode,_that.explanation,_that.spoilageMap,_that.agentTrace);case _:
+return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_that.prediction,_that.indicators,_that.storage,_that.stages,_that.notes,_that.modelMode,_that.explanation,_that.spoilageMap,_that.agentTrace,_that.openSet,_that.estimate);case _:
   return orElse();
 
 }
@@ -3591,10 +4517,10 @@ return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime? createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain)  AssessmentStatus status,  ImageQuality? quality,  AnalysisPlan? plan,  Prediction? prediction,  Map<String, double> indicators,  StorageGuidance? storage,  List<String> stages,  List<String> notes,  String? modelMode,  DecisionExplanation? explanation,  SpoilageMap? spoilageMap,  List<AgentStep> agentTrace)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime? createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain)  AssessmentStatus status,  ImageQuality? quality,  AnalysisPlan? plan,  Prediction? prediction,  Map<String, double> indicators,  StorageGuidance? storage,  List<String> stages,  List<String> notes,  String? modelMode,  DecisionExplanation? explanation,  SpoilageMap? spoilageMap,  List<AgentStep> agentTrace,  OpenSetCheck? openSet,  ProduceEstimate? estimate)  $default,) {final _that = this;
 switch (_that) {
 case _Assessment():
-return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_that.prediction,_that.indicators,_that.storage,_that.stages,_that.notes,_that.modelMode,_that.explanation,_that.spoilageMap,_that.agentTrace);case _:
+return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_that.prediction,_that.indicators,_that.storage,_that.stages,_that.notes,_that.modelMode,_that.explanation,_that.spoilageMap,_that.agentTrace,_that.openSet,_that.estimate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -3611,10 +4537,10 @@ return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime? createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain)  AssessmentStatus status,  ImageQuality? quality,  AnalysisPlan? plan,  Prediction? prediction,  Map<String, double> indicators,  StorageGuidance? storage,  List<String> stages,  List<String> notes,  String? modelMode,  DecisionExplanation? explanation,  SpoilageMap? spoilageMap,  List<AgentStep> agentTrace)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime? createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain)  AssessmentStatus status,  ImageQuality? quality,  AnalysisPlan? plan,  Prediction? prediction,  Map<String, double> indicators,  StorageGuidance? storage,  List<String> stages,  List<String> notes,  String? modelMode,  DecisionExplanation? explanation,  SpoilageMap? spoilageMap,  List<AgentStep> agentTrace,  OpenSetCheck? openSet,  ProduceEstimate? estimate)?  $default,) {final _that = this;
 switch (_that) {
 case _Assessment() when $default != null:
-return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_that.prediction,_that.indicators,_that.storage,_that.stages,_that.notes,_that.modelMode,_that.explanation,_that.spoilageMap,_that.agentTrace);case _:
+return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_that.prediction,_that.indicators,_that.storage,_that.stages,_that.notes,_that.modelMode,_that.explanation,_that.spoilageMap,_that.agentTrace,_that.openSet,_that.estimate);case _:
   return null;
 
 }
@@ -3626,7 +4552,7 @@ return $default(_that.id,_that.createdAt,_that.status,_that.quality,_that.plan,_
 @JsonSerializable()
 
 class _Assessment extends Assessment {
-  const _Assessment({this.id = '', this.createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain) this.status = AssessmentStatus.uncertain, this.quality, this.plan, this.prediction,  Map<String, double> indicators = const <String, double>{}, this.storage,  List<String> stages = const <String>[],  List<String> notes = const <String>[], this.modelMode, this.explanation, this.spoilageMap,  List<AgentStep> agentTrace = const <AgentStep>[]}): _indicators = indicators,_stages = stages,_notes = notes,_agentTrace = agentTrace,super._();
+  const _Assessment({this.id = '', this.createdAt, @JsonKey(unknownEnumValue: AssessmentStatus.uncertain) this.status = AssessmentStatus.uncertain, this.quality, this.plan, this.prediction,  Map<String, double> indicators = const <String, double>{}, this.storage,  List<String> stages = const <String>[],  List<String> notes = const <String>[], this.modelMode, this.explanation, this.spoilageMap,  List<AgentStep> agentTrace = const <AgentStep>[], this.openSet, this.estimate}): _indicators = indicators,_stages = stages,_notes = notes,_agentTrace = agentTrace,super._();
   factory _Assessment.fromJson(Map<String, dynamic> json) => _$AssessmentFromJson(json);
 
 @override@JsonKey() final  String id;
@@ -3667,6 +4593,8 @@ class _Assessment extends Assessment {
   return EqualUnmodifiableListView(_agentTrace);
 }
 
+@override final  OpenSetCheck? openSet;
+@override final  ProduceEstimate? estimate;
 
 /// Create a copy of Assessment
 /// with the given fields replaced by the non-null parameter values.
@@ -3681,18 +4609,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Assessment&&(identical(other.id, id) || other.id == id)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.plan, plan) || other.plan == plan)&&(identical(other.prediction, prediction) || other.prediction == prediction)&&const DeepCollectionEquality().equals(other.indicators, _indicators)&&(identical(other.storage, storage) || other.storage == storage)&&const DeepCollectionEquality().equals(other.stages, _stages)&&const DeepCollectionEquality().equals(other.notes, _notes)&&(identical(other.modelMode, modelMode) || other.modelMode == modelMode)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.spoilageMap, spoilageMap) || other.spoilageMap == spoilageMap)&&const DeepCollectionEquality().equals(other.agentTrace, _agentTrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Assessment&&(identical(other.id, id) || other.id == id)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.plan, plan) || other.plan == plan)&&(identical(other.prediction, prediction) || other.prediction == prediction)&&const DeepCollectionEquality().equals(other.indicators, _indicators)&&(identical(other.storage, storage) || other.storage == storage)&&const DeepCollectionEquality().equals(other.stages, _stages)&&const DeepCollectionEquality().equals(other.notes, _notes)&&(identical(other.modelMode, modelMode) || other.modelMode == modelMode)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.spoilageMap, spoilageMap) || other.spoilageMap == spoilageMap)&&const DeepCollectionEquality().equals(other.agentTrace, _agentTrace)&&(identical(other.openSet, openSet) || other.openSet == openSet)&&(identical(other.estimate, estimate) || other.estimate == estimate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,createdAt,status,quality,plan,prediction,const DeepCollectionEquality().hash(_indicators),storage,const DeepCollectionEquality().hash(_stages),const DeepCollectionEquality().hash(_notes),modelMode,explanation,spoilageMap,const DeepCollectionEquality().hash(_agentTrace));
+    return Object.hash(runtimeType,id,createdAt,status,quality,plan,prediction,const DeepCollectionEquality().hash(_indicators),storage,const DeepCollectionEquality().hash(_stages),const DeepCollectionEquality().hash(_notes),modelMode,explanation,spoilageMap,const DeepCollectionEquality().hash(_agentTrace),openSet,estimate);
 }
 
 @override
 String toString() {
-    return 'Assessment(id: $id, createdAt: $createdAt, status: $status, quality: $quality, plan: $plan, prediction: $prediction, indicators: $indicators, storage: $storage, stages: $stages, notes: $notes, modelMode: $modelMode, explanation: $explanation, spoilageMap: $spoilageMap, agentTrace: $agentTrace)';
+    return 'Assessment(id: $id, createdAt: $createdAt, status: $status, quality: $quality, plan: $plan, prediction: $prediction, indicators: $indicators, storage: $storage, stages: $stages, notes: $notes, modelMode: $modelMode, explanation: $explanation, spoilageMap: $spoilageMap, agentTrace: $agentTrace, openSet: $openSet, estimate: $estimate)';
 }
 
 
@@ -3703,11 +4631,11 @@ abstract mixin class _$AssessmentCopyWith<$Res> implements $AssessmentCopyWith<$
   factory _$AssessmentCopyWith(_Assessment value, $Res Function(_Assessment) _then) = __$AssessmentCopyWithImpl;
 @override @useResult
 $Res call({
- String id, DateTime? createdAt,@JsonKey(unknownEnumValue: AssessmentStatus.uncertain) AssessmentStatus status, ImageQuality? quality, AnalysisPlan? plan, Prediction? prediction, Map<String, double> indicators, StorageGuidance? storage, List<String> stages, List<String> notes, String? modelMode, DecisionExplanation? explanation, SpoilageMap? spoilageMap, List<AgentStep> agentTrace
+ String id, DateTime? createdAt,@JsonKey(unknownEnumValue: AssessmentStatus.uncertain) AssessmentStatus status, ImageQuality? quality, AnalysisPlan? plan, Prediction? prediction, Map<String, double> indicators, StorageGuidance? storage, List<String> stages, List<String> notes, String? modelMode, DecisionExplanation? explanation, SpoilageMap? spoilageMap, List<AgentStep> agentTrace, OpenSetCheck? openSet, ProduceEstimate? estimate
 });
 
 
-@override $ImageQualityCopyWith<$Res>? get quality;@override $AnalysisPlanCopyWith<$Res>? get plan;@override $PredictionCopyWith<$Res>? get prediction;@override $StorageGuidanceCopyWith<$Res>? get storage;@override $DecisionExplanationCopyWith<$Res>? get explanation;@override $SpoilageMapCopyWith<$Res>? get spoilageMap;
+@override $ImageQualityCopyWith<$Res>? get quality;@override $AnalysisPlanCopyWith<$Res>? get plan;@override $PredictionCopyWith<$Res>? get prediction;@override $StorageGuidanceCopyWith<$Res>? get storage;@override $DecisionExplanationCopyWith<$Res>? get explanation;@override $SpoilageMapCopyWith<$Res>? get spoilageMap;@override $OpenSetCheckCopyWith<$Res>? get openSet;@override $ProduceEstimateCopyWith<$Res>? get estimate;
 
 }
 /// @nodoc
@@ -3720,7 +4648,7 @@ class __$AssessmentCopyWithImpl<$Res>
 
 /// Create a copy of Assessment
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? createdAt = freezed,Object? status = null,Object? quality = freezed,Object? plan = freezed,Object? prediction = freezed,Object? indicators = null,Object? storage = freezed,Object? stages = null,Object? notes = null,Object? modelMode = freezed,Object? explanation = freezed,Object? spoilageMap = freezed,Object? agentTrace = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? createdAt = freezed,Object? status = null,Object? quality = freezed,Object? plan = freezed,Object? prediction = freezed,Object? indicators = null,Object? storage = freezed,Object? stages = null,Object? notes = null,Object? modelMode = freezed,Object? explanation = freezed,Object? spoilageMap = freezed,Object? agentTrace = null,Object? openSet = freezed,Object? estimate = freezed,}) {
   return _then(_Assessment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -3736,7 +4664,9 @@ as List<String>,modelMode: freezed == modelMode ? _self.modelMode : modelMode //
 as String?,explanation: freezed == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
 as DecisionExplanation?,spoilageMap: freezed == spoilageMap ? _self.spoilageMap : spoilageMap // ignore: cast_nullable_to_non_nullable
 as SpoilageMap?,agentTrace: null == agentTrace ? _self._agentTrace : agentTrace // ignore: cast_nullable_to_non_nullable
-as List<AgentStep>,
+as List<AgentStep>,openSet: freezed == openSet ? _self.openSet : openSet // ignore: cast_nullable_to_non_nullable
+as OpenSetCheck?,estimate: freezed == estimate ? _self.estimate : estimate // ignore: cast_nullable_to_non_nullable
+as ProduceEstimate?,
   ));
 }
 
@@ -3811,6 +4741,30 @@ $SpoilageMapCopyWith<$Res>? get spoilageMap {
 
   return $SpoilageMapCopyWith<$Res>(_self.spoilageMap!, (value) {
     return _then(_self.copyWith(spoilageMap: value));
+  });
+}/// Create a copy of Assessment
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OpenSetCheckCopyWith<$Res>? get openSet {
+    if (_self.openSet == null) {
+    return null;
+  }
+
+  return $OpenSetCheckCopyWith<$Res>(_self.openSet!, (value) {
+    return _then(_self.copyWith(openSet: value));
+  });
+}/// Create a copy of Assessment
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProduceEstimateCopyWith<$Res>? get estimate {
+    if (_self.estimate == null) {
+    return null;
+  }
+
+  return $ProduceEstimateCopyWith<$Res>(_self.estimate!, (value) {
+    return _then(_self.copyWith(estimate: value));
   });
 }
 }

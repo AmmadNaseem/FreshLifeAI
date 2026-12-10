@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "description": "Storage, shelf-life and safety facts for every produce class the FreshLife classifier knows. Every fact names its source. Shelf-life values are copied from the USDA FSIS FoodKeeper data set (data version 128); storage temperatures and ethylene groups from FAO's table of recommended storage temperatures (after McGregor 1989, USDA Agriculture Handbook 668); rotten-produce handling from USDA FSIS 'Molds on Food'.",
   "sources": {
     "foodkeeper": {
@@ -41,6 +41,11 @@
       "Clean the refrigerator or pantry spot where it was stored, and check nearby items it touched, since mold spreads quickly in produce."
     ]
   },
+  "general": [
+    {"note": "Keep high ethylene producers such as ripe bananas, apples and cantaloupe away from ethylene-sensitive produce such as lettuce, cucumbers, carrots and potatoes.", "source": "fao_storage"},
+    {"note": "Cover fresh or cut fruits and vegetables with plastic wrap to keep them moist, and don't leave cut produce out of the refrigerator more than 2 hours.", "source": "fsis_molds"},
+    {"note": "Buy small amounts and use produce quickly to help prevent mold.", "source": "fsis_molds"}
+  ],
   "items": {
     "Banana": {
       "foodkeeper": {"id": 251, "name": "Bananas", "category": "Produce / Fresh Fruits"},

@@ -24,6 +24,7 @@ class ResultReport extends StatelessWidget {
   Future<void> _copy(BuildContext context) async {
     final text =
         '${report.produce}\n${report.freshness}\nStatus: ${report.status.label}\n'
+        '${report.estimate == null ? '' : '${report.estimate!.label}: ${report.estimate!.reason}\n'}'
         'Model confidence: ${(report.confidence * 100).toStringAsFixed(1)}%\n'
         '${report.explanationSummary ?? ''}\n'
         '${report.verificationChecks.map((check) => '${check.title}: ${check.passed ? 'Passed' : 'Needs review'}. ${check.detail}').join('\n')}\n'
@@ -42,7 +43,12 @@ class ResultReport extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final verified = report.verified;
-    final accent = verified ? AppTheme.lime : const Color(0xffffcf88);
+    final estimated = report.estimated;
+    final accent = verified
+        ? AppTheme.lime
+        : estimated
+        ? _estimateAccent
+        : const Color(0xffffcf88);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -53,13 +59,21 @@ class ResultReport extends StatelessWidget {
               Row(
                 children: [
                   Icon(
-                    verified ? Icons.verified_outlined : Icons.info_outline,
+                    verified
+                        ? Icons.verified_outlined
+                        : estimated
+                        ? Icons.travel_explore
+                        : Icons.info_outline,
                     color: accent,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      verified ? 'Quality report' : 'Another look will help',
+                      verified
+                          ? 'Quality report'
+                          : estimated
+                          ? 'Estimated report'
+                          : 'Another look will help',
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
@@ -88,6 +102,11 @@ class ResultReport extends StatelessWidget {
                     label: Text(report.status.label),
                     side: BorderSide(color: accent),
                   ),
+                  if (report.estimate case final estimate?)
+                    Chip(
+                      label: Text(estimate.label),
+                      side: const BorderSide(color: _estimateAccent),
+                    ),
                 ],
               ),
               if (report.prediction != null) ...[
@@ -149,6 +168,8 @@ class ResultReport extends StatelessWidget {
                 Text(
                   verified
                       ? 'Why this result was verified'
+                      : estimated
+                      ? 'Why this is an estimate'
                       : 'Why this result needs review',
                   style: const TextStyle(
                     fontSize: 18,
@@ -168,6 +189,10 @@ class ResultReport extends StatelessWidget {
               ],
             ),
           ),
+        ],
+        if (report.estimate case final estimate?) ...[
+          const SizedBox(height: 16),
+          _estimateCard(estimate),
         ],
         if (report.spoilageMap case final map?) ...[
           const SizedBox(height: 16),
@@ -309,8 +334,10 @@ class ResultReport extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'When a result is uncertain, the agent re-plans with different '
-                  'preprocessing and classifies again.',
+                  'When a blurred or badly exposed photo gives an uncertain result, '
+                  'the agent re-plans with different preprocessing and classifies '
+                  'again. Items outside the trained model go to the estimate branch '
+                  'instead of the classifier.',
                   style: TextStyle(color: AppTheme.muted, height: 1.5),
                 ),
                 ...report.agentTrace.map(_agentStep),
@@ -343,6 +370,90 @@ class ResultReport extends StatelessWidget {
       ],
     );
   }
+
+  static const _estimateAccent = Color(0xffb9b4ff);
+
+  Widget _estimateCard(ProduceEstimate estimate) => StudioCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Outside the trained model',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        Text(estimate.reason, style: const TextStyle(height: 1.6)),
+        const SizedBox(height: 6),
+        Text(
+          [
+            estimate.agreement.label,
+            if (estimate.confidence case final confidence?)
+              'vision model ${(confidence * 100).toStringAsFixed(0)}% sure',
+            ?estimate.visionModel,
+          ].join(' · '),
+          style: const TextStyle(color: AppTheme.muted, height: 1.5),
+        ),
+        if (estimate.trainedClass case final trained?)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'This looks like $trained, which the model was trained on, but the '
+              'photo differs from the training photos, so the trained classifier '
+              'was not used.',
+              style: const TextStyle(color: AppTheme.muted, height: 1.5),
+            ),
+          ),
+        if (estimate.evidence.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          const Text(
+            'What is visible',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+          ...estimate.evidence.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text('• $item', style: const TextStyle(height: 1.5)),
+            ),
+          ),
+        ],
+        if (estimate.candidates.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          const Text(
+            'Candidates',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+          ...estimate.candidates.map(
+            (candidate) => _measurement(
+              '${candidate.sourceLabel} · ${candidate.name}'
+                  '${candidate.freshness == null ? '' : ' · ${candidate.freshness}'}',
+              '${(candidate.probability * 100).toStringAsFixed(1)}%',
+            ),
+          ),
+          const Text(
+            'CLIP values are probabilities over the produce vocabulary; the '
+            'vision model value is its own stated confidence.',
+            style: TextStyle(color: AppTheme.muted, fontSize: 12, height: 1.5),
+          ),
+        ],
+        if (report.openSet case final check?)
+          Material(
+            type: MaterialType.transparency,
+            child: ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('Why the trained model was not used'),
+              children: check.reasons
+                  .map(
+                    (reason) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(reason, style: const TextStyle(height: 1.5)),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+      ],
+    ),
+  );
 
   static Color _actionColor(AdviceAction action) => switch (action) {
     AdviceAction.store => AppTheme.lime.withValues(alpha: 0.25),
@@ -386,6 +497,20 @@ class ResultReport extends StatelessWidget {
         ),
       ),
     ),
+    if (storage.grounding != AdviceGrounding.direct)
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          storage.grounding.label,
+          style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+        ),
+      ),
+    ...storage.matched.map(
+      (title) => Text(
+        'Matched: $title',
+        style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+      ),
+    ),
     Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
@@ -404,12 +529,11 @@ class ResultReport extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          step.outcome == AgentOutcome.verified
-              ? Icons.check_circle_outline
-              : Icons.replay,
-          color: step.selected ? AppTheme.lime : AppTheme.muted,
-        ),
+        Icon(switch (step.outcome) {
+          AgentOutcome.verified => Icons.check_circle_outline,
+          AgentOutcome.outsideTrainedClasses => Icons.travel_explore,
+          _ => Icons.replay,
+        }, color: step.selected ? AppTheme.lime : AppTheme.muted),
         const SizedBox(width: 10),
         Expanded(
           child: Column(

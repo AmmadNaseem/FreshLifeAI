@@ -84,6 +84,9 @@ def test_pipeline_is_an_explicit_langgraph_graph(tmp_path):
         "select",
         "explain",
         "advise",
+        "open_set",
+        "identify",
+        "advise_estimate",
         "finalize",
     } <= set(graph.nodes)
     edges = {(edge.source, edge.target) for edge in graph.edges}

@@ -45,7 +45,7 @@ def grounded(text: str, guidance: StorageGuidance) -> bool:
     """True when the text is short and every number in it appears in the facts."""
     if not text.strip() or len(text) > MAX_ADVICE_CHARS:
         return False
-    facts = guidance.model_dump_json(exclude={"advice", "phrased_by"})
+    facts = guidance.model_dump_json(exclude={"advice", "phrased_by", "knowledge_version"})
     return set(NUMBER.findall(text)) <= set(NUMBER.findall(facts))
 
 

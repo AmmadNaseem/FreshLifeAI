@@ -90,3 +90,59 @@ def decision_explanation(
     return DecisionExplanation(
         summary=summary, next_step=next_step, checks=checks, mirrored_prediction=mirrored
     )
+
+
+def colour_check(freshness: str, discoloured_percent: float, limit: float) -> DecisionCheck:
+    passed = discoloured_percent <= limit
+    detail = (
+        f"{discoloured_percent:.0f}% of the item looks discoloured; a Fresh result allows up "
+        f"to {limit:.0f}%."
+    )
+    if not passed:
+        detail = (
+            f"The classifier says {freshness}, but {discoloured_percent:.0f}% of the item looks "
+            f"darker, greyer or wrinkled (a Fresh result allows up to {limit:.0f}%). It may be "
+            "Semi-fresh or worse; see the spoilage map."
+        )
+    return DecisionCheck(
+        id="colour_consistency", title="Colour consistency", passed=passed, detail=detail
+    )
+
+
+def open_set_checks(report: Assessment) -> list[DecisionCheck]:
+    if report.open_set is None:
+        return []
+    return [
+        DecisionCheck(
+            id="trained_produce",
+            title="Trained produce check",
+            passed=report.open_set.supported,
+            detail=" ".join(report.open_set.reasons),
+        )
+    ]
+
+
+def estimate_explanation(report: Assessment, checks: list[DecisionCheck]) -> DecisionExplanation:
+    """Explanation for items outside the trained classes."""
+    estimate = report.estimate
+    if estimate is None or estimate.abstained:
+        reason = estimate.reason if estimate else "The item could not be identified."
+        return DecisionExplanation(
+            summary=(
+                "This item is not one of the produce kinds the model was trained on, and "
+                f"the agent could not identify it reliably. {reason}"
+            ),
+            next_step=(
+                "Take a closer photo of the whole item in good light against a plain "
+                "background, or check it yourself."
+            ),
+            checks=checks,
+        )
+    return DecisionExplanation(
+        summary=(
+            f"{estimate.label}: this looks like {estimate.name}. {estimate.reason} "
+            "It is not one of the trained produce kinds, so the result is not verified."
+        ),
+        next_step="Treat the freshness as a guide and check the item yourself before eating it.",
+        checks=checks,
+    )

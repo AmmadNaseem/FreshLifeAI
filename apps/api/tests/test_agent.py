@@ -29,6 +29,7 @@ def pipeline_with(tmp_path, attempts):
             planner_provider="rules",
             agent_max_attempts=attempts,
             advice_writer="template",
+            agent_retry_scope="always",
         )
     )
 
