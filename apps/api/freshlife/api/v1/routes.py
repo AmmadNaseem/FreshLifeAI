@@ -7,6 +7,7 @@ from freshlife.api.dependencies import (
     SettingsDependency,
 )
 from freshlife.api.uploads import process_upload, read_limited
+from freshlife.api.v1.client_config import MobileClientConfig, mobile_client_config
 from freshlife.application.pipeline import compare
 from freshlife.domain.models import Assessment, Comparison, CourseLab, Inspection
 
@@ -46,6 +47,12 @@ def health(settings: SettingsDependency, pipeline: PipelineDependency):
         "planner_configured": settings.planner_provider == "rules"
         or bool(getattr(settings, f"{settings.planner_provider}_api_key", None)),
     }
+
+
+@router.get("/client-config", response_model=MobileClientConfig, tags=["system"])
+def client_config(settings: SettingsDependency) -> MobileClientConfig:
+    """Public mobile settings from .env; the app refreshes them on every connection."""
+    return mobile_client_config(settings)
 
 
 @router.post("/inspections", response_model=Inspection, tags=["analysis"])

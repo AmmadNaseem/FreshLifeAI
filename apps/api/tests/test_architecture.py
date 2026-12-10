@@ -9,7 +9,7 @@ from test_pipeline import image_bytes
 from freshlife.api.app import create_app
 from freshlife.application.inspection import InspectionService
 from freshlife.core.bootstrap import build_inspector
-from freshlife.core.config import Settings
+from freshlife.core.config import load_settings
 from freshlife.domain.models import AnalysisPlan, ImageQuality
 from freshlife.infrastructure.vision.inspector import OpenCVInspectionRenderer
 from freshlife.infrastructure.vision.processor import OpenCVProcessor
@@ -65,7 +65,7 @@ def test_only_providers_touch_application_state():
 
 
 def test_inspection_returns_real_previews():
-    result = build_inspector(Settings()).inspect(image_bytes())
+    result = build_inspector(load_settings()).inspect(image_bytes())
     assert result.quality.acceptable
     assert result.plan.provider == "rules"
     assert set(result.visualizations) == {
@@ -92,7 +92,7 @@ def test_inspection_plans_through_the_planner_port():
             seen.append(quality)
             return AnalysisPlan(reason="test plan", provider="test")
 
-    settings = Settings()
+    settings = load_settings()
     service = InspectionService(
         OpenCVProcessor(settings), RecordingPlanner(), OpenCVInspectionRenderer(), "classical"
     )
@@ -102,7 +102,9 @@ def test_inspection_plans_through_the_planner_port():
 
 
 def test_inspection_route_and_upload_limit(tmp_path):
-    app = create_app(Settings(model_path=tmp_path / "missing.joblib", max_upload_bytes=100_000))
+    app = create_app(
+        load_settings(model_path=tmp_path / "missing.joblib", max_upload_bytes=100_000)
+    )
     with TestClient(app) as client:
         result = client.post(
             "/api/v1/inspections", files={"file": ("produce.png", image_bytes(), "image/png")}
@@ -116,7 +118,7 @@ def test_inspection_route_and_upload_limit(tmp_path):
 
 
 def test_health_reports_model_readiness_through_the_pipeline(tmp_path):
-    app = create_app(Settings(model_path=tmp_path / "missing.joblib"))
+    app = create_app(load_settings(model_path=tmp_path / "missing.joblib"))
     with TestClient(app) as client:
         body = client.get("/api/v1/health").json()
     assert body["status"] == "ok"

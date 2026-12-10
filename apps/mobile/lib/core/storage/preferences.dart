@@ -15,4 +15,5 @@ abstract final class PreferenceKeys {
   static const hotspotMigrated = 'hotspot-default-migrated';
   static const onboardingComplete = 'onboarding-complete';
   static const reports = 'reports';
+  static const clientConfig = 'client-config';
 }

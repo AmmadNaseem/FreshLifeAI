@@ -5,7 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../app/app_session.dart';
-import '../../../core/config/app_config.dart';
+import '../../../core/config/client_config_repository.dart';
 import '../../../core/network/api_client.dart';
 import '../../history/data/history_repository.dart';
 import '../data/assessment_repository.dart';
@@ -44,7 +44,8 @@ class AnalysisViewModel extends Notifier<AnalysisState> {
     state = state.copyWith(busy: true, error: null, notProduce: false);
     try {
       final bytes = await photo.readAsBytes();
-      if (bytes.isEmpty || bytes.length > AppConfig.maxUploadBytes) {
+      if (bytes.isEmpty ||
+          bytes.length > ref.read(clientConfigProvider).maxUploadBytes) {
         throw const ApiFailure(
           'Choose a nonempty photo within the configured upload limit.',
         );

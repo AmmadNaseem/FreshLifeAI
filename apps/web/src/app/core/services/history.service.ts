@@ -1,12 +1,14 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Assessment } from '../models/assessment';
+import { RuntimeConfigService } from './runtime-config.service';
 
 @Injectable({ providedIn: 'root' })
 export class HistoryService {
+  private readonly config = inject(RuntimeConfigService);
   readonly reports = signal<Assessment[]>(this.read());
   readonly storageError = signal('');
   add(reports: Assessment[]): void {
-    const next = [...reports, ...this.reports()].slice(0, 30);
+    const next = [...reports, ...this.reports()].slice(0, this.config.historyLimit);
     this.reports.set(next);
     try {
       localStorage.setItem('freshlife-history', JSON.stringify(next));
@@ -44,7 +46,7 @@ export class HistoryService {
                 typeof report.prediction.confidence === 'number'))
           );
         })
-        .slice(0, 30);
+        .slice(0, this.config.historyLimit);
     } catch {
       return [];
     }

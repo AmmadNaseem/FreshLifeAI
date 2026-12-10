@@ -1,4 +1,4 @@
-"""Development entrypoint bound only to loopback and the laptop hotspot."""
+"""Development entrypoint bound only to FRESHLIFE_LOCAL_HOST and the laptop hotspot."""
 
 import errno
 import json
@@ -54,14 +54,14 @@ def main() -> None:
     host = settings.hotspot_host
     if not host.is_private or host.is_loopback or host.is_unspecified or host.is_link_local:
         raise SystemExit("Configure a private IPv4 hotspot address in FRESHLIFE_HOTSPOT_HOST.")
-    hosts = ["127.0.0.1", str(host)]
+    hosts = [str(settings.local_host), str(host)]
     try:
         with listener_sockets(hosts, settings.api_port) as listeners:
             server = uvicorn.Server(
                 uvicorn.Config("freshlife.main:app", log_level=settings.log_level)
             )
             print(f"Phone backend: http://{host}:{settings.api_port}", flush=True)
-            print(f"Local backend: http://127.0.0.1:{settings.api_port}", flush=True)
+            print(f"Local backend: http://{settings.local_host}:{settings.api_port}", flush=True)
             server.run(sockets=listeners)
     except OSError as error:
         address_in_use = error.errno in {errno.EADDRINUSE, 10048}

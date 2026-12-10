@@ -1,4 +1,4 @@
-# Starts the FreshLife backend (127.0.0.1 + laptop hotspot, via .venv) and the Angular web app,
+# Starts the FreshLife backend (FRESHLIFE_LOCAL_HOST + laptop hotspot, via .venv) and the Angular web app,
 # each in its own PowerShell window. Run from anywhere:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\Start-Dev.ps1
 [CmdletBinding()]
@@ -12,8 +12,10 @@ $shell = (Get-Process -Id $PID).Path
 # Export public client config (apps/mobile/.env, web config, Angular proxy).
 & $python (Join-Path $PSScriptRoot 'export_client_config.py')
 if ($LASTEXITCODE -ne 0) { throw 'Could not export client configuration.' }
+$endpoints = & $python (Join-Path $PSScriptRoot 'export_client_config.py') --dev | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Could not read the development endpoints from .env.' }
 
-# Backend: turns on the Windows hotspot, then serves on 127.0.0.1 and the hotspot IP (port from .env).
+# Backend: turns on the Windows hotspot, then serves on FRESHLIFE_LOCAL_HOST and FRESHLIFE_HOTSPOT_HOST (port from .env).
 $backend = Join-Path $PSScriptRoot 'Start-HotspotBackend.ps1'
 Start-Process -FilePath $shell -WorkingDirectory $projectRoot -ArgumentList @(
     '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', $backend
@@ -29,7 +31,7 @@ if (-not $NoWeb) {
 }
 
 Write-Output 'Started in separate windows:'
-Write-Output '  Backend (PC):    http://127.0.0.1:8000/docs'
-Write-Output '  Backend (phone): http://192.168.137.1:8000  (join the laptop hotspot)'
-if (-not $NoWeb) { Write-Output '  Web app:         http://localhost:4200' }
+Write-Output "  Backend (PC):    $($endpoints.backend_local)/docs"
+Write-Output "  Backend (phone): $($endpoints.backend_phone)  (join the laptop hotspot)"
+if (-not $NoWeb) { Write-Output "  Web app:         $($endpoints.web_url)" }
 Write-Output 'Close those windows (or press Ctrl+C in them) to stop.'

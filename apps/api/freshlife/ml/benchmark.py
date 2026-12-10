@@ -16,7 +16,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-from freshlife.core.config import ROOT, Settings
+from freshlife.core.config import ROOT, load_settings
 from freshlife.infrastructure.agents.planner import rule_plan
 from freshlife.infrastructure.vision.features import load_dino
 from freshlife.infrastructure.vision.processing import (
@@ -342,7 +342,7 @@ def main():
     args = parser.parse_args()
     if args.activate and args.stage != "all":
         parser.error("--activate requires --stage all")
-    settings = Settings()
+    settings = load_settings()
     manifest = prepare(settings)
     if args.stage == "prepare":
         return

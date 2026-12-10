@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/config/client_config_repository.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/server_health.dart';
@@ -10,8 +11,10 @@ typedef ServerProbeFactory = ApiClient Function(String address);
 
 final serverProbeFactoryProvider = Provider<ServerProbeFactory>(
   (ref) =>
-      (address) =>
-          ApiClient(baseUrl: address, timeout: AppConfig.connectionTimeout),
+      (address) => ApiClient(
+        baseUrl: address,
+        timeout: ref.read(clientConfigProvider).connectionTimeout,
+      ),
 );
 
 final serverRepositoryProvider = Provider<ServerRepository>(
@@ -37,13 +40,14 @@ class ServerRepository {
 
   String get address => _api.baseUrl;
 
-  /// Points the API client at the saved address, migrating legacy USB
-  /// defaults to the hotspot address once.
+  /// Points the API client at the saved address, migrating addresses that
+  /// older builds saved by default ([AppConfig.legacyApiBaseUrls]) to
+  /// [AppConfig.apiBaseUrl] once.
   Future<String> restore() async {
     final prefs = await _preferences();
     var saved = prefs.getString(PreferenceKeys.serverAddress);
     if (prefs.getBool(PreferenceKeys.hotspotMigrated) != true) {
-      if (saved == 'http://127.0.0.1:8000' || saved == 'http://10.0.2.2:8000') {
+      if (AppConfig.legacyApiBaseUrls.contains(saved)) {
         saved = AppConfig.apiBaseUrl;
         await _save(saved);
       }

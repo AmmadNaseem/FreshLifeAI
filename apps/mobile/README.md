@@ -49,7 +49,8 @@ flutter run --dart-define-from-file=.env
 ```
 
 For cable-free use, start `scripts/Start-HotspotBackend.ps1` from the project root,
-join the laptop's Windows hotspot, and use `http://192.168.137.1:8000` in **Connect**.
+join the laptop's Windows hotspot, and use the hotspot address
+(`FRESHLIFE_MOBILE_API_BASE_URL` in the root `.env`) in **Connect**.
 This is the default in new builds; the address is saved after **Test & save**.
 An updated APK must be installed to see new UI changes. Daily image uploads require
 only Wi-Fi; USB is not required for backend connectivity.
@@ -74,13 +75,21 @@ Connection, server validation and timeout failures are shown separately from loc
 history-save problems. Server settings are saved on the device only after a successful
 health check. Images are still not retained by the API.
 
-Use `flutter analyze` and `flutter test` for validation. iOS compilation and signing
+Runtime settings come from the API (`GET /api/v1/client-config`) on every start and
+connection and are cached on the device (`ClientConfig`, `clientConfigProvider`), so a
+change in the root `.env` needs an API restart, not a rebuild. `apps/mobile/.env`
+(documented in `.env.example`, generated from the root `.env`) holds the default server
+address and the first-launch bootstrap. There are no built-in fallbacks: the app stops at
+startup and names any missing key. Pass `--dart-define-from-file=.env` to `flutter run`, `flutter build` and
+`flutter test`, including in IDE run configurations.
+
+Use `flutter analyze` and `flutter test --dart-define-from-file=.env` for validation. iOS compilation and signing
 require macOS/Xcode. Configure your own production signing credentials for releases.
 
 For a real device upload check while USB forwarding is active:
 
 ```powershell
-flutter test integration_test/upload_test.dart -d <device-id>
+flutter test integration_test/upload_test.dart -d <device-id> --dart-define-from-file=.env
 ```
 
 The integration fixture is a banana image copied from the project's existing dataset

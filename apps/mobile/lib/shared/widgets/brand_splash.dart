@@ -1,13 +1,14 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/config/app_config.dart';
+import '../../core/config/client_config_repository.dart';
 import '../../core/theme/app_theme.dart';
 
 /// Continues the native launch branding while local preferences initialize.
-class BrandSplash extends StatelessWidget {
+class BrandSplash extends ConsumerWidget {
   const BrandSplash({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     backgroundColor: AppTheme.background,
     body: SafeArea(
       child: Center(
@@ -32,10 +33,10 @@ class BrandSplash extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const Text(
-                AppConfig.appName,
+              Text(
+                ref.watch(clientConfigProvider.select((c) => c.appName)),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 32,
                   fontWeight: FontWeight.w700,

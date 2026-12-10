@@ -23,6 +23,19 @@ class _GalleryPicker extends ImagePickerPlatform {
   }) async => photo;
 }
 
+/// Runtime settings the server sends after start-up.
+const _serverConfig = {
+  'app_name': 'FreshLife AI',
+  'request_timeout_seconds': 90,
+  'connection_timeout_seconds': 10,
+  'max_upload_bytes': 10485760,
+  'photo_max_width': 2500,
+  'photo_quality': 92,
+  'history_limit': 30,
+  'onboarding_enabled': true,
+  'scan_duration_ms': 3000,
+};
+
 void main() {
   testWidgets(
     'Choosing gallery photo automatically uploads and displays the report',
@@ -43,6 +56,9 @@ void main() {
       var requests = 0;
       final api = ApiClient(
         client: MockClient((request) async {
+          if (request.url.path == '/api/v1/client-config') {
+            return http.Response(jsonEncode(_serverConfig), 200);
+          }
           requests++;
           expect(request.url.path, '/api/v1/assessments');
           return http.Response(

@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from freshlife.api.app import create_app
-from freshlife.core.config import Settings
+from freshlife.core.config import load_settings
 from freshlife.infrastructure.vision.course_lab import run_lab
 
 
@@ -22,7 +22,7 @@ def scene():
 
 
 def test_single_image_covers_course_and_requests_real_second_frame():
-    result = run_lab(encode(scene()), Settings(_env_file=None))
+    result = run_lab(encode(scene()), load_settings(_env_file=None))
     outputs = {item.id: item for item in result.techniques}
     assert {
         "acquisition",
@@ -60,7 +60,9 @@ def test_single_image_covers_course_and_requests_real_second_frame():
 
 def test_flat_images_handle_missing_features_and_zero_motion():
     photo = encode(np.zeros((256, 256, 3), dtype=np.uint8))
-    outputs = {item.id: item for item in run_lab(photo, Settings(_env_file=None), photo).techniques}
+    outputs = {
+        item.id: item for item in run_lab(photo, load_settings(_env_file=None), photo).techniques
+    }
     assert outputs["sift"].status == "no_features"
     assert outputs["interest_points"].metrics["count"] == 0
     assert outputs["lucas_kanade"].status == "no_features"
@@ -72,14 +74,16 @@ def test_translated_scene_produces_motion():
     later = cv2.warpAffine(pixels, np.float32([[1, 0, 3], [0, 1, 2]]), (256, 256))
     outputs = {
         item.id: item
-        for item in run_lab(encode(pixels), Settings(_env_file=None), encode(later)).techniques
+        for item in run_lab(encode(pixels), load_settings(_env_file=None), encode(later)).techniques
     }
     assert outputs["farneback"].metrics["mean_preview_displacement_px"] > 1
     assert outputs["lucas_kanade"].metrics["tracked_points"] > 0
 
 
 def test_lab_upload_validation_and_optional_second_image():
-    app = create_app(Settings(_env_file=None, planner_provider="rules", max_upload_bytes=300_000))
+    app = create_app(
+        load_settings(_env_file=None, planner_provider="rules", max_upload_bytes=300_000)
+    )
     with TestClient(app) as client:
         first = ("first.png", encode(scene()), "image/png")
         response = client.post("/api/v1/course-lab", files={"file": first})

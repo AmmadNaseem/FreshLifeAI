@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/core/theme/app_theme.dart';
@@ -11,7 +12,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(theme: AppTheme.theme, home: const BrandSplash()),
+      ProviderScope(
+        child: MaterialApp(theme: AppTheme.theme, home: const BrandSplash()),
+      ),
     );
     await tester.pump();
     expect(find.text('FreshLife AI'), findsOneWidget);

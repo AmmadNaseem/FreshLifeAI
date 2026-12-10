@@ -46,7 +46,11 @@ npm install
 npm start
 ```
 
-Open <http://localhost:4200>. The development proxy forwards `/api` to port 8000.
+`npm start` exports the public configuration from the root `.env`, then serves on
+`FRESHLIFE_WEB_DEV_HOST:FRESHLIFE_WEB_DEV_PORT` (by default <http://127.0.0.1:4200>).
+The development proxy forwards `/api` to `FRESHLIFE_WEB_PROXY_TARGET`. Runtime values
+(API path, upload limit, history size, camera capture size and quality) are read from the
+generated `public/config.json`; none are built into the bundle.
 For production, serve the built `dist/freshlife/browser` behind a same-origin reverse
 proxy forwarding `/api` to FastAPI. Configure exact CORS origins for separate hosts.
 
@@ -63,7 +67,13 @@ flutter run --dart-define-from-file=.env
 
 For portable cable-free testing, run `.\scripts\Start-HotspotBackend.ps1` from the
 project root and join the laptop's Windows hotspot on the phone. The default mobile
-address in new builds is `http://192.168.137.1:8000`.
+address in new builds is `FRESHLIFE_MOBILE_API_BASE_URL` from the root `.env`.
+Runtime mobile settings (timeouts, upload limit, photo size and quality, history size,
+onboarding, scan animation, app name) come from the API at `GET /api/v1/client-config`
+on every start and connection and are cached on the phone, so editing the root `.env`
+and restarting the API updates installed apps without a rebuild. Every build-time key is
+listed in `apps/mobile/.env.example`; the app refuses to start when a key is missing, so always pass `--dart-define-from-file=.env` (also in IDE run
+configurations: Android Studio → Run → Edit Configurations → Additional run args).
 The app's **Settings → Server connection** tests and saves the server address without rebuilding.
 See [environment configuration and the mobile storyboard](Docs/environment-and-mobile.md).
 Build the updated Samsung APK with `.\scripts\Build-Mobile.ps1` from the project root.
@@ -137,7 +147,7 @@ npm run build
 cd ../mobile
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
-flutter test
+flutter test --dart-define-from-file=.env
 ```
 
 ## Interpreting results

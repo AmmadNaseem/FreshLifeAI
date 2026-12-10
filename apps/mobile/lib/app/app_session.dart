@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../core/config/app_config.dart';
+import '../core/config/client_config_repository.dart';
 import '../features/connection/data/server_repository.dart';
 import '../features/history/data/history_repository.dart';
 import '../features/onboarding/data/onboarding_repository.dart';
@@ -43,8 +45,13 @@ class AppSessionViewModel extends Notifier<AppSession> {
     String? warning;
     try {
       await ref.read(serverRepositoryProvider).restore();
+      final config = ref.read(clientConfigProvider.notifier);
+      await config.restore();
+      // Newer server settings apply as soon as they arrive; start-up does not
+      // wait for the network.
+      unawaited(config.refresh());
       welcomeComplete =
-          !AppConfig.onboardingEnabled ||
+          !ref.read(clientConfigProvider).onboardingEnabled ||
           await ref.read(onboardingRepositoryProvider).isComplete();
       await ref.read(historyRepositoryProvider).load();
     } on Exception {

@@ -15,7 +15,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-from freshlife.core.config import Settings
+from freshlife.core.config import Settings, load_settings
 from freshlife.infrastructure.agents.planner import rule_plan
 from freshlife.infrastructure.vision.features import extract_features
 from freshlife.infrastructure.vision.processing import assess_quality, decode_image, preprocess
@@ -163,7 +163,7 @@ def main():
     args = parser.parse_args()
     if args.max_per_class < 0:
         parser.error("--max-per-class must be nonnegative")
-    settings = Settings(feature_mode=args.mode)
+    settings = load_settings(feature_mode=args.mode)
     if args.output:
         settings.model_path = args.output.resolve()
     report = train(settings, args.max_per_class)

@@ -1,0 +1,17 @@
+{
+  // FreshLife mobile reads its settings from apps/mobile/.env (written by
+  // scripts/export_client_config.py). "templateFor" makes the Run/Debug links
+  // above main() and above tests use these arguments too.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FreshLife mobile",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "apps/mobile",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define-from-file=.env"],
+      "templateFor": ["apps/mobile"]
+    }
+  ]
+}

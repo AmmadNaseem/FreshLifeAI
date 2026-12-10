@@ -51,7 +51,7 @@ def test_invalid_search_values_rejected(update):
 def test_parallel_search_checkpoints_resume_and_reject_changed_features(tmp_path):
     import json
 
-    from freshlife.core.config import Settings
+    from freshlife.core.config import load_settings
     from freshlife.ml.tuning import tune_mode
 
     rng = np.random.default_rng(42)
@@ -74,7 +74,7 @@ def test_parallel_search_checkpoints_resume_and_reject_changed_features(tmp_path
             )
         },
     }
-    settings = Settings(_env_file=None)
+    settings = load_settings(_env_file=None)
     config = TuningSettings(
         _env_file=None,
         c_values=[1],

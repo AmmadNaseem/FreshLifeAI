@@ -6,7 +6,7 @@ from test_pipeline import image_bytes
 from freshlife.api.app import create_app
 from freshlife.application.produce import NOT_PRODUCE_MESSAGE, NotProduceError
 from freshlife.core.bootstrap import build_inspector, build_pipeline
-from freshlife.core.config import Settings
+from freshlife.core.config import load_settings
 from freshlife.domain.models import ProduceCheck
 from freshlife.infrastructure.vision.produce_gate import OTHER, PRODUCE, build_produce_gate, decide
 
@@ -22,7 +22,7 @@ class FakeGate:
 
 
 def settings(tmp_path, **values):
-    return Settings(model_path=tmp_path / "missing.joblib", planner_provider="rules", **values)
+    return load_settings(model_path=tmp_path / "missing.joblib", planner_provider="rules", **values)
 
 
 def test_rejected_image_stops_pipeline_before_classification(tmp_path, monkeypatch):

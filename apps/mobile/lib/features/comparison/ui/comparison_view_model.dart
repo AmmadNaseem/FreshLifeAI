@@ -5,7 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../app/app_session.dart';
-import '../../../core/config/app_config.dart';
+import '../../../core/config/client_config_repository.dart';
 import '../../../core/network/api_client.dart';
 import '../../history/data/history_repository.dart';
 import '../data/comparison_repository.dart';
@@ -43,7 +43,8 @@ class ComparisonViewModel extends Notifier<ComparisonState> {
       final image = await pick();
       if (image == null || !ref.mounted) return;
       final bytes = await image.readAsBytes();
-      if (bytes.isEmpty || bytes.length > AppConfig.maxUploadBytes) {
+      if (bytes.isEmpty ||
+          bytes.length > ref.read(clientConfigProvider).maxUploadBytes) {
         throw const ApiFailure(
           'Choose a photo within the configured upload limit.',
         );

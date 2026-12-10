@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/main.dart';
-import 'package:freshlife_mobile/core/network/api_client.dart';
+import 'package:freshlife_mobile/core/config/app_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -24,7 +24,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       (await SharedPreferences.getInstance()).getString('api-base-url'),
-      ApiClient.hotspotBaseUrl,
+      AppConfig.apiBaseUrl,
     );
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('hotspot-default-migrated'), isTrue);

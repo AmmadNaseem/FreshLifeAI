@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 import '../config/app_config.dart';
+import '../config/client_config.dart';
+import '../config/client_config_repository.dart';
 
 /// A failure the user can act on. [message] is ready to show in the UI.
 class ApiFailure implements Exception {
@@ -21,21 +23,28 @@ class ApiFailure implements Exception {
 /// HTTP transport for the FreshLife API (`/api/v1`).
 ///
 /// It knows the server address, timeouts, upload limits and error mapping,
-/// and returns decoded JSON. Feature repositories turn that JSON into typed
+/// and returns decoded JSON. Timeout and upload limit follow [ClientConfig]. Feature repositories turn that JSON into typed
 /// models.
 class ApiClient {
-  static const hotspotBaseUrl = AppConfig.apiBaseUrl;
   static const defaultBaseUrl = AppConfig.apiBaseUrl;
   final http.Client _client;
-  final Duration timeout;
+  final Duration? _timeout;
+  final ClientConfig Function() _config;
   String _baseUrl;
 
+  /// [config] is read on every request, so runtime changes apply at once.
+  /// [timeout], when given, replaces the configured request timeout.
   ApiClient({
     http.Client? client,
     String baseUrl = defaultBaseUrl,
-    this.timeout = AppConfig.requestTimeout,
+    this._timeout,
+    ClientConfig Function()? config,
   }) : _client = client ?? http.Client(),
-       _baseUrl = normalizeUrl(baseUrl);
+       _baseUrl = normalizeUrl(baseUrl),
+       _config = config ?? (() => ClientConfig.bootstrap);
+
+  Duration get timeout => _timeout ?? _config().requestTimeout;
+  int get maxUploadBytes => _config().maxUploadBytes;
 
   String get baseUrl => _baseUrl;
   void setBaseUrl(String value) => _baseUrl = normalizeUrl(value);
@@ -112,9 +121,9 @@ class ApiClient {
     );
     for (final entry in files.entries) {
       final bytes = await entry.value.readAsBytes();
-      if (bytes.isEmpty || bytes.length > AppConfig.maxUploadBytes) {
+      if (bytes.isEmpty || bytes.length > maxUploadBytes) {
         throw ApiFailure(
-          'Choose a nonempty image under ${(AppConfig.maxUploadBytes / 1048576).toStringAsFixed(1)} MB.',
+          'Choose a nonempty image under ${(maxUploadBytes / 1048576).toStringAsFixed(1)} MB.',
         );
       }
       request.files.add(
@@ -151,7 +160,7 @@ class ApiClient {
 
 /// The app-wide API client. Its address follows the saved server setting.
 final apiClientProvider = Provider<ApiClient>((ref) {
-  final client = ApiClient();
+  final client = ApiClient(config: () => ref.read(clientConfigProvider));
   ref.onDispose(client.close);
   return client;
 });

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/config/app_config.dart';
+import '../../../core/config/client_config_repository.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/studio_card.dart';
 import 'onboarding_view_model.dart';
@@ -32,13 +32,13 @@ class OnboardingScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(28),
               children: [
                 const SizedBox(height: 20),
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.eco, color: AppTheme.lime),
-                    SizedBox(width: 10),
+                    const Icon(Icons.eco, color: AppTheme.lime),
+                    const SizedBox(width: 10),
                     Text(
-                      AppConfig.appName,
-                      style: TextStyle(
+                      ref.watch(clientConfigProvider.select((c) => c.appName)),
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),

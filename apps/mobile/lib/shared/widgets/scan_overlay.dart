@@ -1,20 +1,21 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/config/app_config.dart';
+import '../../core/config/client_config_repository.dart';
 
-class ScanOverlay extends StatefulWidget {
+class ScanOverlay extends ConsumerStatefulWidget {
   final bool active;
   final String? label;
   const ScanOverlay({super.key, this.active = true, this.label});
   @override
-  State<ScanOverlay> createState() => _ScanOverlayState();
+  ConsumerState<ScanOverlay> createState() => _ScanOverlayState();
 }
 
-class _ScanOverlayState extends State<ScanOverlay>
+class _ScanOverlayState extends ConsumerState<ScanOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _animation = AnimationController(
     vsync: this,
-    duration: AppConfig.scanDuration,
+    duration: ref.read(clientConfigProvider).scanDuration,
   );
 
   void _updateAnimation() {

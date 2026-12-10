@@ -8,7 +8,7 @@ from PIL import Image
 
 from freshlife.application.pipeline import compare
 from freshlife.core.bootstrap import build_pipeline
-from freshlife.core.config import Settings
+from freshlife.core.config import load_settings
 from freshlife.domain.models import Prediction
 from freshlife.infrastructure.vision.processing import decode_image
 from freshlife.main import app
@@ -29,18 +29,18 @@ def image_bytes(flat=False):
 @pytest.fixture
 def pipeline(tmp_path):
     return build_pipeline(
-        Settings(model_path=tmp_path / "missing.joblib", planner_provider="rules")
+        load_settings(model_path=tmp_path / "missing.joblib", planner_provider="rules")
     )
 
 
 def test_invalid_upload_rejected():
     with pytest.raises(ValueError):
-        decode_image(b"not an image", Settings())
+        decode_image(b"not an image", load_settings())
 
 
 def test_pixel_limit():
     with pytest.raises(ValueError):
-        decode_image(image_bytes(), Settings(max_pixels=100))
+        decode_image(image_bytes(), load_settings(max_pixels=100))
 
 
 def test_blur_requests_retake(pipeline):

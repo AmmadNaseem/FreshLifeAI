@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../app/app_session.dart';
+import '../../../core/config/client_config_repository.dart';
 import '../../../core/network/api_client.dart';
 import '../data/server_repository.dart';
 import '../domain/server_health.dart';
@@ -41,6 +42,9 @@ class ConnectionViewModel extends Notifier<ServerConnectionState> {
     state = state.copyWith(busy: true, message: null, success: false);
     try {
       final health = await ref.read(serverRepositoryProvider).connect(address);
+      if (!ref.mounted) return;
+      // Pick up this server's app settings; the current ones stay otherwise.
+      await ref.read(clientConfigProvider.notifier).refresh();
       if (!ref.mounted) return;
       final status = health.modelReady
           ? 'Connected · model ready'
