@@ -52,7 +52,13 @@ Map<String, dynamic> _report() => {
     },
     {
       'attempt': 2,
-      'plan': {'denoise': true, 'enhance_contrast': false, 'reason': 'retry'},
+      'plan': {
+        'denoise': true,
+        'enhance_contrast': false,
+        'sharpen': 'wiener',
+        'reason': 'retry',
+      },
+      'quality_after': {'blur_score': 40.0, 'blur_effect': 0.41},
       'prediction': {
         'produce': 'Cucumber',
         'freshness': 'Fresh',
@@ -72,7 +78,7 @@ void main() {
     expect(report.storage!.shelfLife.single.duration, '4-6 days');
     expect(report.agentTrace.map((step) => step.planLabel), [
       'no preprocessing',
-      'denoise',
+      'denoise + Wiener deconvolution',
     ]);
     expect(report.agentTrace.last.selected, isTrue);
   });
@@ -109,8 +115,11 @@ void main() {
     expect(find.text('Store'), findsOneWidget);
     expect(find.text('4-6 days'), findsOneWidget);
     expect(find.text('What the agent tried'), findsOneWidget);
+    expect(find.text('After preprocessing: blur effect 0.41'), findsOneWidget);
     expect(
-      find.text('Attempt 2 · denoise · verified · reported'),
+      find.text(
+        'Attempt 2 · denoise + Wiener deconvolution · verified · reported',
+      ),
       findsOneWidget,
     );
     expect(find.textContaining('USDA FSIS FoodKeeper data'), findsWidgets);

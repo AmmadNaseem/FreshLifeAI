@@ -3,7 +3,7 @@ from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import Field, SecretStr, ValidationError, field_validator
+from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -76,9 +76,25 @@ class Settings(BaseSettings):
     max_pixels: int = Field(gt=0)
     inference_concurrency: int = Field(ge=1, le=32)
     image_size: int = Field(ge=64)
-    blur_threshold: float
+    # Quality is measured at this square size, on the produce foreground when the
+    # background can be separated (spoilage_map_background_distance and friends).
+    quality_size: int = Field(ge=128, le=2048)
+    min_detail_threshold: float = Field(ge=0)
+    blur_effect_threshold: float = Field(gt=0, lt=1)
+    blur_effect_unrecoverable: float = Field(gt=0, le=1)
     min_brightness: float
     max_brightness: float
+    extreme_min_brightness: float = Field(ge=0, le=255)
+    extreme_max_brightness: float = Field(ge=0, le=255)
+    # Recovery operations the planner may choose for blurred or badly exposed photos.
+    sharpen_methods: list[Literal["unsharp_mask", "wiener", "richardson_lucy"]]
+    unsharp_sigma: float = Field(gt=0, le=20)
+    unsharp_amount: float = Field(gt=0, le=5)
+    deconvolution_size: int = Field(ge=128, le=2048)
+    deconvolution_psf_sigma: float = Field(gt=0, le=20)
+    wiener_balance: float = Field(gt=0, le=10)
+    richardson_lucy_iterations: int = Field(ge=1, le=200)
+    exposure_gamma: float = Field(gt=1, le=4)
     noise_threshold: float
     contrast_brightness_threshold: float
     seed: int
@@ -107,10 +123,29 @@ class Settings(BaseSettings):
     spoilage_map_min_region_fraction: float = Field(gt=0, lt=1)
     spoilage_map_max_regions: int = Field(ge=1, le=50)
     # LangGraph agent: total plan-classify-verify passes when verification is uncertain.
-    agent_max_attempts: int = Field(ge=1, le=4)
+    agent_max_attempts: int = Field(ge=1, le=8)
     # Versioned, cited storage knowledge base, and who phrases the advice from it.
     knowledge_path: Path
     advice_writer: Literal["template", "llm"]
+
+    @model_validator(mode="after")
+    def check_quality_bounds(self) -> "Settings":
+        if self.blur_effect_unrecoverable <= self.blur_effect_threshold:
+            raise ValueError(
+                "FRESHLIFE_BLUR_EFFECT_UNRECOVERABLE must exceed FRESHLIFE_BLUR_EFFECT_THRESHOLD."
+            )
+        if not (
+            self.extreme_min_brightness
+            < self.min_brightness
+            < self.max_brightness
+            < self.extreme_max_brightness
+        ):
+            raise ValueError(
+                "Brightness bounds must satisfy FRESHLIFE_EXTREME_MIN_BRIGHTNESS < "
+                "FRESHLIFE_MIN_BRIGHTNESS < FRESHLIFE_MAX_BRIGHTNESS < "
+                "FRESHLIFE_EXTREME_MAX_BRIGHTNESS."
+            )
+        return self
 
     @field_validator("local_host")
     @classmethod
@@ -145,8 +180,10 @@ def load_settings(**overrides: Any) -> Settings:
         )
         invalid = [
             f"{env_name(str(item['loc'][0]))}: {item['msg']}"
+            if item["loc"]
+            else item["msg"].removeprefix("Value error, ")
             for item in error.errors()
-            if item["type"] != "missing" and item["loc"]
+            if item["type"] != "missing"
         ]
         problems = []
         if missing:

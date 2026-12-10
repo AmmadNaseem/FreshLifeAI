@@ -6,7 +6,7 @@ from langchain_core.tools import StructuredTool
 
 from freshlife.core.config import Settings
 from freshlife.domain.models import AnalysisPlan, ImageQuality
-from freshlife.domain.planning import next_untried
+from freshlife.domain.planning import next_untried, variant
 from freshlife.infrastructure.agents.prompts import PLANNER_PROMPT
 
 logger = logging.getLogger(__name__)
@@ -15,17 +15,42 @@ logger = logging.getLogger(__name__)
 RETRY_REASON = (
     "The previous preprocessing gave an uncertain result; try the closest untried variant."
 )
+SHARPEN_RETRY_REASON = (
+    "The image is blurred and the previous sharpening gave an uncertain result; "
+    "try the next sharpening method."
+)
 
 
 def rule_plan(
     quality: ImageQuality, settings: Settings, tried: Sequence[AnalysisPlan] = ()
 ) -> AnalysisPlan:
+    """Rules from the measurements: denoise when noisy, CLAHE when the scene is dim,
+    the first configured sharpening when blurred, gamma when badly exposed. On a retry
+    a blurred image moves to the next sharpening method before anything else changes."""
+    methods = settings.sharpen_methods
+    exposure = "brighten" if quality.underexposed else "darken" if quality.overexposed else "none"
+    scene = quality.scene_brightness if quality.scene_brightness is not None else quality.brightness
+    reasons = ["Select bounded preprocessing from measured lighting and noise."]
+    if quality.blurred and methods:
+        reasons.append("The produce is blurred, so sharpen it.")
+    if exposure != "none":
+        reasons.append(f"The produce is badly exposed, so {exposure} it.")
     plan = AnalysisPlan(
         denoise=quality.noise > settings.noise_threshold,
-        enhance_contrast=quality.brightness < settings.contrast_brightness_threshold,
-        reason="Select bounded preprocessing from measured lighting and noise.",
+        enhance_contrast=scene < settings.contrast_brightness_threshold,
+        sharpen=methods[0] if quality.blurred and methods else "none",
+        exposure=exposure,
+        reason=" ".join(reasons),
     )
-    return (next_untried(plan, tried, RETRY_REASON) or plan) if tried else plan
+    if not tried:
+        return plan
+    used = {variant(item) for item in tried}
+    if quality.blurred:
+        for method in methods:
+            candidate = plan.model_copy(update={"sharpen": method, "reason": SHARPEN_RETRY_REASON})
+            if variant(candidate) not in used:
+                return candidate
+    return next_untried(plan, tried, RETRY_REASON, methods) or plan
 
 
 class PlanRequest(dict):
@@ -126,11 +151,13 @@ def build_planner(settings: Settings) -> RunnablePlanner:
 
     def prompt_input(request: PlanRequest) -> dict[str, str]:
         tried = [
-            plan.model_dump(include={"denoise", "enhance_contrast"}) for plan in request["tried"]
+            plan.model_dump(include={"denoise", "enhance_contrast", "sharpen", "exposure"})
+            for plan in request["tried"]
         ]
         return {
             "quality": request["quality"].model_dump_json(),
             "tried": str(tried) if tried else "none",
+            "sharpen_methods": ", ".join(settings.sharpen_methods) or "none (disabled)",
         }
 
     def label_provider(plan: AnalysisPlan) -> AnalysisPlan:

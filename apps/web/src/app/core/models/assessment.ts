@@ -73,9 +73,36 @@ export interface StorageGuidance {
   knowledge_version?: string | null;
 }
 
+export type SharpenMethod = 'none' | 'unsharp_mask' | 'wiener' | 'richardson_lucy';
+
+export const sharpenLabels: Record<SharpenMethod, string> = {
+  none: 'no sharpening',
+  unsharp_mask: 'unsharp mask',
+  wiener: 'Wiener deconvolution',
+  richardson_lucy: 'Richardson–Lucy deconvolution',
+};
+
+/** Capture measurements; fields after issues are absent in reports saved before v0.4. */
+export interface ImageQuality {
+  blur_score: number;
+  brightness: number;
+  noise: number;
+  acceptable: boolean;
+  issues: string[];
+  blur_effect?: number | null;
+  scene_brightness?: number | null;
+  blurred?: boolean;
+  underexposed?: boolean;
+  overexposed?: boolean;
+  corrections?: string[];
+  measured_on?: 'foreground' | 'whole_image';
+}
+
 export type AnalysisPlan = {
   denoise: boolean;
   enhance_contrast: boolean;
+  sharpen?: SharpenMethod;
+  exposure?: 'none' | 'brighten' | 'darken';
   reason: string;
   provider?: string;
 };
@@ -88,19 +115,14 @@ export interface AgentStep {
   outcome: 'verified' | 'uncertain' | 'model_unavailable';
   failed_checks: string[];
   selected: boolean;
+  quality_after?: ImageQuality | null;
 }
 
 export interface Assessment {
   id: string;
   created_at: string;
   status: 'verified' | 'uncertain' | 'retake' | 'model_unavailable';
-  quality: {
-    blur_score: number;
-    brightness: number;
-    noise: number;
-    acceptable: boolean;
-    issues: string[];
-  };
+  quality: ImageQuality;
   plan: AnalysisPlan | null;
   prediction: Prediction | null;
   indicators: Record<string, number>;

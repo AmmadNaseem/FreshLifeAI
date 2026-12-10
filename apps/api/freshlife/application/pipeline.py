@@ -33,6 +33,7 @@ from freshlife.domain.models import (
     Assessment,
     Comparison,
     DecisionCheck,
+    ImageQuality,
     Prediction,
 )
 from freshlife.domain.planning import next_untried, untried
@@ -49,6 +50,10 @@ logger = logging.getLogger(__name__)
 # Graph steps outside the retry loop, and inside one plan-to-verify pass.
 FIXED_STEPS = 9
 STEPS_PER_ATTEMPT = 4
+RECOVERY_FAILED = (
+    "Sharpening or exposure correction did not give a reliable result in {count} "
+    "attempt(s). Retake the photo in focus with even light."
+)
 REPEATED_PLAN = "The planner repeated a tried setting, so the agent chose the closest untried one."
 
 
@@ -73,6 +78,7 @@ class Attempt:
     checks: list[DecisionCheck] = field(default_factory=list)
     mirrored: Prediction | None = None
     reliable: bool = False
+    quality_after: ImageQuality | None = None
 
 
 class AgentState(TypedDict, total=False):
@@ -177,21 +183,24 @@ class FreshLifePipeline:
         tried = [attempt.plan for attempt in attempts]
         if tried:
             proposal = self.planner.invoke(report.quality, tried=tried)
-            plan = next_untried(proposal, tried, REPEATED_PLAN)
-            if plan is None:  # after_verify loops only while a variant is left
-                raise RuntimeError("No untried preprocessing variant is left.")
             report.stages.append(
                 f"Re-planning after an uncertain result (attempt {len(tried) + 1})"
             )
         else:
-            plan = self.planner.invoke(report.quality)
+            proposal = self.planner.invoke(report.quality)
             report.stages.append("Adaptive planning")
+        # Keeps the plan new and within the configured operations (an LLM may stray).
+        plan = next_untried(proposal, tried, REPEATED_PLAN, self.policy.sharpen_methods)
+        if plan is None:  # after_verify loops only while a variant is left
+            raise RuntimeError("No untried preprocessing variant is left.")
         log_stage(report, "planning")
         return {"attempts": [*attempts, Attempt(plan=plan)]}
 
     def preprocess(self, state: AgentState) -> AgentState:
         current = state["attempts"][-1]
         current.processed = self.processor.prepare(state["image"], current.plan)
+        # Re-measured so the trace shows what sharpening or exposure correction changed.
+        current.quality_after = self.processor.quality(current.processed)
         if len(state["attempts"]) == 1:
             state["report"].stages.append("Preprocessing")
         return {}
@@ -235,6 +244,10 @@ class FreshLifePipeline:
         report.status = "verified" if chosen.reliable else "uncertain"
         if not chosen.reliable:
             report.notes.extend(check.detail for check in chosen.checks if not check.passed)
+            if report.quality.needs_recovery:
+                # Correction was tried on every attempt and none gave a reliable result.
+                report.status = "retake"
+                report.notes.append(RECOVERY_FAILED.format(count=len(attempts)))
         return {"selected": chosen}
 
     def explain(self, state: AgentState) -> AgentState:
@@ -276,6 +289,7 @@ class FreshLifePipeline:
                 else "uncertain",
                 failed_checks=[check.id for check in attempt.checks if not check.passed],
                 selected=attempt is chosen,
+                quality_after=attempt.quality_after,
             )
             for number, attempt in enumerate(attempts, start=1)
         ]
@@ -310,7 +324,8 @@ class FreshLifePipeline:
         attempts = state["attempts"]
         if attempts[-1].reliable or len(attempts) >= self.policy.max_attempts:
             return "done"
-        return "retry" if untried([attempt.plan for attempt in attempts]) else "done"
+        tried = [attempt.plan for attempt in attempts]
+        return "retry" if untried(tried, self.policy.sharpen_methods) else "done"
 
     @staticmethod
     def after_select(state: AgentState) -> Literal["verified", "uncertain"]:

@@ -8,7 +8,7 @@ from test_pipeline import image_bytes
 from freshlife.core.bootstrap import build_pipeline
 from freshlife.core.config import load_settings
 from freshlife.domain.models import AnalysisPlan, ImageQuality, Prediction
-from freshlife.domain.planning import VARIANTS, next_untried, variant
+from freshlife.domain.planning import next_untried, variant, variants
 from freshlife.infrastructure.agents.planner import RulePlanner
 
 
@@ -108,5 +108,8 @@ def test_rule_planner_moves_to_an_untried_variant():
 
 
 def test_next_untried_exhausts_every_variant():
-    tried = [AnalysisPlan(denoise=d, enhance_contrast=c, reason="x") for d, c in VARIANTS]
+    tried = [
+        AnalysisPlan(denoise=d, enhance_contrast=c, sharpen=s, exposure=e, reason="x")
+        for d, c, s, e in variants()
+    ]
     assert next_untried(tried[0], tried, "x") is None

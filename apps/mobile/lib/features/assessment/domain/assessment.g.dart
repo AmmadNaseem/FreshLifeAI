@@ -17,6 +17,17 @@ _ImageQuality _$ImageQualityFromJson(Map<String, dynamic> json) =>
               ?.map((e) => e as String)
               .toList() ??
           const <String>[],
+      blurEffect: (json['blur_effect'] as num?)?.toDouble(),
+      sceneBrightness: (json['scene_brightness'] as num?)?.toDouble(),
+      blurred: json['blurred'] as bool? ?? false,
+      underexposed: json['underexposed'] as bool? ?? false,
+      overexposed: json['overexposed'] as bool? ?? false,
+      corrections:
+          (json['corrections'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      measuredOn: json['measured_on'] as String?,
     );
 
 Map<String, dynamic> _$ImageQualityToJson(_ImageQuality instance) =>
@@ -26,12 +37,21 @@ Map<String, dynamic> _$ImageQualityToJson(_ImageQuality instance) =>
       'noise': instance.noise,
       'acceptable': instance.acceptable,
       'issues': instance.issues,
+      'blur_effect': instance.blurEffect,
+      'scene_brightness': instance.sceneBrightness,
+      'blurred': instance.blurred,
+      'underexposed': instance.underexposed,
+      'overexposed': instance.overexposed,
+      'corrections': instance.corrections,
+      'measured_on': instance.measuredOn,
     };
 
 _AnalysisPlan _$AnalysisPlanFromJson(Map<String, dynamic> json) =>
     _AnalysisPlan(
       denoise: json['denoise'] as bool? ?? false,
       enhanceContrast: json['enhance_contrast'] as bool? ?? false,
+      sharpen: json['sharpen'] as String? ?? 'none',
+      exposure: json['exposure'] as String? ?? 'none',
       reason: json['reason'] as String? ?? '',
       provider: json['provider'] as String? ?? 'rules',
     );
@@ -40,6 +60,8 @@ Map<String, dynamic> _$AnalysisPlanToJson(_AnalysisPlan instance) =>
     <String, dynamic>{
       'denoise': instance.denoise,
       'enhance_contrast': instance.enhanceContrast,
+      'sharpen': instance.sharpen,
+      'exposure': instance.exposure,
       'reason': instance.reason,
       'provider': instance.provider,
     };
@@ -273,6 +295,9 @@ _AgentStep _$AgentStepFromJson(Map<String, dynamic> json) => _AgentStep(
           .toList() ??
       const <String>[],
   selected: json['selected'] as bool? ?? false,
+  qualityAfter: json['quality_after'] == null
+      ? null
+      : ImageQuality.fromJson(json['quality_after'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$AgentStepToJson(_AgentStep instance) =>
@@ -283,6 +308,7 @@ Map<String, dynamic> _$AgentStepToJson(_AgentStep instance) =>
       'outcome': _$AgentOutcomeEnumMap[instance.outcome]!,
       'failed_checks': instance.failedChecks,
       'selected': instance.selected,
+      'quality_after': instance.qualityAfter?.toJson(),
     };
 
 const _$AgentOutcomeEnumMap = {

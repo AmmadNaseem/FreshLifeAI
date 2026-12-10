@@ -176,6 +176,13 @@
               </p>
             }
             <p class="subtle">{{ step.plan.reason }}</p>
+            @if (step.quality_after?.blur_effect != null) {
+              <p class="subtle">
+                After preprocessing: blur effect
+                {{ step.quality_after!.blur_effect | number: '1.2-2' }}, focus
+                {{ step.quality_after!.blur_score | number: '1.0-1' }}
+              </p>
+            }
           </li>
         }
       </ol>

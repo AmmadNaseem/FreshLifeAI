@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ImageQuality {
 
- double? get blurScore; double? get brightness; double? get noise; bool get acceptable; List<String> get issues;
+ double? get blurScore; double? get brightness; double? get noise; bool get acceptable; List<String> get issues; double? get blurEffect; double? get sceneBrightness; bool get blurred; bool get underexposed; bool get overexposed; List<String> get corrections; String? get measuredOn;
 /// Create a copy of ImageQuality
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ImageQualityCopyWith<ImageQuality> get copyWith => _$ImageQualityCopyWithImpl<I
 @override
 bool operator ==(Object other) {
   final _this = this as ImageQuality;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageQuality&&(identical(other.blurScore, _this.blurScore) || other.blurScore == _this.blurScore)&&(identical(other.brightness, _this.brightness) || other.brightness == _this.brightness)&&(identical(other.noise, _this.noise) || other.noise == _this.noise)&&(identical(other.acceptable, _this.acceptable) || other.acceptable == _this.acceptable)&&const DeepCollectionEquality().equals(other.issues, _this.issues));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageQuality&&(identical(other.blurScore, _this.blurScore) || other.blurScore == _this.blurScore)&&(identical(other.brightness, _this.brightness) || other.brightness == _this.brightness)&&(identical(other.noise, _this.noise) || other.noise == _this.noise)&&(identical(other.acceptable, _this.acceptable) || other.acceptable == _this.acceptable)&&const DeepCollectionEquality().equals(other.issues, _this.issues)&&(identical(other.blurEffect, _this.blurEffect) || other.blurEffect == _this.blurEffect)&&(identical(other.sceneBrightness, _this.sceneBrightness) || other.sceneBrightness == _this.sceneBrightness)&&(identical(other.blurred, _this.blurred) || other.blurred == _this.blurred)&&(identical(other.underexposed, _this.underexposed) || other.underexposed == _this.underexposed)&&(identical(other.overexposed, _this.overexposed) || other.overexposed == _this.overexposed)&&const DeepCollectionEquality().equals(other.corrections, _this.corrections)&&(identical(other.measuredOn, _this.measuredOn) || other.measuredOn == _this.measuredOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ImageQuality;
-  return Object.hash(runtimeType,_this.blurScore,_this.brightness,_this.noise,_this.acceptable,const DeepCollectionEquality().hash(_this.issues));
+  return Object.hash(runtimeType,_this.blurScore,_this.brightness,_this.noise,_this.acceptable,const DeepCollectionEquality().hash(_this.issues),_this.blurEffect,_this.sceneBrightness,_this.blurred,_this.underexposed,_this.overexposed,const DeepCollectionEquality().hash(_this.corrections),_this.measuredOn);
 }
 
 @override
 String toString() {
   final _this = this as ImageQuality;
-  return 'ImageQuality(blurScore: ${_this.blurScore}, brightness: ${_this.brightness}, noise: ${_this.noise}, acceptable: ${_this.acceptable}, issues: ${_this.issues})';
+  return 'ImageQuality(blurScore: ${_this.blurScore}, brightness: ${_this.brightness}, noise: ${_this.noise}, acceptable: ${_this.acceptable}, issues: ${_this.issues}, blurEffect: ${_this.blurEffect}, sceneBrightness: ${_this.sceneBrightness}, blurred: ${_this.blurred}, underexposed: ${_this.underexposed}, overexposed: ${_this.overexposed}, corrections: ${_this.corrections}, measuredOn: ${_this.measuredOn})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ImageQualityCopyWith<$Res>  {
   factory $ImageQualityCopyWith(ImageQuality value, $Res Function(ImageQuality) _then) = _$ImageQualityCopyWithImpl;
 @useResult
 $Res call({
- double? blurScore, double? brightness, double? noise, bool acceptable, List<String> issues
+ double? blurScore, double? brightness, double? noise, bool acceptable, List<String> issues, double? blurEffect, double? sceneBrightness, bool blurred, bool underexposed, bool overexposed, List<String> corrections, String? measuredOn
 });
 
 
@@ -71,14 +71,21 @@ class _$ImageQualityCopyWithImpl<$Res>
 
 /// Create a copy of ImageQuality
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? blurScore = freezed,Object? brightness = freezed,Object? noise = freezed,Object? acceptable = null,Object? issues = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? blurScore = freezed,Object? brightness = freezed,Object? noise = freezed,Object? acceptable = null,Object? issues = null,Object? blurEffect = freezed,Object? sceneBrightness = freezed,Object? blurred = null,Object? underexposed = null,Object? overexposed = null,Object? corrections = null,Object? measuredOn = freezed,}) {
   return _then(ImageQuality(
 blurScore: freezed == blurScore ? _self.blurScore : blurScore // ignore: cast_nullable_to_non_nullable
 as double?,brightness: freezed == brightness ? _self.brightness : brightness // ignore: cast_nullable_to_non_nullable
 as double?,noise: freezed == noise ? _self.noise : noise // ignore: cast_nullable_to_non_nullable
 as double?,acceptable: null == acceptable ? _self.acceptable : acceptable // ignore: cast_nullable_to_non_nullable
 as bool,issues: null == issues ? _self.issues : issues // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,blurEffect: freezed == blurEffect ? _self.blurEffect : blurEffect // ignore: cast_nullable_to_non_nullable
+as double?,sceneBrightness: freezed == sceneBrightness ? _self.sceneBrightness : sceneBrightness // ignore: cast_nullable_to_non_nullable
+as double?,blurred: null == blurred ? _self.blurred : blurred // ignore: cast_nullable_to_non_nullable
+as bool,underexposed: null == underexposed ? _self.underexposed : underexposed // ignore: cast_nullable_to_non_nullable
+as bool,overexposed: null == overexposed ? _self.overexposed : overexposed // ignore: cast_nullable_to_non_nullable
+as bool,corrections: null == corrections ? _self.corrections : corrections // ignore: cast_nullable_to_non_nullable
+as List<String>,measuredOn: freezed == measuredOn ? _self.measuredOn : measuredOn // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -163,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double? blurScore,  double? brightness,  double? noise,  bool acceptable,  List<String> issues)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double? blurScore,  double? brightness,  double? noise,  bool acceptable,  List<String> issues,  double? blurEffect,  double? sceneBrightness,  bool blurred,  bool underexposed,  bool overexposed,  List<String> corrections,  String? measuredOn)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ImageQuality() when $default != null:
-return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_that.issues);case _:
+return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_that.issues,_that.blurEffect,_that.sceneBrightness,_that.blurred,_that.underexposed,_that.overexposed,_that.corrections,_that.measuredOn);case _:
   return orElse();
 
 }
@@ -184,10 +191,10 @@ return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double? blurScore,  double? brightness,  double? noise,  bool acceptable,  List<String> issues)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double? blurScore,  double? brightness,  double? noise,  bool acceptable,  List<String> issues,  double? blurEffect,  double? sceneBrightness,  bool blurred,  bool underexposed,  bool overexposed,  List<String> corrections,  String? measuredOn)  $default,) {final _that = this;
 switch (_that) {
 case _ImageQuality():
-return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_that.issues);case _:
+return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_that.issues,_that.blurEffect,_that.sceneBrightness,_that.blurred,_that.underexposed,_that.overexposed,_that.corrections,_that.measuredOn);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +211,10 @@ return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double? blurScore,  double? brightness,  double? noise,  bool acceptable,  List<String> issues)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double? blurScore,  double? brightness,  double? noise,  bool acceptable,  List<String> issues,  double? blurEffect,  double? sceneBrightness,  bool blurred,  bool underexposed,  bool overexposed,  List<String> corrections,  String? measuredOn)?  $default,) {final _that = this;
 switch (_that) {
 case _ImageQuality() when $default != null:
-return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_that.issues);case _:
+return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_that.issues,_that.blurEffect,_that.sceneBrightness,_that.blurred,_that.underexposed,_that.overexposed,_that.corrections,_that.measuredOn);case _:
   return null;
 
 }
@@ -219,7 +226,7 @@ return $default(_that.blurScore,_that.brightness,_that.noise,_that.acceptable,_t
 @JsonSerializable()
 
 class _ImageQuality implements ImageQuality {
-  const _ImageQuality({this.blurScore, this.brightness, this.noise, this.acceptable = false,  List<String> issues = const <String>[]}): _issues = issues;
+  const _ImageQuality({this.blurScore, this.brightness, this.noise, this.acceptable = false,  List<String> issues = const <String>[], this.blurEffect, this.sceneBrightness, this.blurred = false, this.underexposed = false, this.overexposed = false,  List<String> corrections = const <String>[], this.measuredOn}): _issues = issues,_corrections = corrections;
   factory _ImageQuality.fromJson(Map<String, dynamic> json) => _$ImageQualityFromJson(json);
 
 @override final  double? blurScore;
@@ -233,6 +240,19 @@ class _ImageQuality implements ImageQuality {
   return EqualUnmodifiableListView(_issues);
 }
 
+@override final  double? blurEffect;
+@override final  double? sceneBrightness;
+@override@JsonKey() final  bool blurred;
+@override@JsonKey() final  bool underexposed;
+@override@JsonKey() final  bool overexposed;
+ final  List<String> _corrections;
+@override@JsonKey() List<String> get corrections {
+  if (_corrections is EqualUnmodifiableListView) return _corrections;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_corrections);
+}
+
+@override final  String? measuredOn;
 
 /// Create a copy of ImageQuality
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +267,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageQuality&&(identical(other.blurScore, blurScore) || other.blurScore == blurScore)&&(identical(other.brightness, brightness) || other.brightness == brightness)&&(identical(other.noise, noise) || other.noise == noise)&&(identical(other.acceptable, acceptable) || other.acceptable == acceptable)&&const DeepCollectionEquality().equals(other.issues, _issues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageQuality&&(identical(other.blurScore, blurScore) || other.blurScore == blurScore)&&(identical(other.brightness, brightness) || other.brightness == brightness)&&(identical(other.noise, noise) || other.noise == noise)&&(identical(other.acceptable, acceptable) || other.acceptable == acceptable)&&const DeepCollectionEquality().equals(other.issues, _issues)&&(identical(other.blurEffect, blurEffect) || other.blurEffect == blurEffect)&&(identical(other.sceneBrightness, sceneBrightness) || other.sceneBrightness == sceneBrightness)&&(identical(other.blurred, blurred) || other.blurred == blurred)&&(identical(other.underexposed, underexposed) || other.underexposed == underexposed)&&(identical(other.overexposed, overexposed) || other.overexposed == overexposed)&&const DeepCollectionEquality().equals(other.corrections, _corrections)&&(identical(other.measuredOn, measuredOn) || other.measuredOn == measuredOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,blurScore,brightness,noise,acceptable,const DeepCollectionEquality().hash(_issues));
+    return Object.hash(runtimeType,blurScore,brightness,noise,acceptable,const DeepCollectionEquality().hash(_issues),blurEffect,sceneBrightness,blurred,underexposed,overexposed,const DeepCollectionEquality().hash(_corrections),measuredOn);
 }
 
 @override
 String toString() {
-    return 'ImageQuality(blurScore: $blurScore, brightness: $brightness, noise: $noise, acceptable: $acceptable, issues: $issues)';
+    return 'ImageQuality(blurScore: $blurScore, brightness: $brightness, noise: $noise, acceptable: $acceptable, issues: $issues, blurEffect: $blurEffect, sceneBrightness: $sceneBrightness, blurred: $blurred, underexposed: $underexposed, overexposed: $overexposed, corrections: $corrections, measuredOn: $measuredOn)';
 }
 
 
@@ -269,7 +289,7 @@ abstract mixin class _$ImageQualityCopyWith<$Res> implements $ImageQualityCopyWi
   factory _$ImageQualityCopyWith(_ImageQuality value, $Res Function(_ImageQuality) _then) = __$ImageQualityCopyWithImpl;
 @override @useResult
 $Res call({
- double? blurScore, double? brightness, double? noise, bool acceptable, List<String> issues
+ double? blurScore, double? brightness, double? noise, bool acceptable, List<String> issues, double? blurEffect, double? sceneBrightness, bool blurred, bool underexposed, bool overexposed, List<String> corrections, String? measuredOn
 });
 
 
@@ -286,14 +306,21 @@ class __$ImageQualityCopyWithImpl<$Res>
 
 /// Create a copy of ImageQuality
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? blurScore = freezed,Object? brightness = freezed,Object? noise = freezed,Object? acceptable = null,Object? issues = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? blurScore = freezed,Object? brightness = freezed,Object? noise = freezed,Object? acceptable = null,Object? issues = null,Object? blurEffect = freezed,Object? sceneBrightness = freezed,Object? blurred = null,Object? underexposed = null,Object? overexposed = null,Object? corrections = null,Object? measuredOn = freezed,}) {
   return _then(_ImageQuality(
 blurScore: freezed == blurScore ? _self.blurScore : blurScore // ignore: cast_nullable_to_non_nullable
 as double?,brightness: freezed == brightness ? _self.brightness : brightness // ignore: cast_nullable_to_non_nullable
 as double?,noise: freezed == noise ? _self.noise : noise // ignore: cast_nullable_to_non_nullable
 as double?,acceptable: null == acceptable ? _self.acceptable : acceptable // ignore: cast_nullable_to_non_nullable
 as bool,issues: null == issues ? _self._issues : issues // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,blurEffect: freezed == blurEffect ? _self.blurEffect : blurEffect // ignore: cast_nullable_to_non_nullable
+as double?,sceneBrightness: freezed == sceneBrightness ? _self.sceneBrightness : sceneBrightness // ignore: cast_nullable_to_non_nullable
+as double?,blurred: null == blurred ? _self.blurred : blurred // ignore: cast_nullable_to_non_nullable
+as bool,underexposed: null == underexposed ? _self.underexposed : underexposed // ignore: cast_nullable_to_non_nullable
+as bool,overexposed: null == overexposed ? _self.overexposed : overexposed // ignore: cast_nullable_to_non_nullable
+as bool,corrections: null == corrections ? _self._corrections : corrections // ignore: cast_nullable_to_non_nullable
+as List<String>,measuredOn: freezed == measuredOn ? _self.measuredOn : measuredOn // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -304,7 +331,7 @@ as List<String>,
 /// @nodoc
 mixin _$AnalysisPlan {
 
- bool get denoise; bool get enhanceContrast; String get reason; String get provider;
+ bool get denoise; bool get enhanceContrast; String get sharpen; String get exposure; String get reason; String get provider;
 /// Create a copy of AnalysisPlan
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -318,20 +345,20 @@ $AnalysisPlanCopyWith<AnalysisPlan> get copyWith => _$AnalysisPlanCopyWithImpl<A
 @override
 bool operator ==(Object other) {
   final _this = this as AnalysisPlan;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnalysisPlan&&(identical(other.denoise, _this.denoise) || other.denoise == _this.denoise)&&(identical(other.enhanceContrast, _this.enhanceContrast) || other.enhanceContrast == _this.enhanceContrast)&&(identical(other.reason, _this.reason) || other.reason == _this.reason)&&(identical(other.provider, _this.provider) || other.provider == _this.provider));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnalysisPlan&&(identical(other.denoise, _this.denoise) || other.denoise == _this.denoise)&&(identical(other.enhanceContrast, _this.enhanceContrast) || other.enhanceContrast == _this.enhanceContrast)&&(identical(other.sharpen, _this.sharpen) || other.sharpen == _this.sharpen)&&(identical(other.exposure, _this.exposure) || other.exposure == _this.exposure)&&(identical(other.reason, _this.reason) || other.reason == _this.reason)&&(identical(other.provider, _this.provider) || other.provider == _this.provider));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AnalysisPlan;
-  return Object.hash(runtimeType,_this.denoise,_this.enhanceContrast,_this.reason,_this.provider);
+  return Object.hash(runtimeType,_this.denoise,_this.enhanceContrast,_this.sharpen,_this.exposure,_this.reason,_this.provider);
 }
 
 @override
 String toString() {
   final _this = this as AnalysisPlan;
-  return 'AnalysisPlan(denoise: ${_this.denoise}, enhanceContrast: ${_this.enhanceContrast}, reason: ${_this.reason}, provider: ${_this.provider})';
+  return 'AnalysisPlan(denoise: ${_this.denoise}, enhanceContrast: ${_this.enhanceContrast}, sharpen: ${_this.sharpen}, exposure: ${_this.exposure}, reason: ${_this.reason}, provider: ${_this.provider})';
 }
 
 
@@ -342,7 +369,7 @@ abstract mixin class $AnalysisPlanCopyWith<$Res>  {
   factory $AnalysisPlanCopyWith(AnalysisPlan value, $Res Function(AnalysisPlan) _then) = _$AnalysisPlanCopyWithImpl;
 @useResult
 $Res call({
- bool denoise, bool enhanceContrast, String reason, String provider
+ bool denoise, bool enhanceContrast, String sharpen, String exposure, String reason, String provider
 });
 
 
@@ -359,11 +386,13 @@ class _$AnalysisPlanCopyWithImpl<$Res>
 
 /// Create a copy of AnalysisPlan
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? denoise = null,Object? enhanceContrast = null,Object? reason = null,Object? provider = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? denoise = null,Object? enhanceContrast = null,Object? sharpen = null,Object? exposure = null,Object? reason = null,Object? provider = null,}) {
   return _then(AnalysisPlan(
 denoise: null == denoise ? _self.denoise : denoise // ignore: cast_nullable_to_non_nullable
 as bool,enhanceContrast: null == enhanceContrast ? _self.enhanceContrast : enhanceContrast // ignore: cast_nullable_to_non_nullable
-as bool,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as bool,sharpen: null == sharpen ? _self.sharpen : sharpen // ignore: cast_nullable_to_non_nullable
+as String,exposure: null == exposure ? _self.exposure : exposure // ignore: cast_nullable_to_non_nullable
+as String,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as String,provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -450,10 +479,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool denoise,  bool enhanceContrast,  String reason,  String provider)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool denoise,  bool enhanceContrast,  String sharpen,  String exposure,  String reason,  String provider)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AnalysisPlan() when $default != null:
-return $default(_that.denoise,_that.enhanceContrast,_that.reason,_that.provider);case _:
+return $default(_that.denoise,_that.enhanceContrast,_that.sharpen,_that.exposure,_that.reason,_that.provider);case _:
   return orElse();
 
 }
@@ -471,10 +500,10 @@ return $default(_that.denoise,_that.enhanceContrast,_that.reason,_that.provider)
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool denoise,  bool enhanceContrast,  String reason,  String provider)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool denoise,  bool enhanceContrast,  String sharpen,  String exposure,  String reason,  String provider)  $default,) {final _that = this;
 switch (_that) {
 case _AnalysisPlan():
-return $default(_that.denoise,_that.enhanceContrast,_that.reason,_that.provider);case _:
+return $default(_that.denoise,_that.enhanceContrast,_that.sharpen,_that.exposure,_that.reason,_that.provider);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -491,10 +520,10 @@ return $default(_that.denoise,_that.enhanceContrast,_that.reason,_that.provider)
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool denoise,  bool enhanceContrast,  String reason,  String provider)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool denoise,  bool enhanceContrast,  String sharpen,  String exposure,  String reason,  String provider)?  $default,) {final _that = this;
 switch (_that) {
 case _AnalysisPlan() when $default != null:
-return $default(_that.denoise,_that.enhanceContrast,_that.reason,_that.provider);case _:
+return $default(_that.denoise,_that.enhanceContrast,_that.sharpen,_that.exposure,_that.reason,_that.provider);case _:
   return null;
 
 }
@@ -506,11 +535,13 @@ return $default(_that.denoise,_that.enhanceContrast,_that.reason,_that.provider)
 @JsonSerializable()
 
 class _AnalysisPlan implements AnalysisPlan {
-  const _AnalysisPlan({this.denoise = false, this.enhanceContrast = false, this.reason = '', this.provider = 'rules'});
+  const _AnalysisPlan({this.denoise = false, this.enhanceContrast = false, this.sharpen = 'none', this.exposure = 'none', this.reason = '', this.provider = 'rules'});
   factory _AnalysisPlan.fromJson(Map<String, dynamic> json) => _$AnalysisPlanFromJson(json);
 
 @override@JsonKey() final  bool denoise;
 @override@JsonKey() final  bool enhanceContrast;
+@override@JsonKey() final  String sharpen;
+@override@JsonKey() final  String exposure;
 @override@JsonKey() final  String reason;
 @override@JsonKey() final  String provider;
 
@@ -527,18 +558,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnalysisPlan&&(identical(other.denoise, denoise) || other.denoise == denoise)&&(identical(other.enhanceContrast, enhanceContrast) || other.enhanceContrast == enhanceContrast)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.provider, provider) || other.provider == provider));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnalysisPlan&&(identical(other.denoise, denoise) || other.denoise == denoise)&&(identical(other.enhanceContrast, enhanceContrast) || other.enhanceContrast == enhanceContrast)&&(identical(other.sharpen, sharpen) || other.sharpen == sharpen)&&(identical(other.exposure, exposure) || other.exposure == exposure)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.provider, provider) || other.provider == provider));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,denoise,enhanceContrast,reason,provider);
+    return Object.hash(runtimeType,denoise,enhanceContrast,sharpen,exposure,reason,provider);
 }
 
 @override
 String toString() {
-    return 'AnalysisPlan(denoise: $denoise, enhanceContrast: $enhanceContrast, reason: $reason, provider: $provider)';
+    return 'AnalysisPlan(denoise: $denoise, enhanceContrast: $enhanceContrast, sharpen: $sharpen, exposure: $exposure, reason: $reason, provider: $provider)';
 }
 
 
@@ -549,7 +580,7 @@ abstract mixin class _$AnalysisPlanCopyWith<$Res> implements $AnalysisPlanCopyWi
   factory _$AnalysisPlanCopyWith(_AnalysisPlan value, $Res Function(_AnalysisPlan) _then) = __$AnalysisPlanCopyWithImpl;
 @override @useResult
 $Res call({
- bool denoise, bool enhanceContrast, String reason, String provider
+ bool denoise, bool enhanceContrast, String sharpen, String exposure, String reason, String provider
 });
 
 
@@ -566,11 +597,13 @@ class __$AnalysisPlanCopyWithImpl<$Res>
 
 /// Create a copy of AnalysisPlan
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? denoise = null,Object? enhanceContrast = null,Object? reason = null,Object? provider = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? denoise = null,Object? enhanceContrast = null,Object? sharpen = null,Object? exposure = null,Object? reason = null,Object? provider = null,}) {
   return _then(_AnalysisPlan(
 denoise: null == denoise ? _self.denoise : denoise // ignore: cast_nullable_to_non_nullable
 as bool,enhanceContrast: null == enhanceContrast ? _self.enhanceContrast : enhanceContrast // ignore: cast_nullable_to_non_nullable
-as bool,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as bool,sharpen: null == sharpen ? _self.sharpen : sharpen // ignore: cast_nullable_to_non_nullable
+as String,exposure: null == exposure ? _self.exposure : exposure // ignore: cast_nullable_to_non_nullable
+as String,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as String,provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -2949,7 +2982,7 @@ as List<String>,
 /// @nodoc
 mixin _$AgentStep {
 
- int get attempt; AnalysisPlan get plan; Prediction? get prediction;@JsonKey(unknownEnumValue: AgentOutcome.uncertain) AgentOutcome get outcome; List<String> get failedChecks; bool get selected;
+ int get attempt; AnalysisPlan get plan; Prediction? get prediction;@JsonKey(unknownEnumValue: AgentOutcome.uncertain) AgentOutcome get outcome; List<String> get failedChecks; bool get selected; ImageQuality? get qualityAfter;
 /// Create a copy of AgentStep
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2963,20 +2996,20 @@ $AgentStepCopyWith<AgentStep> get copyWith => _$AgentStepCopyWithImpl<AgentStep>
 @override
 bool operator ==(Object other) {
   final _this = this as AgentStep;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgentStep&&(identical(other.attempt, _this.attempt) || other.attempt == _this.attempt)&&(identical(other.plan, _this.plan) || other.plan == _this.plan)&&(identical(other.prediction, _this.prediction) || other.prediction == _this.prediction)&&(identical(other.outcome, _this.outcome) || other.outcome == _this.outcome)&&const DeepCollectionEquality().equals(other.failedChecks, _this.failedChecks)&&(identical(other.selected, _this.selected) || other.selected == _this.selected));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgentStep&&(identical(other.attempt, _this.attempt) || other.attempt == _this.attempt)&&(identical(other.plan, _this.plan) || other.plan == _this.plan)&&(identical(other.prediction, _this.prediction) || other.prediction == _this.prediction)&&(identical(other.outcome, _this.outcome) || other.outcome == _this.outcome)&&const DeepCollectionEquality().equals(other.failedChecks, _this.failedChecks)&&(identical(other.selected, _this.selected) || other.selected == _this.selected)&&(identical(other.qualityAfter, _this.qualityAfter) || other.qualityAfter == _this.qualityAfter));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AgentStep;
-  return Object.hash(runtimeType,_this.attempt,_this.plan,_this.prediction,_this.outcome,const DeepCollectionEquality().hash(_this.failedChecks),_this.selected);
+  return Object.hash(runtimeType,_this.attempt,_this.plan,_this.prediction,_this.outcome,const DeepCollectionEquality().hash(_this.failedChecks),_this.selected,_this.qualityAfter);
 }
 
 @override
 String toString() {
   final _this = this as AgentStep;
-  return 'AgentStep(attempt: ${_this.attempt}, plan: ${_this.plan}, prediction: ${_this.prediction}, outcome: ${_this.outcome}, failedChecks: ${_this.failedChecks}, selected: ${_this.selected})';
+  return 'AgentStep(attempt: ${_this.attempt}, plan: ${_this.plan}, prediction: ${_this.prediction}, outcome: ${_this.outcome}, failedChecks: ${_this.failedChecks}, selected: ${_this.selected}, qualityAfter: ${_this.qualityAfter})';
 }
 
 
@@ -2987,11 +3020,11 @@ abstract mixin class $AgentStepCopyWith<$Res>  {
   factory $AgentStepCopyWith(AgentStep value, $Res Function(AgentStep) _then) = _$AgentStepCopyWithImpl;
 @useResult
 $Res call({
- int attempt, AnalysisPlan plan, Prediction? prediction,@JsonKey(unknownEnumValue: AgentOutcome.uncertain) AgentOutcome outcome, List<String> failedChecks, bool selected
+ int attempt, AnalysisPlan plan, Prediction? prediction,@JsonKey(unknownEnumValue: AgentOutcome.uncertain) AgentOutcome outcome, List<String> failedChecks, bool selected, ImageQuality? qualityAfter
 });
 
 
-$AnalysisPlanCopyWith<$Res> get plan;$PredictionCopyWith<$Res>? get prediction;
+$AnalysisPlanCopyWith<$Res> get plan;$PredictionCopyWith<$Res>? get prediction;$ImageQualityCopyWith<$Res>? get qualityAfter;
 
 }
 /// @nodoc
@@ -3004,7 +3037,7 @@ class _$AgentStepCopyWithImpl<$Res>
 
 /// Create a copy of AgentStep
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? attempt = null,Object? plan = null,Object? prediction = freezed,Object? outcome = null,Object? failedChecks = null,Object? selected = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? attempt = null,Object? plan = null,Object? prediction = freezed,Object? outcome = null,Object? failedChecks = null,Object? selected = null,Object? qualityAfter = freezed,}) {
   return _then(AgentStep(
 attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
 as int,plan: null == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
@@ -3012,7 +3045,8 @@ as AnalysisPlan,prediction: freezed == prediction ? _self.prediction : predictio
 as Prediction?,outcome: null == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
 as AgentOutcome,failedChecks: null == failedChecks ? _self.failedChecks : failedChecks // ignore: cast_nullable_to_non_nullable
 as List<String>,selected: null == selected ? _self.selected : selected // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,qualityAfter: freezed == qualityAfter ? _self.qualityAfter : qualityAfter // ignore: cast_nullable_to_non_nullable
+as ImageQuality?,
   ));
 }
 /// Create a copy of AgentStep
@@ -3035,6 +3069,18 @@ $PredictionCopyWith<$Res>? get prediction {
 
   return $PredictionCopyWith<$Res>(_self.prediction!, (value) {
     return _then(_self.copyWith(prediction: value));
+  });
+}/// Create a copy of AgentStep
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ImageQualityCopyWith<$Res>? get qualityAfter {
+    if (_self.qualityAfter == null) {
+    return null;
+  }
+
+  return $ImageQualityCopyWith<$Res>(_self.qualityAfter!, (value) {
+    return _then(_self.copyWith(qualityAfter: value));
   });
 }
 }
@@ -3118,10 +3164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int attempt,  AnalysisPlan plan,  Prediction? prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain)  AgentOutcome outcome,  List<String> failedChecks,  bool selected)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int attempt,  AnalysisPlan plan,  Prediction? prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain)  AgentOutcome outcome,  List<String> failedChecks,  bool selected,  ImageQuality? qualityAfter)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AgentStep() when $default != null:
-return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.failedChecks,_that.selected);case _:
+return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.failedChecks,_that.selected,_that.qualityAfter);case _:
   return orElse();
 
 }
@@ -3139,10 +3185,10 @@ return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.fa
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int attempt,  AnalysisPlan plan,  Prediction? prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain)  AgentOutcome outcome,  List<String> failedChecks,  bool selected)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int attempt,  AnalysisPlan plan,  Prediction? prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain)  AgentOutcome outcome,  List<String> failedChecks,  bool selected,  ImageQuality? qualityAfter)  $default,) {final _that = this;
 switch (_that) {
 case _AgentStep():
-return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.failedChecks,_that.selected);case _:
+return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.failedChecks,_that.selected,_that.qualityAfter);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -3159,10 +3205,10 @@ return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.fa
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int attempt,  AnalysisPlan plan,  Prediction? prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain)  AgentOutcome outcome,  List<String> failedChecks,  bool selected)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int attempt,  AnalysisPlan plan,  Prediction? prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain)  AgentOutcome outcome,  List<String> failedChecks,  bool selected,  ImageQuality? qualityAfter)?  $default,) {final _that = this;
 switch (_that) {
 case _AgentStep() when $default != null:
-return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.failedChecks,_that.selected);case _:
+return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.failedChecks,_that.selected,_that.qualityAfter);case _:
   return null;
 
 }
@@ -3174,7 +3220,7 @@ return $default(_that.attempt,_that.plan,_that.prediction,_that.outcome,_that.fa
 @JsonSerializable()
 
 class _AgentStep extends AgentStep {
-  const _AgentStep({this.attempt = 1, this.plan = const AnalysisPlan(), this.prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain) this.outcome = AgentOutcome.uncertain,  List<String> failedChecks = const <String>[], this.selected = false}): _failedChecks = failedChecks,super._();
+  const _AgentStep({this.attempt = 1, this.plan = const AnalysisPlan(), this.prediction, @JsonKey(unknownEnumValue: AgentOutcome.uncertain) this.outcome = AgentOutcome.uncertain,  List<String> failedChecks = const <String>[], this.selected = false, this.qualityAfter}): _failedChecks = failedChecks,super._();
   factory _AgentStep.fromJson(Map<String, dynamic> json) => _$AgentStepFromJson(json);
 
 @override@JsonKey() final  int attempt;
@@ -3189,6 +3235,7 @@ class _AgentStep extends AgentStep {
 }
 
 @override@JsonKey() final  bool selected;
+@override final  ImageQuality? qualityAfter;
 
 /// Create a copy of AgentStep
 /// with the given fields replaced by the non-null parameter values.
@@ -3203,18 +3250,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgentStep&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.plan, plan) || other.plan == plan)&&(identical(other.prediction, prediction) || other.prediction == prediction)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&const DeepCollectionEquality().equals(other.failedChecks, _failedChecks)&&(identical(other.selected, selected) || other.selected == selected));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgentStep&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.plan, plan) || other.plan == plan)&&(identical(other.prediction, prediction) || other.prediction == prediction)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&const DeepCollectionEquality().equals(other.failedChecks, _failedChecks)&&(identical(other.selected, selected) || other.selected == selected)&&(identical(other.qualityAfter, qualityAfter) || other.qualityAfter == qualityAfter));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,attempt,plan,prediction,outcome,const DeepCollectionEquality().hash(_failedChecks),selected);
+    return Object.hash(runtimeType,attempt,plan,prediction,outcome,const DeepCollectionEquality().hash(_failedChecks),selected,qualityAfter);
 }
 
 @override
 String toString() {
-    return 'AgentStep(attempt: $attempt, plan: $plan, prediction: $prediction, outcome: $outcome, failedChecks: $failedChecks, selected: $selected)';
+    return 'AgentStep(attempt: $attempt, plan: $plan, prediction: $prediction, outcome: $outcome, failedChecks: $failedChecks, selected: $selected, qualityAfter: $qualityAfter)';
 }
 
 
@@ -3225,11 +3272,11 @@ abstract mixin class _$AgentStepCopyWith<$Res> implements $AgentStepCopyWith<$Re
   factory _$AgentStepCopyWith(_AgentStep value, $Res Function(_AgentStep) _then) = __$AgentStepCopyWithImpl;
 @override @useResult
 $Res call({
- int attempt, AnalysisPlan plan, Prediction? prediction,@JsonKey(unknownEnumValue: AgentOutcome.uncertain) AgentOutcome outcome, List<String> failedChecks, bool selected
+ int attempt, AnalysisPlan plan, Prediction? prediction,@JsonKey(unknownEnumValue: AgentOutcome.uncertain) AgentOutcome outcome, List<String> failedChecks, bool selected, ImageQuality? qualityAfter
 });
 
 
-@override $AnalysisPlanCopyWith<$Res> get plan;@override $PredictionCopyWith<$Res>? get prediction;
+@override $AnalysisPlanCopyWith<$Res> get plan;@override $PredictionCopyWith<$Res>? get prediction;@override $ImageQualityCopyWith<$Res>? get qualityAfter;
 
 }
 /// @nodoc
@@ -3242,7 +3289,7 @@ class __$AgentStepCopyWithImpl<$Res>
 
 /// Create a copy of AgentStep
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? attempt = null,Object? plan = null,Object? prediction = freezed,Object? outcome = null,Object? failedChecks = null,Object? selected = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? attempt = null,Object? plan = null,Object? prediction = freezed,Object? outcome = null,Object? failedChecks = null,Object? selected = null,Object? qualityAfter = freezed,}) {
   return _then(_AgentStep(
 attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
 as int,plan: null == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
@@ -3250,7 +3297,8 @@ as AnalysisPlan,prediction: freezed == prediction ? _self.prediction : predictio
 as Prediction?,outcome: null == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
 as AgentOutcome,failedChecks: null == failedChecks ? _self._failedChecks : failedChecks // ignore: cast_nullable_to_non_nullable
 as List<String>,selected: null == selected ? _self.selected : selected // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,qualityAfter: freezed == qualityAfter ? _self.qualityAfter : qualityAfter // ignore: cast_nullable_to_non_nullable
+as ImageQuality?,
   ));
 }
 
@@ -3274,6 +3322,18 @@ $PredictionCopyWith<$Res>? get prediction {
 
   return $PredictionCopyWith<$Res>(_self.prediction!, (value) {
     return _then(_self.copyWith(prediction: value));
+  });
+}/// Create a copy of AgentStep
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ImageQualityCopyWith<$Res>? get qualityAfter {
+    if (_self.qualityAfter == null) {
+    return null;
+  }
+
+  return $ImageQualityCopyWith<$Res>(_self.qualityAfter!, (value) {
+    return _then(_self.copyWith(qualityAfter: value));
   });
 }
 }

@@ -227,6 +227,14 @@ class ResultReport extends StatelessWidget {
               ),
               if (report.quality?.blurScore case final value?)
                 _measurement('Sharpness score', value.toStringAsFixed(1)),
+              if (report.quality?.blurEffect case final value?)
+                _measurement(
+                  'Blur effect (0 sharp, 1 blurred)',
+                  value.toStringAsFixed(2),
+                ),
+              if (report.quality?.corrections case final corrections?
+                  when corrections.isNotEmpty)
+                _measurement('Corrected by the agent', corrections.join(' ')),
               if (report.quality?.brightness case final value?)
                 _measurement('Brightness / 255', value.toStringAsFixed(1)),
               if (report.brownPixelFraction case final value?)
@@ -417,6 +425,11 @@ class ResultReport extends StatelessWidget {
                   '${prediction.produce} · ${prediction.freshness} · '
                   '${(prediction.confidence * 100).toStringAsFixed(1)}% confidence',
                   style: const TextStyle(height: 1.5),
+                ),
+              if (step.qualityAfter?.blurEffect case final value?)
+                Text(
+                  'After preprocessing: blur effect ${value.toStringAsFixed(2)}',
+                  style: const TextStyle(color: AppTheme.muted, height: 1.5),
                 ),
               if (step.failedChecks.isNotEmpty)
                 Text(

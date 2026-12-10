@@ -149,6 +149,31 @@ disclosed fallback when keys are missing or the provider fails; set
 denoising/contrast operations: it cannot produce freshness labels, override the
 confidence gates, or call arbitrary tools.
 
+## Blurred and badly exposed photos
+
+Focus and brightness are measured on the produce, separated from a plain background
+(the spoilage map's background thresholds), so a sharp item on a white background is
+not mistaken for a blurred or overexposed photo. Focus uses the Crete-Roffet blur
+effect (0 sharp, 1 blurred) plus an exposure-normalised Laplacian variance.
+
+- Mild to moderate blur (`FRESHLIFE_BLUR_EFFECT_THRESHOLD` to
+  `FRESHLIFE_BLUR_EFFECT_UNRECOVERABLE`) and exposure outside
+  `FRESHLIFE_MIN/MAX_BRIGHTNESS` go to the planner, which can choose unsharp masking,
+  Wiener or Richardson-Lucy deconvolution (`FRESHLIFE_SHARPEN_METHODS`) and gamma
+  correction. When the result is uncertain the agent re-plans with the next method.
+- Each attempt's quality is re-measured after preprocessing and listed in `agent_trace`.
+- A retake is requested only for blur or exposure beyond the extreme bounds, or when
+  every recovery attempt stays uncertain.
+
+Measure the effect on held-out images blurred at several strengths:
+
+```powershell
+.\.venv\Scripts\python.exe -m freshlife.ml.blur_benchmark --manifest artifacts/comparison-dinov2-small/manifest.json
+```
+
+It compares no recovery, a single pass and the agent loop (accepted rate, accuracy,
+rotten called fresh) and writes `artifacts/blur_benchmark.json` and `.md`.
+
 ## Grounded storage advice
 
 `apps/api/knowledge/produce_storage.json` is a versioned knowledge base with one entry

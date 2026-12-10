@@ -9,4 +9,6 @@ class AssessmentPolicy:
     confidence_threshold: float
     margin_threshold: float
     max_attempts: int
+    # Sharpening the agent may use, from FRESHLIFE_SHARPEN_METHODS.
+    sharpen_methods: tuple[str, ...]
     verify_flip: bool = True

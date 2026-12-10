@@ -77,7 +77,7 @@ def collect(settings: Settings, max_per_class: int):
                 continue
             seen[digest] = group
             quality = assess_quality(image, settings)
-            image = preprocess(image, rule_plan(quality, settings))
+            image = preprocess(image, rule_plan(quality, settings), settings)
             features.append(extract_features(image, settings))
             labels.append(label)
             groups.append(group)

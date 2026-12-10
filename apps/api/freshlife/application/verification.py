@@ -5,13 +5,19 @@ from freshlife.domain.models import Assessment, DecisionCheck, DecisionExplanati
 
 
 def quality_check(report: Assessment) -> DecisionCheck:
+    quality = report.quality
+    if not quality.acceptable:
+        detail = "; ".join(quality.issues) or "Image quality did not pass the capture checks."
+    elif quality.corrections:
+        detail = (
+            "The image is usable after correction: "
+            + " ".join(quality.corrections)
+            + " Each attempt below shows the preprocessing it used."
+        )
+    else:
+        detail = "The image passed the configured sharpness and lighting checks."
     return DecisionCheck(
-        id="image_quality",
-        title="Image quality",
-        passed=report.quality.acceptable,
-        detail="The image passed the configured sharpness and lighting checks."
-        if report.quality.acceptable
-        else "; ".join(report.quality.issues) or "Image quality did not pass the capture checks.",
+        id="image_quality", title="Image quality", passed=quality.acceptable, detail=detail
     )
 
 

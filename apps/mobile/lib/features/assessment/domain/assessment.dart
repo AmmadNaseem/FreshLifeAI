@@ -31,6 +31,13 @@ abstract class ImageQuality with _$ImageQuality {
     double? noise,
     @Default(false) bool acceptable,
     @Default(<String>[]) List<String> issues,
+    double? blurEffect,
+    double? sceneBrightness,
+    @Default(false) bool blurred,
+    @Default(false) bool underexposed,
+    @Default(false) bool overexposed,
+    @Default(<String>[]) List<String> corrections,
+    String? measuredOn,
   }) = _ImageQuality;
 
   factory ImageQuality.fromJson(Map<String, dynamic> json) =>
@@ -42,6 +49,8 @@ abstract class AnalysisPlan with _$AnalysisPlan {
   const factory AnalysisPlan({
     @Default(false) bool denoise,
     @Default(false) bool enhanceContrast,
+    @Default('none') String sharpen,
+    @Default('none') String exposure,
     @Default('') String reason,
     @Default('rules') String provider,
   }) = _AnalysisPlan;
@@ -224,6 +233,13 @@ abstract class SpoilageMap with _$SpoilageMap {
   }
 }
 
+/// Readable names of the sharpening methods the agent can choose.
+const sharpenLabels = {
+  'unsharp_mask': 'unsharp mask',
+  'wiener': 'Wiener deconvolution',
+  'richardson_lucy': 'Richardson-Lucy deconvolution',
+};
+
 /// Outcome of one agent attempt.
 enum AgentOutcome {
   @JsonValue('verified')
@@ -252,6 +268,7 @@ abstract class AgentStep with _$AgentStep {
     AgentOutcome outcome,
     @Default(<String>[]) List<String> failedChecks,
     @Default(false) bool selected,
+    ImageQuality? qualityAfter,
   }) = _AgentStep;
 
   factory AgentStep.fromJson(Map<String, dynamic> json) =>
@@ -262,6 +279,8 @@ abstract class AgentStep with _$AgentStep {
     final steps = [
       if (plan.denoise) 'denoise',
       if (plan.enhanceContrast) 'contrast boost',
+      if (plan.sharpen != 'none') sharpenLabels[plan.sharpen] ?? plan.sharpen,
+      if (plan.exposure != 'none') plan.exposure,
     ];
     return steps.isEmpty ? 'no preprocessing' : steps.join(' + ');
   }

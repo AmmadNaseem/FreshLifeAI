@@ -166,6 +166,12 @@
             <span><fl-icon name="scan" /> Focus / Laplacian variance</span
             ><strong>{{ inspection.quality.blur_score | number: '1.0-1' }}</strong>
           </div>
+          @if (inspection.quality.blur_effect != null) {
+            <div>
+              <span><fl-icon name="scan" /> Blur effect (0 sharp, 1 blurred)</span
+              ><strong>{{ inspection.quality.blur_effect | number: '1.2-2' }}</strong>
+            </div>
+          }
           <div>
             <span><fl-icon name="sun" /> Illumination / 255</span
             ><strong>{{ inspection.quality.brightness | number: '1.0-1' }}</strong>
@@ -178,13 +184,21 @@
             <fl-icon [name]="inspection.quality.acceptable ? 'check' : 'warning'" />
             <p>
               {{
-                inspection.quality.acceptable
-                  ? 'Your image is suitable for the next step.'
-                  : inspection.quality.issues.join(' ')
+                !inspection.quality.acceptable
+                  ? inspection.quality.issues.join(' ')
+                  : inspection.quality.corrections?.length
+                    ? (inspection.quality.corrections ?? []).join(' ')
+                    : 'Your image is suitable for the next step.'
               }}
             </p>
           </div>
-          <p class="subtle">Measurements assess image suitability, not produce freshness.</p>
+          <p class="subtle">
+            Measurements assess image suitability, not produce freshness{{
+              inspection.quality.measured_on === 'foreground'
+                ? ', and are taken on the produce, not the background.'
+                : '.'
+            }}
+          </p>
         </div>
       </div>
       <div class="panel-bottom">
@@ -227,6 +241,22 @@
           <div>
             <fl-icon name="check" /> Noise reduction
             <span>{{ inspection.plan.denoise ? 'Median filter selected' : 'Not required' }}</span>
+          </div>
+          <div>
+            <fl-icon name="check" /> Sharpening
+            <span>{{
+              (inspection.plan.sharpen ?? 'none') === 'none'
+                ? 'Not required'
+                : sharpenLabels[inspection.plan.sharpen!] + ' selected'
+            }}</span>
+          </div>
+          <div>
+            <fl-icon name="check" /> Exposure correction
+            <span>{{
+              (inspection.plan.exposure ?? 'none') === 'none'
+                ? 'Not required'
+                : 'Gamma ' + inspection.plan.exposure + ' selected'
+            }}</span>
           </div>
           <div><fl-icon name="check" /> Color & texture analysis <span>HSV · Lab · LBP</span></div>
           <div><fl-icon name="check" /> Shape analysis <span>HOG · Canny</span></div>

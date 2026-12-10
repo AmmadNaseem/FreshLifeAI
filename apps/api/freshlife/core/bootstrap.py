@@ -28,6 +28,7 @@ def assessment_policy(settings: Settings) -> AssessmentPolicy:
         confidence_threshold=settings.confidence_threshold,
         margin_threshold=settings.margin_threshold,
         max_attempts=settings.agent_max_attempts,
+        sharpen_methods=tuple(settings.sharpen_methods),
         verify_flip=settings.verify_flip,
     )
 

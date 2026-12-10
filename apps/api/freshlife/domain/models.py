@@ -3,13 +3,35 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+SharpenMethod = Literal["none", "unsharp_mask", "wiener", "richardson_lucy"]
+ExposureCorrection = Literal["none", "brighten", "darken"]
+
 
 class ImageQuality(BaseModel):
+    """Capture measurements, taken on the produce foreground when it can be separated.
+
+    ``acceptable`` is False only for problems no preprocessing can fix (``issues``).
+    Recoverable problems are flagged and listed in ``corrections``; the agent plans
+    sharpening or exposure correction for them."""
+
     blur_score: float
     brightness: float
     noise: float
     acceptable: bool
     issues: list[str] = Field(default_factory=list)
+    # 0 (sharp) to 1 (fully blurred), Crete-Roffet no-reference blur measure.
+    blur_effect: float | None = None
+    # Whole-frame brightness, background included; drives the contrast rule.
+    scene_brightness: float | None = None
+    blurred: bool = False
+    underexposed: bool = False
+    overexposed: bool = False
+    corrections: list[str] = Field(default_factory=list)
+    measured_on: Literal["foreground", "whole_image"] = "whole_image"
+
+    @property
+    def needs_recovery(self) -> bool:
+        return self.blurred or self.underexposed or self.overexposed
 
 
 class ProduceCheck(BaseModel):
@@ -21,6 +43,8 @@ class ProduceCheck(BaseModel):
 class AnalysisPlan(BaseModel):
     denoise: bool = False
     enhance_contrast: bool = False
+    sharpen: SharpenMethod = "none"
+    exposure: ExposureCorrection = "none"
     reason: str
     provider: str = "rules"
 
@@ -141,6 +165,8 @@ class AgentStep(BaseModel):
     outcome: Literal["verified", "uncertain", "model_unavailable"]
     failed_checks: list[str] = Field(default_factory=list)
     selected: bool = False
+    # Quality re-measured on the preprocessed image.
+    quality_after: ImageQuality | None = None
 
 
 class SpoilageRegion(BaseModel):
