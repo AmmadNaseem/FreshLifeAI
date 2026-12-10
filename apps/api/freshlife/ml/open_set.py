@@ -141,6 +141,7 @@ def main() -> None:
         **stats,
         dino_model=np.array(settings.dino_model),
         dino_revision=np.array(settings.dino_revision),
+        model_input_crop=np.array(settings.model_input_crop),
         train_images=np.array(len(split["train"])),
     )
     print(f"Statistics for {len(stats['classes'])} classes written to {path}", flush=True)

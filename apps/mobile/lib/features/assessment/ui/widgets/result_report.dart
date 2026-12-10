@@ -1,12 +1,14 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/studio_card.dart';
 import '../../domain/assessment.dart';
+import '../report_share_view_model.dart';
 import 'spoilage_map_card.dart';
 
-class ResultReport extends StatelessWidget {
+class ResultReport extends ConsumerWidget {
   final Assessment report;
   final VoidCallback? onRetake;
   final VoidCallback? onGallery;
@@ -40,8 +42,20 @@ class ResultReport extends StatelessWidget {
     }
   }
 
+  /// Shares the report as a PDF, anchored to [button] for the iPad popover.
+  void _share(BuildContext button, WidgetRef ref) {
+    final box = button.findRenderObject() as RenderBox?;
+    final origin = box != null && box.hasSize
+        ? box.localToGlobal(Offset.zero) & box.size
+        : null;
+    ref
+        .read(reportShareViewModelProvider.notifier)
+        .share(report, photo: preview, origin: origin);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sharing = ref.watch(reportShareViewModelProvider);
     final verified = report.verified;
     final estimated = report.estimated;
     final accent = verified
@@ -83,7 +97,19 @@ class ResultReport extends StatelessWidget {
                   IconButton(
                     onPressed: () => _copy(context),
                     tooltip: 'Copy report',
-                    icon: const Icon(Icons.ios_share_outlined),
+                    icon: const Icon(Icons.copy_outlined),
+                  ),
+                  Builder(
+                    builder: (button) => IconButton(
+                      onPressed: sharing ? null : () => _share(button, ref),
+                      tooltip: 'Share report as PDF',
+                      icon: sharing
+                          ? const SizedBox.square(
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.ios_share_outlined),
+                    ),
                   ),
                 ],
               ),

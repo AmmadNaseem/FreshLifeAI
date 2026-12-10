@@ -34,6 +34,13 @@ class Classifier:
             and self.bundle.get("dino_revision") != settings.dino_revision
         ):
             raise ValueError("DINO revision does not match the training artifact.")
+        # Artifacts from before the switch existed were trained on the centre square.
+        if self.bundle and self.bundle.get("model_input_crop", "centre") != (
+            settings.model_input_crop
+        ):
+            raise ValueError(
+                "FRESHLIFE_MODEL_INPUT_CROP does not match the crop the model was trained on."
+            )
 
     def predict(self, image: np.ndarray) -> Prediction | None:
         if self.bundle is None:

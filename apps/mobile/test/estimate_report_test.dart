@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/core/theme/app_theme.dart';
 import 'package:freshlife_mobile/features/assessment/domain/assessment.dart';
@@ -121,11 +122,13 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.theme,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: ResultReport(report: Assessment.fromJson(_estimated())),
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.theme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ResultReport(report: Assessment.fromJson(_estimated())),
+            ),
           ),
         ),
       ),

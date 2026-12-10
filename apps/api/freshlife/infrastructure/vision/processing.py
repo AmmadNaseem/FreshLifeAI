@@ -67,6 +67,48 @@ def produce_mask(image: np.ndarray, settings: Settings) -> np.ndarray | None:
     return mask
 
 
+def produce_square(image: np.ndarray, settings: Settings) -> tuple[np.ndarray, bool]:
+    """A square around the produce with FRESHLIFE_MODEL_CROP_MARGIN on every side, padded
+    with the background colour where it runs past the photo; the whole photo padded to a
+    square when no produce is found. Nothing is squashed and nothing of the item is cut.
+    Returns the square and whether produce was found."""
+    height, width = image.shape[:2]
+    size = settings.quality_size
+    mask = produce_mask(cv2.resize(image, (size, size), interpolation=cv2.INTER_AREA), settings)
+    if mask is None:
+        top, left, bottom, right = 0, 0, height, width
+    else:
+        rows, columns = np.where(mask)
+        top, bottom = rows.min() * height / size, (rows.max() + 1) * height / size
+        left, right = columns.min() * width / size, (columns.max() + 1) * width / size
+    side = max(bottom - top, right - left)
+    if mask is not None:
+        side *= 1 + 2 * settings.model_crop_margin
+    centre_y, centre_x = (top + bottom) / 2, (left + right) / 2
+    y0, x0 = round(centre_y - side / 2), round(centre_x - side / 2)
+    y1, x1 = y0 + round(side), x0 + round(side)
+    border = np.concatenate([image[0], image[-1], image[:, 0], image[:, -1]])
+    background = [int(value) for value in np.median(border, axis=0)]
+    padded = cv2.copyMakeBorder(
+        image,
+        max(0, -y0),
+        max(0, y1 - height),
+        max(0, -x0),
+        max(0, x1 - width),
+        cv2.BORDER_CONSTANT,
+        value=background,
+    )
+    oy, ox = max(0, -y0), max(0, -x0)
+    return padded[y0 + oy : y1 + oy, x0 + ox : x1 + ox], mask is not None
+
+
+def model_view(image: np.ndarray, settings: Settings) -> np.ndarray:
+    """The image the classifier and the open-set check are given (FRESHLIFE_MODEL_INPUT_CROP)."""
+    if settings.model_input_crop == "centre":
+        return image
+    return produce_square(image, settings)[0]
+
+
 def blur_measure(gray: np.ndarray) -> float:
     """Crete-Roffet blur effect of a 2-D crop: 0 sharp, 1 fully blurred."""
     if min(gray.shape) < BLUR_MIN_CROP or float(gray.std()) == 0:

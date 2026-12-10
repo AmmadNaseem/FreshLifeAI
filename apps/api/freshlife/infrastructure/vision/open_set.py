@@ -62,6 +62,12 @@ class MahalanobisScorer:
                         f"{path} was fitted on {model}@{revision}; re-run the open-set "
                         "calibration for the configured DINO model."
                     )
+                crop = str(stats["model_input_crop"]) if "model_input_crop" in stats else "centre"
+                if crop != self.settings.model_input_crop:
+                    raise ValueError(
+                        f"{path} was fitted on the {crop} crop; set FRESHLIFE_MODEL_INPUT_CROP "
+                        "to match or re-run the calibration."
+                    )
                 self._stats = stats
         return self._stats
 

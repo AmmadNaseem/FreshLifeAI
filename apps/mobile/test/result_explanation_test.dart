@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/core/theme/app_theme.dart';
 import 'package:freshlife_mobile/features/assessment/domain/assessment.dart';
@@ -42,12 +43,14 @@ void main() {
       },
     });
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.theme,
-        home: MediaQuery(
-          data: const MediaQueryData(textScaler: TextScaler.linear(1.4)),
-          child: Scaffold(
-            body: SingleChildScrollView(child: ResultReport(report: report)),
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.theme,
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.4)),
+            child: Scaffold(
+              body: SingleChildScrollView(child: ResultReport(report: report)),
+            ),
           ),
         ),
       ),

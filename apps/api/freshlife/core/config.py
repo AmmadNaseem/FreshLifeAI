@@ -81,6 +81,12 @@ class Settings(BaseSettings):
     max_pixels: int = Field(gt=0)
     inference_concurrency: int = Field(ge=1, le=32)
     image_size: int = Field(ge=64)
+    # What the classifier and the open-set check look at. "centre": the whole photo, as the
+    # DINO processor's centre square (cuts the ends off tall or wide items). "produce": a
+    # square around the produce found on a plain background, with this margin, resized to
+    # the model's input size (the whole photo, letterboxed, when no produce is found).
+    model_input_crop: Literal["centre", "produce"]
+    model_crop_margin: float = Field(ge=0, le=0.5)
     # Quality is measured at this square size, on the produce foreground when the
     # background can be separated (spoilage_map_background_distance and friends).
     quality_size: int = Field(ge=128, le=2048)

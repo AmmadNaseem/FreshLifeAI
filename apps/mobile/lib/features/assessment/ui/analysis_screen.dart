@@ -12,6 +12,10 @@ import 'widgets/result_report.dart';
 
 /// Analyzes one photo. Pops with an [ImageSource] when the user asks for
 /// another photo, or with nothing when they are done.
+/// Tallest the photo preview may grow, so a portrait photo still leaves room
+/// for the progress card below it.
+const double _previewMaxHeight = 420;
+
 class AnalysisScreen extends ConsumerWidget {
   final XFile photo;
   const AnalysisScreen({super.key, required this.photo});
@@ -47,21 +51,30 @@ class AnalysisScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 22),
                 if (analysis.preview case final bytes?)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(24),
-                    child: SizedBox(
-                      height: 270,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Image.memory(
-                            bytes,
-                            fit: BoxFit.cover,
-                            semanticLabel: 'Uploaded produce',
-                          ),
-                          if (busy)
-                            const ScanOverlay(label: 'ANALYSIS IN PROGRESS'),
-                        ],
+                  Center(
+                    // The box takes the photo's own shape (portrait or
+                    // landscape), so nothing is cropped on screen.
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxHeight: _previewMaxHeight,
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Stack(
+                          children: [
+                            Image.memory(
+                              bytes,
+                              fit: BoxFit.contain,
+                              semanticLabel: 'Uploaded produce',
+                            ),
+                            if (busy)
+                              const Positioned.fill(
+                                child: ScanOverlay(
+                                  label: 'ANALYSIS IN PROGRESS',
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

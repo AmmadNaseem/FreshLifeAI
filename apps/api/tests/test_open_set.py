@@ -464,3 +464,42 @@ def test_fresh_result_must_agree_with_the_discoloured_area(tmp_path, monkeypatch
     assert check.passed is (status == "verified")
     assert (report.storage is None) is (status == "uncertain")
     assert report.agent_trace[-1].outcome == status
+
+
+def _tall_item_on_white(height=400, width=300):
+    image = np.full((height, width, 3), 255, np.uint8)
+    image[60:340, 120:180] = (40, 160, 220)  # a tall yellow-ish item, 280 x 60
+    return image
+
+
+def test_produce_square_keeps_the_whole_item_in_a_square():
+    from freshlife.infrastructure.vision.processing import produce_square
+
+    settings = load_settings(_env_file=None, model_crop_margin=0.1)
+    square, found = produce_square(_tall_item_on_white(), settings)
+    assert found
+    assert square.shape[0] == square.shape[1]
+    # The item is 280 px tall: the square spans it plus the margin, not the whole photo.
+    assert 280 <= square.shape[0] <= 400
+    item = np.all(square == (40, 160, 220), axis=2)
+    assert item.sum() == 280 * 60
+
+
+def test_produce_square_letterboxes_when_no_item_is_found():
+    from freshlife.infrastructure.vision.processing import produce_square
+
+    noise = np.random.default_rng(0).integers(0, 255, (120, 200, 3), dtype=np.uint8)
+    square, found = produce_square(noise, load_settings(_env_file=None))
+    assert not found
+    assert square.shape[:2] == (200, 200)
+    assert np.array_equal(square[40:160], noise)
+
+
+def test_centre_mode_leaves_the_photo_to_the_processor():
+    from freshlife.infrastructure.vision.processing import model_view
+
+    image = _tall_item_on_white()
+    settings = load_settings(_env_file=None, model_input_crop="centre")
+    assert model_view(image, settings) is image
+    cropped = model_view(image, settings.model_copy(update={"model_input_crop": "produce"}))
+    assert cropped.shape[0] == cropped.shape[1] < image.shape[0]
