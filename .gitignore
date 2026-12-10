@@ -5,6 +5,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
+notebooks/training.env
+**/.ipynb_checkpoints/
 apps/web/public/config.json
 node_modules/
 dist/

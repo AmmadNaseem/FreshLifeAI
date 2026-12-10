@@ -33,7 +33,15 @@ DIRECTORY = ROOT / "artifacts/comparison"
 def save_json(path: Path, value) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(value, indent=2), encoding="utf-8")
-    temporary.replace(path)
+    # Windows readers and virus scanners can briefly hold a destination without delete sharing.
+    for attempt in range(6):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.05 * 2**attempt)
 
 
 def shared_split(labels, groups, settings):
@@ -154,24 +162,45 @@ def deep_features(settings, manifest):
     from PIL import Image
 
     processor, model, device = load_dino(settings.dino_model, settings.dino_revision)
-    output = []
+    checkpoint = DIRECTORY / "dino.partial.npy"
+    progress = DIRECTORY / "dino.progress.json"
+    completed = 0
+    if progress.exists():
+        saved = json.loads(progress.read_text())
+        if saved["identity"] != identity:
+            raise ValueError("Partial DINO checkpoint belongs to another experiment.")
+        completed = saved["completed"]
+    shape = (len(manifest["rows"]) * 2, model.config.hidden_size)
+    output = np.lib.format.open_memmap(
+        checkpoint, mode="r+" if completed else "w+", dtype=np.float32, shape=shape
+    )
+    if output.shape != shape or not 0 <= completed <= shape[0]:
+        raise ValueError("Invalid DINO checkpoint dimensions or progress.")
     batch = []
 
     def flush():
+        nonlocal completed
         inputs = processor(images=batch, return_tensors="pt").to(device)
         with torch.inference_mode():
             features = model(**inputs).last_hidden_state[:, 0].float().cpu().numpy()
         features /= np.maximum(np.linalg.norm(features, axis=1, keepdims=True), 1e-8)
-        output.extend(features)
+        output[completed : completed + len(features)] = features
+        output.flush()
+        completed += len(features)
+        save_json(progress, {"identity": identity, "completed": completed})
         batch.clear()
 
     for index, row in enumerate(manifest["rows"]):
+        if index * 2 + 1 < completed:
+            continue
         content = (settings.dataset_path / row["path"]).read_bytes()
         if hashlib.sha256(content).hexdigest() != row["sha256"]:
             raise ValueError("Dataset changed after the split was frozen.")
         image = decode_image(content, settings)
         image = preprocess(image, rule_plan(assess_quality(image, settings), settings))
-        for frame in (image, cv2.flip(image, 1)):
+        for offset, frame in enumerate((image, cv2.flip(image, 1))):
+            if index * 2 + offset < completed:
+                continue
             batch.append(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
             if len(batch) >= settings.dino_batch_size:
                 flush()
@@ -179,8 +208,7 @@ def deep_features(settings, manifest):
             print(f"DINO features {index + 1}/{len(manifest['rows'])} on {device}", flush=True)
     if batch:
         flush()
-    values = np.asarray(output, dtype=np.float32)
-    np.savez_compressed(path, values=values[::2], mirrors=values[1::2])
+    np.savez_compressed(path, values=output[::2], mirrors=output[1::2])
     save_json(metadata, identity)
 
 
@@ -240,10 +268,25 @@ def fit_mode(mode, settings, manifest):
     print(f"Training {mode} on {len(train)} images, {values.shape[1]} features", flush=True)
     started = time.perf_counter()
     model.fit(values[train], labels[train])
+    fit_seconds = time.perf_counter() - started
+    # Save immediately after fitting, so an interrupted evaluation retains the trained model.
+    artifact = DIRECTORY / f"{mode}.joblib"
+    temporary = artifact.with_suffix(".joblib.tmp")
+    joblib.dump(
+        {
+            "model": model,
+            "feature_mode": mode,
+            "image_size": settings.image_size,
+            "dino_model": settings.dino_model,
+            "dino_revision": settings.dino_revision,
+        },
+        temporary,
+    )
+    temporary.replace(artifact)
     report = {
         "mode": mode,
         "run_settings": run_settings(settings, manifest),
-        "fit_seconds": time.perf_counter() - started,
+        "fit_seconds": fit_seconds,
         "feature_dimensions": values.shape[1],
         "labels": model.classes_.tolist(),
         "group_overlap": 0,
@@ -254,16 +297,6 @@ def fit_mode(mode, settings, manifest):
         report[name] = evaluate(
             model, values[indices], mirrors[indices], labels[indices], quality[indices], settings
         )
-    joblib.dump(
-        {
-            "model": model,
-            "feature_mode": mode,
-            "image_size": settings.image_size,
-            "dino_model": settings.dino_model,
-            "dino_revision": settings.dino_revision,
-        },
-        DIRECTORY / f"{mode}.joblib",
-    )
     save_json(DIRECTORY / f"{mode}.metrics.json", report)
     print(
         json.dumps(
