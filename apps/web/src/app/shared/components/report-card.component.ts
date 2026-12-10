@@ -9,6 +9,7 @@ import { IconComponent } from './icon.component';
   standalone: true,
   imports: [DatePipe, DecimalPipe, KeyValuePipe, PercentPipe, IconComponent],
   templateUrl: './report-card.component.html',
+  styleUrl: './report-card.component.css',
 })
 export class ReportCardComponent {
   readonly report = input.required<Assessment>();

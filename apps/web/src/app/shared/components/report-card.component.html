@@ -28,6 +28,49 @@
   </div>
   @if (report().prediction; as prediction) {
     <div class="confidence-track"><span [style.width.%]="prediction.confidence * 100"></span></div>
+    <p class="subtle">Confidence measures model certainty, not how fresh or safe this item is.</p>
+  }
+  @if (report().explanation; as explanation) {
+    <section class="decision-explanation" aria-label="Prediction explanation">
+      <h3>
+        {{
+          report().status === 'verified'
+            ? 'Why this result was verified'
+            : 'Why this result needs review'
+        }}
+      </h3>
+      <p>{{ explanation.summary }}</p>
+      <ul class="verification-checks">
+        @for (check of explanation.checks; track check.id) {
+          <li [class.needs-review]="!check.passed">
+            <fl-icon [name]="check.passed ? 'check' : 'warning'" [size]="20" />
+            <div>
+              <strong>{{ check.title }} · {{ check.passed ? 'Passed' : 'Needs review' }}</strong>
+              <p>{{ check.detail }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+      <p><strong>Next step:</strong> {{ explanation.next_step }}</p>
+    </section>
+  } @else if (report().status === 'uncertain') {
+    <p>
+      This saved report has no detailed verification evidence. Analyze the image again to see which
+      check needs review.
+    </p>
+  }
+  @if (report().prediction; as prediction) {
+    @if (prediction.basis) {
+      <details class="model-basis">
+        <summary>What the model uses</summary>
+        <p>{{ prediction.basis }}</p>
+        <p>
+          These are the features used by the classifier. They do not identify which pixels caused
+          this particular prediction. Brown-pixel measurements are separate observations, not a
+          model explanation.
+        </p>
+      </details>
+    }
     <div class="report-columns">
       <div>
         <h3>Classification alternatives</h3>
@@ -50,8 +93,8 @@
           ><small>{{ storage.source }}</small>
         } @else {
           <p>
-            Storage guidance is withheld while this assessment is uncertain. Use a clearer photo of
-            a supported item.
+            Storage guidance is withheld until verification passes. Review the checks above before
+            trying another photo.
           </p>
         }
       </div>
@@ -75,7 +118,7 @@
     <summary>Analysis trace & limitations</summary>
     <div class="trace-steps">
       @for (stage of report().stages; track $index) {
-        <span><fl-icon name="check" [size]="14" />{{ stage }}</span>
+        <span><fl-icon name="arrow" [size]="14" />{{ stage }}</span>
       }
     </div>
     @for (note of report().notes; track $index) {

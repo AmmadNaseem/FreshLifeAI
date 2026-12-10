@@ -339,11 +339,17 @@
         </h3>
         <p>
           {{
-            report.status === 'model_unavailable'
-              ? 'A trained model must be installed before classification.'
-              : 'Use a sharper, well-lit photo with one supported produce item clearly visible.'
+            report.explanation?.summary ??
+              (report.status === 'model_unavailable'
+                ? 'A trained model must be installed before classification.'
+                : report.status === 'retake'
+                  ? report.quality.issues.join(' ')
+                  : 'Verification did not pass. Review the decision checks in the report below.')
           }}
         </p>
+        @if (report.explanation; as explanation) {
+          <p>{{ explanation.next_step }}</p>
+        }
       </div>
       <button type="button" class="btn btn-outline" (click)="state.navigate('upload')">
         Try another image

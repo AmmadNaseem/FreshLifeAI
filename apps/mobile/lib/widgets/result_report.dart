@@ -19,6 +19,9 @@ class ResultReport extends StatelessWidget {
     final text =
         '${report.produce}\n${report.freshness}\nStatus: ${report.status}\n'
         'Model confidence: ${(report.confidence * 100).toStringAsFixed(1)}%\n'
+        '${report.explanationSummary ?? ''}\n'
+        '${report.verificationChecks.map((check) => '${check.title}: ${check.passed ? 'Passed' : 'Needs review'}. ${check.detail}').join('\n')}\n'
+        '${report.nextStep ?? ''}\n${report.modelBasis ?? ''}\n'
         '${report.storage ?? ''}\n${report.notes.join('\n')}';
     await Clipboard.setData(ClipboardData(text: text));
     if (context.mounted) {
@@ -92,13 +95,19 @@ class ResultReport extends StatelessWidget {
                   color: accent,
                   borderRadius: BorderRadius.circular(8),
                 ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Confidence measures model certainty, not freshness or food safety.',
+                  style: TextStyle(color: AppTheme.muted, height: 1.5),
+                ),
               ],
               if (!verified) ...[
                 const SizedBox(height: 16),
                 Text(
-                  report.notes.isEmpty
-                      ? 'Use one clearly visible supported item with even lighting.'
-                      : report.notes.first,
+                  report.explanationSummary ??
+                      (report.notes.isEmpty
+                          ? 'Use one clearly visible supported item with even lighting.'
+                          : report.notes.first),
                   style: const TextStyle(height: 1.6),
                 ),
                 const SizedBox(height: 12),
@@ -124,6 +133,68 @@ class ResultReport extends StatelessWidget {
             ],
           ),
         ),
+        if (report.verificationChecks.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          StudioCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  verified
+                      ? 'Why this result was verified'
+                      : 'Why this result needs review',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ...report.verificationChecks.map(_verificationCheck),
+                if (report.nextStep case final String step)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(
+                      'Next step: $step',
+                      style: const TextStyle(height: 1.6),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (report.prediction != null) ...[
+          const SizedBox(height: 16),
+          StudioCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Classification alternatives',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
+                ...report.rankedAlternatives.map(
+                  (entry) => _measurement(
+                    entry.key.replaceAll('|', ' · '),
+                    '${(entry.value * 100).toStringAsFixed(1)}%',
+                  ),
+                ),
+                if (report.modelBasis case final String basis)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: const Text('What the model uses'),
+                    children: [
+                      Text(basis, style: const TextStyle(height: 1.6)),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'These features do not identify which pixels caused this prediction. Brown-pixel measurements are separate observations, not a model explanation.',
+                        style: TextStyle(color: AppTheme.muted, height: 1.5),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         StudioCard(
           child: Column(
@@ -195,15 +266,12 @@ class ResultReport extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         ExpansionTile(
-          title: const Text('Completed steps & limitations'),
+          title: const Text('Analysis steps & limitations'),
           tilePadding: EdgeInsets.zero,
           children: [
             ...report.stages.map(
               (step) => ListTile(
-                leading: const Icon(
-                  Icons.check_circle_outline,
-                  color: AppTheme.lime,
-                ),
+                leading: const Icon(Icons.arrow_forward, color: AppTheme.muted),
                 title: Text(step),
               ),
             ),
@@ -221,6 +289,38 @@ class ResultReport extends StatelessWidget {
       ],
     );
   }
+
+  Widget _verificationCheck(DecisionCheck check) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          check.passed
+              ? Icons.check_circle_outline
+              : Icons.warning_amber_rounded,
+          color: check.passed ? AppTheme.lime : const Color(0xffffcf88),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${check.title} · ${check.passed ? 'Passed' : 'Needs review'}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                check.detail,
+                style: const TextStyle(color: AppTheme.muted, height: 1.5),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget _measurement(String label, String value) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),

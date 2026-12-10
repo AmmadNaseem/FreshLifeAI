@@ -25,6 +25,21 @@ class Prediction(BaseModel):
     confidence: float = Field(ge=0, le=1)
     margin: float = Field(ge=0, le=1)
     alternatives: dict[str, float]
+    basis: str | None = None
+
+
+class DecisionCheck(BaseModel):
+    id: str
+    title: str
+    passed: bool
+    detail: str
+
+
+class DecisionExplanation(BaseModel):
+    summary: str
+    next_step: str
+    checks: list[DecisionCheck]
+    mirrored_prediction: Prediction | None = None
 
 
 class StorageGuidance(BaseModel):
@@ -45,6 +60,7 @@ class Assessment(BaseModel):
     stages: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
     model_mode: str
+    explanation: DecisionExplanation | None = None
 
 
 class Comparison(BaseModel):

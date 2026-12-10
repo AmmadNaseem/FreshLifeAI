@@ -5,6 +5,12 @@ from uuid import uuid4
 
 from langchain_core.runnables import RunnableLambda
 
+from freshlife.application.verification import (
+    decision_explanation,
+    mirrored_checks,
+    prediction_checks,
+    quality_check,
+)
 from freshlife.core.config import Settings
 from freshlife.domain.models import Assessment, Comparison
 from freshlife.domain.ports import ImageProcessor, Planner, Predictor, StorageProvider
@@ -82,29 +88,23 @@ class FreshLifePipeline:
     def verify(self, state: dict) -> Assessment:
         report = state["report"]
         prediction = report.prediction
+        checks = [quality_check(report)]
+        second = None
         if prediction:
-            reliable = (
-                prediction.confidence >= self.settings.confidence_threshold
-                and prediction.margin >= self.settings.margin_threshold
-            )
+            checks.extend(prediction_checks(prediction, self.settings, "original"))
+            reliable = all(check.passed for check in checks)
             if reliable and self.settings.verify_flip:
                 second = self.classifier.predict(self.processor.mirror(state["processed"]))
-                reliable = bool(
-                    second
-                    and second.produce == prediction.produce
-                    and second.freshness == prediction.freshness
-                    and second.confidence >= self.settings.confidence_threshold
-                    and second.margin >= self.settings.margin_threshold
-                )
+                checks.extend(mirrored_checks(prediction, second, self.settings))
+                reliable = all(check.passed for check in checks)
                 report.stages.append("Mirrored-image consistency check")
             report.status = "verified" if reliable else "uncertain"
             report.stages.append("Confidence verification")
             if reliable:
                 report.storage = self.storage(prediction.produce)
             else:
-                report.notes.append(
-                    "Prediction is uncertain. Retake with one supported item clearly visible."
-                )
+                report.notes.extend(check.detail for check in checks if not check.passed)
+        report.explanation = decision_explanation(report, checks, second)
         report.notes.append(
             "Visible appearance only; this assessment cannot determine food safety."
         )

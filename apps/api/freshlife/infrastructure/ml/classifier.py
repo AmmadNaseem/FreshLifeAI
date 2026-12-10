@@ -49,4 +49,20 @@ class Classifier:
             confidence=float(values[order[0]]),
             margin=float(values[order[0]] - values[order[1]]),
             alternatives={str(model.classes_[i]): float(values[i]) for i in order[:3]},
+            basis=self.feature_basis(),
         )
+
+    def feature_basis(self) -> str:
+        mode = self.settings.feature_mode
+        descriptions = []
+        if mode in {"classical", "hybrid"}:
+            descriptions.append("HSV color histograms, LBP texture and HOG gradients")
+        if mode in {"dino", "hybrid"}:
+            descriptions.append(f"frozen visual features from {self.settings.dino_model}")
+        basis = "A calibrated SVM classifies " + " together with ".join(descriptions) + "."
+        if mode == "hybrid" and self.bundle:
+            weight = self.bundle.get("tuning_parameters", {}).get("classical_weight", 1)
+            basis += (
+                f" After scaling, classical features have weight {weight:g} and deep features 1."
+            )
+        return basis

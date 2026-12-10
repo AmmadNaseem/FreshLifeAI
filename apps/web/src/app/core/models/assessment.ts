@@ -4,6 +4,14 @@ export interface Prediction {
   confidence: number;
   margin: number;
   alternatives: Record<string, number>;
+  basis?: string | null;
+}
+
+export interface DecisionExplanation {
+  summary: string;
+  next_step: string;
+  checks: { id: string; title: string; passed: boolean; detail: string }[];
+  mirrored_prediction: Prediction | null;
 }
 
 export interface Assessment {
@@ -24,6 +32,7 @@ export interface Assessment {
   stages: string[];
   notes: string[];
   model_mode: string;
+  explanation?: DecisionExplanation | null;
 }
 
 export interface Comparison {

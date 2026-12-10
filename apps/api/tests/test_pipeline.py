@@ -27,7 +27,9 @@ def image_bytes(flat=False):
 
 @pytest.fixture
 def pipeline(tmp_path):
-    return build_pipeline(Settings(model_path=tmp_path / "missing.joblib"))
+    return build_pipeline(
+        Settings(model_path=tmp_path / "missing.joblib", planner_provider="rules")
+    )
 
 
 def test_invalid_upload_rejected():
@@ -86,6 +88,61 @@ def test_inconsistent_prediction_abstains(pipeline, monkeypatch):
     result = pipeline.run(image_bytes())
     assert result.status == "uncertain"
     assert result.storage is None
+    assert result.explanation is not None
+    failed = [check.id for check in result.explanation.checks if not check.passed]
+    assert failed == ["mirror_agreement"]
+    assert "Tomato" in result.explanation.summary
+    assert result.explanation.mirrored_prediction.produce == "Tomato"
+
+
+@pytest.mark.parametrize(
+    "confidence,margin,failed_id,detail",
+    [
+        (0.58, 0.2, "mirrored_confidence", "58.0%"),
+        (0.68, 0.08, "mirrored_margin", "8.0 percentage points"),
+    ],
+)
+def test_mirror_uncertainty_explains_exact_failed_threshold(
+    pipeline, monkeypatch, confidence, margin, failed_id, detail
+):
+    original = Prediction(
+        produce="Banana", freshness="Semi-fresh", confidence=0.744, margin=0.507, alternatives={}
+    )
+    mirrored = original.model_copy(update={"confidence": confidence, "margin": margin})
+    predictions = iter([original, mirrored])
+    monkeypatch.setattr(pipeline.classifier, "predict", lambda _: next(predictions))
+    result = pipeline.run(image_bytes())
+    assert result.status == "uncertain"
+    assert result.storage is None
+    checks = result.explanation.checks
+    assert all(c.passed for c in checks if c.id.startswith("original_"))
+    assert [c.id for c in checks if not c.passed] == [failed_id]
+    assert detail in result.explanation.summary
+    assert "blurry" not in result.explanation.summary.lower()
+
+
+def test_skipped_mirror_is_not_reported_as_passed(pipeline, monkeypatch):
+    pipeline.settings.verify_flip = False
+    prediction = Prediction(
+        produce="Banana", freshness="Fresh", confidence=0.9, margin=0.7, alternatives={}
+    )
+    monkeypatch.setattr(pipeline.classifier, "predict", lambda _: prediction)
+    result = pipeline.run(image_bytes())
+    assert result.status == "verified"
+    assert result.explanation.mirrored_prediction is None
+    assert not any(c.id.startswith("mirror") for c in result.explanation.checks)
+
+
+def test_unavailable_mirror_is_explained(pipeline, monkeypatch):
+    prediction = Prediction(
+        produce="Banana", freshness="Fresh", confidence=0.9, margin=0.7, alternatives={}
+    )
+    predictions = iter([prediction, None])
+    monkeypatch.setattr(pipeline.classifier, "predict", lambda _: next(predictions))
+    result = pipeline.run(image_bytes())
+    assert result.status == "uncertain"
+    assert "unavailable" in result.explanation.summary
+    assert any(c.id == "mirror_available" and not c.passed for c in result.explanation.checks)
 
 
 def test_label_and_augmentation_group():
