@@ -81,9 +81,17 @@ class RunnablePlanner:
         return self.runnable.invoke(PlanRequest.of(quality, tried))
 
 
-def build_chat_model(settings: Settings, provider: str | None = None, model: str | None = None):
+def build_chat_model(
+    settings: Settings,
+    provider: str | None = None,
+    model: str | None = None,
+    timeout: float | None = None,
+    max_retries: int | None = None,
+    max_tokens: int | None = None,
+):
     """Chat model for a provider (the planner's by default) and model name (the
-    provider's configured model by default)."""
+    provider's configured model by default); timeout and retries default to the
+    FRESHLIFE_LLM_* settings; max_tokens is left to the provider when None."""
     provider = provider or settings.planner_provider
     key = getattr(settings, f"{provider}_api_key")
     if not key or not key.get_secret_value().strip():
@@ -91,16 +99,18 @@ def build_chat_model(settings: Settings, provider: str | None = None, model: str
     options = {
         "api_key": key.get_secret_value(),
         "temperature": settings.llm_temperature,
-        "timeout": settings.llm_timeout_seconds,
-        "max_retries": settings.llm_max_retries,
+        "timeout": settings.llm_timeout_seconds if timeout is None else timeout,
+        "max_retries": settings.llm_max_retries if max_retries is None else max_retries,
     }
+    if max_tokens is not None:
+        options["max_tokens"] = max_tokens
     if provider == "anthropic":
         from langchain_anthropic import ChatAnthropic
 
         return ChatAnthropic(model_name=model or settings.llm_model, **options)
     from langchain_openai import ChatOpenAI
 
-    if provider in {"gemini", "groq"}:
+    if provider in {"gemini", "groq", "ollama"}:
         return ChatOpenAI(
             model=model or getattr(settings, f"{provider}_model"),
             base_url=getattr(settings, f"{provider}_base_url"),

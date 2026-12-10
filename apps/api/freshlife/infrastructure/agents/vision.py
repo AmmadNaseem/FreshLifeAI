@@ -1,5 +1,6 @@
 """VisionDescriber adapter: a vision language model names the item and judges its
-freshness, through a LangChain chain with structured output."""
+freshness, through a LangChain chain with structured output. A second provider is
+tried when the first fails (an overloaded endpoint answers HTTP 503)."""
 
 import base64
 import logging
@@ -7,13 +8,24 @@ import logging
 import cv2
 import numpy as np
 from langchain_core.runnables import Runnable, RunnableLambda
+from pydantic import BaseModel, Field
 
 from freshlife.core.config import Settings
-from freshlife.domain.models import VisionReport
+from freshlife.domain.models import Freshness, VisionReport
 from freshlife.infrastructure.agents.planner import build_chat_model
 from freshlife.infrastructure.agents.prompts import VISION_PROMPT
 
 logger = logging.getLogger(__name__)
+
+
+class VisionAnswer(BaseModel):
+    """The structured output requested from the model."""
+
+    is_produce: bool = Field(description="True when the photo shows a fruit or vegetable.")
+    name: str = Field(description="Common English name of the produce.")
+    freshness: Freshness
+    confidence: float = Field(ge=0, le=1, description="Confidence that the name is right.")
+    evidence: list[str] = Field(description="Short visible signs behind the freshness.")
 
 
 def image_url(image: np.ndarray, size: int, quality: int) -> str:
@@ -42,24 +54,58 @@ class LLMVisionDescriber:
         return self.runnable.invoke(image)
 
 
-def build_vision_describer(settings: Settings) -> LLMVisionDescriber | None:
-    """None when switched off or the provider has no key or package installed."""
-    if settings.vision_provider == "off":
-        return None
+def _chain(settings: Settings, provider: str, model_name: str) -> Runnable | None:
     try:
-        model = build_chat_model(settings, settings.vision_provider, settings.vision_model)
+        model = build_chat_model(
+            settings,
+            provider,
+            model_name,
+            timeout=settings.vision_timeout_seconds,
+            max_retries=settings.vision_max_retries,
+            max_tokens=settings.vision_max_output_tokens,
+        )
     except (ImportError, ValueError) as error:
-        logger.warning("vision_describer_unavailable reason=%s", error)
+        logger.warning("vision_model_unavailable provider=%s reason=%s", provider, error)
         return None
+    label = f"{provider}:{model_name}"
 
     def prompt_input(image: np.ndarray) -> dict[str, str]:
         return {
             "image_url": image_url(image, settings.vision_image_size, settings.vision_jpeg_quality)
         }
 
-    chain = (
+    def report(answer: VisionAnswer) -> VisionReport:
+        return VisionReport(**answer.model_dump(), model=label)
+
+    return (
         RunnableLambda(prompt_input)
         | VISION_PROMPT
-        | model.with_structured_output(VisionReport, method="function_calling")
-    )
-    return LLMVisionDescriber(f"{settings.vision_provider}:{settings.vision_model}", chain)
+        | model.with_structured_output(VisionAnswer, method="function_calling")
+        | RunnableLambda(report)
+    ).with_config(run_name=label)
+
+
+def build_vision_describer(settings: Settings) -> LLMVisionDescriber | None:
+    """None when switched off or no provider has a key and package installed."""
+    chains = []
+    if settings.vision_provider != "off":
+        chains.append(
+            (
+                settings.vision_provider,
+                _chain(settings, settings.vision_provider, settings.vision_model),
+            )
+        )
+    if settings.vision_fallback_provider != "off":
+        chains.append(
+            (
+                settings.vision_fallback_provider,
+                _chain(settings, settings.vision_fallback_provider, settings.vision_fallback_model),
+            )
+        )
+    usable = [chain for _, chain in chains if chain is not None]
+    if not usable:
+        return None
+    first, *rest = usable
+    runnable = first.with_fallbacks(rest) if rest else first
+    name = f"{settings.vision_provider}:{settings.vision_model}"
+    return LLMVisionDescriber(name, runnable)

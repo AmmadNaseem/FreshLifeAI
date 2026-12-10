@@ -55,6 +55,7 @@ def test_settings_have_no_built_in_defaults():
     assert {env_name(name) for name in optional} == {
         "GEMINI_API_KEY",
         "GROQ_API_KEY",
+        "OLLAMA_API_KEY",
         "OPENAI_API_KEY",
         "ANTHROPIC_API_KEY",
         "HF_TOKEN",

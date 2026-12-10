@@ -99,3 +99,33 @@ accuracy was **95.12%** and test macro-F1 **0.9505**. The original hybrid scored
 searches retained C=10/gamma=scale and reproduced their original scores.
 The selected bundle is `tuning/best.joblib`; its isolated API upload check
 returned a verified report. It has not replaced the active backend model.
+
+## Research notebooks (paper experiments)
+
+These notebooks are research only: they never change the app, its `.env` or its models.
+Results go to `artifacts/research/`. Only a result that beats the current model gets ported
+into the app later. All use the **same frozen leak-free split** as above, and need no dataset
+download (AgriFreshNET and `Datasets/FruQ-DB` are already local). Settings come from
+`research.env.example`; copy it to `research.env` to override values.
+
+| Notebook | What it does |
+| --- | --- |
+| `research_01_teacher.ipynb` | Frozen DINOv2 small/base/large, CLS vs CLS+mean pooling, flip TTA, ± classical block; picks a teacher by validation macro-F1; reports 24-class and 3-level scores vs Han et al. (0.962); saves out-of-fold teacher scores. |
+| `research_02_distill.ipynb` | Distils the teacher into MobileNetV3-Large and EfficientNet-Lite0 (with an `alpha=0` no-distillation ablation); measures params, GMACs and latency next to AlexNet (Amin et al.) and EfficientNet-B0 (Han et al.); optional int8 ONNX export. |
+| `research_03_ablations.ipynb` | Feature groups, random vs leak-free split, backbone size and TTA, data efficiency. |
+| `research_04_cross_dataset.ipynb` | AgriFreshNET ↔ FruQ-DB at the 3-level scale, plus a random vs grouped split audit inside FruQ-DB. |
+
+Run in order (02–04 read notebook 01's outputs):
+
+```powershell
+.venv\Scripts\python.exe scripts/run_training_notebook.py --notebook notebooks/research_01_teacher.ipynb
+```
+
+The int8 step of notebook 02 needs ONNX Runtime, which is not installed by default:
+
+```powershell
+.venv\Scripts\python.exe -m pip install onnx onnxscript onnxruntime
+```
+
+Student and backbone weights (DINOv2, MobileNetV3, EfficientNet-Lite0) are downloaded from
+Hugging Face on first use; AlexNet and EfficientNet-B0 are built without weights for cost only.

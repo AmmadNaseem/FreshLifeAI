@@ -66,7 +66,9 @@ def estimate(
             logger.exception("produce_namer_failed")
     vision = _vision(describer, image)
     shown = list(candidates)
-    model = describer.name if describer is not None and vision is not None else None
+    model = None
+    if describer is not None and vision is not None:
+        model = vision.model or describer.name
     if vision is not None:
         shown.append(
             EstimateCandidate(

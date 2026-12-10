@@ -80,6 +80,8 @@ class VisionReport(BaseModel):
     freshness: Freshness
     confidence: float = Field(ge=0, le=1)
     evidence: list[str] = Field(default_factory=list)
+    # Which provider and model answered (set by the adapter, not by the model).
+    model: str | None = None
 
 
 ESTIMATE_LABEL = "Estimated (outside the trained model)"

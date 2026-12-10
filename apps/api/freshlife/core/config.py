@@ -37,8 +37,13 @@ class Settings(BaseSettings):
     groq_model: str
     gemini_base_url: str
     groq_base_url: str
+    # Local Ollama server (OpenAI-compatible endpoint): no quota, photos stay on the machine.
+    ollama_model: str
+    ollama_base_url: str
     gemini_api_key: SecretStr | None = Field(default=None, validation_alias="GEMINI_API_KEY")
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
+    # Ollama ignores the key, but the OpenAI client needs a non-empty one.
+    ollama_api_key: SecretStr | None = Field(default=None, validation_alias="OLLAMA_API_KEY")
     openai_api_key: SecretStr | None = Field(default=None, validation_alias="OPENAI_API_KEY")
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     llm_temperature: float = Field(ge=0, le=2)
@@ -143,8 +148,16 @@ class Settings(BaseSettings):
     estimate_top_k: int = Field(ge=1, le=20)
     estimate_clip_min_probability: float = Field(ge=0, le=1)
     estimate_vision_min_confidence: float = Field(ge=0, le=1)
-    vision_provider: Literal["gemini", "groq", "openai", "anthropic", "off"]
+    vision_provider: Literal["gemini", "groq", "ollama", "openai", "anthropic", "off"]
     vision_model: str
+    # Tried when the first vision model fails (for example HTTP 503 when overloaded).
+    vision_fallback_provider: Literal["gemini", "groq", "ollama", "openai", "anthropic", "off"]
+    vision_fallback_model: str
+    vision_timeout_seconds: float = Field(gt=0, le=120)
+    vision_max_retries: int = Field(ge=0, le=5)
+    # Output-token cap for one vision answer; it must stay under the provider's per-minute
+    # output limit (Groq's free tier rejects a request asking for more than 1000).
+    vision_max_output_tokens: int = Field(gt=0, le=8192)
     vision_image_size: int = Field(ge=224, le=2048)
     vision_jpeg_quality: int = Field(ge=1, le=100)
     # Retrieval (RAG) over the storage sources, for items outside the trained classes.

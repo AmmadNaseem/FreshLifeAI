@@ -72,6 +72,7 @@ def main() -> None:
                 "estimate_correct": name is not None and vocabulary.canonical(name) == truth,
                 "freshness": estimate.freshness if estimate else None,
                 "agreement": estimate.agreement if estimate else None,
+                "vision_model": estimate.vision_model if estimate else None,
                 "candidates": [c.name for c in estimate.candidates] if estimate else [],
                 "advice_grounding": report.storage.grounding if report.storage else None,
                 "seconds": round(time.perf_counter() - started, 2),
@@ -105,7 +106,7 @@ def summarize(rows: list[dict]) -> dict:
         ),
         "estimated": share(len(estimated), total),
         "abstained": share(
-            sum(row.get("routed_unknown") and row["status"] == "uncertain" for row in rows),
+            sum(bool(row.get("routed_unknown")) and row["status"] == "uncertain" for row in rows),
             total,
         ),
         "name_correct_of_estimated": share(

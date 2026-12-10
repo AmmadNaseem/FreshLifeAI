@@ -132,3 +132,19 @@ def test_advice_writer_falls_back_to_template(values):
     from freshlife.infrastructure.agents.advice_writer import build_advice_writer
 
     assert build_advice_writer(load_settings(_env_file=None, **values)) is None
+
+
+def test_vision_overrides_reach_a_local_ollama_model(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    monkeypatch.setitem(
+        sys.modules, "langchain_openai", SimpleNamespace(ChatOpenAI=lambda **options: options)
+    )
+    config = load_settings(_env_file=None, ollama_api_key="unused")
+    result = planner.build_chat_model(
+        config, "ollama", "vision-model", timeout=7.5, max_retries=0, max_tokens=321
+    )
+    assert result["model"] == "vision-model"
+    assert result["base_url"] == config.ollama_base_url
+    assert (result["timeout"], result["max_retries"], result["max_tokens"]) == (7.5, 0, 321)
