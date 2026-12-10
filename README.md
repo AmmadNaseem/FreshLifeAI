@@ -124,17 +124,44 @@ deep features only; `--mode classical` enables the classical baseline. Train eac
 mode to separate artifact paths for ablation comparison. Model loading never accepts
 an artifact path from an HTTP request. Only install trusted joblib artifacts.
 
-## LangChain orchestration
+## LangGraph agent
 
-The processing stages are LCEL `RunnableLambda` objects composed with `|`:
-inspect → plan/preprocess/extract/classify → verify/report. Configure Gemini or Groq
-in the private root `.env` and install `apps/api[cloud]`. Their model, endpoint,
-timeout, retries, and temperature are environment settings. Local rules provide a
-disclosed fallback when keys are missing or the provider is unavailable; set
-`FRESHLIFE_PLANNER_FALLBACK_ENABLED=false` to fail instead. OpenAI and Anthropic remain
-optional adapters. The LLM uses `ChatPromptTemplate` and Pydantic structured output; it only
-selects denoising/contrast operations. It cannot generate freshness labels, override
-confidence gates, or call arbitrary tools. No LangGraph or other agent framework is used.
+`POST /api/v1/assessments` runs an explicit LangGraph `StateGraph`
+(`freshlife/application/pipeline.py`) whose nodes reach every adapter through a domain port:
+
+```
+inspect → produce_gate ─(not produce)→ stop (422)
+        → quality ─(retake)→ finalize
+        → plan → preprocess → classify ─(no model)→ finalize
+        → verify ─(uncertain, attempts left)→ plan  (different preprocessing)
+                 ─(verified or out of attempts)→ select → advise → finalize
+```
+
+When verification is uncertain the agent re-plans with a preprocessing variant it has
+not tried, up to `FRESHLIFE_AGENT_MAX_ATTEMPTS` passes (1-4). The first verified pass
+is reported; otherwise the most confident uncertain one. Every pass is returned in
+`agent_trace` (plan, prediction, outcome, failed checks, selected), so the clients show
+what the agent tried. The planner is an LLM (Gemini or Groq, configured in the private
+root `.env`, install `apps/api[cloud]`) called through `ChatPromptTemplate` and
+`with_structured_output`; it sees the plans already tried. Local rules are the
+disclosed fallback when keys are missing or the provider fails; set
+`FRESHLIFE_PLANNER_FALLBACK_ENABLED=false` to fail instead. The LLM only selects
+denoising/contrast operations: it cannot produce freshness labels, override the
+confidence gates, or call arbitrary tools.
+
+## Grounded storage advice
+
+`apps/api/knowledge/produce_storage.json` is a versioned knowledge base with one entry
+per classifier class, read through the `StorageKnowledge` port. Shelf-life values are
+copied from the USDA FSIS FoodKeeper data set (version 128), storage temperatures and
+ethylene groups from FAO's recommended-storage table (after USDA Agriculture
+Handbook 668), and rotten-produce handling from USDA FSIS "Molds on Food". Every
+value names its source, and the response lists the citations used. Advice depends on
+the predicted freshness: Fresh gives storage place, shelf life, ideal temperature and
+keep-apart notes; Semi-fresh says to use it first; Rotten gives safety and disposal
+steps instead of storage. With `FRESHLIFE_ADVICE_WRITER=llm` the planner provider
+rewords the summary from those facts only; a reply that adds a number not in the
+knowledge base, or fails, is replaced by the template wording.
 
 ## Validation
 
@@ -159,9 +186,9 @@ closed-set score: open-set detection requires separate out-of-distribution valid
 Use only one clearly visible supported item per image.
 
 Brown-pixel fraction and edge density are whole-image measurements and include the
-background. They are not localized defect detections. General storage advice is
-bundled and links to FoodKeeper; it is not a live USDA retrieval integration or a
-remaining-shelf-life estimate. Do not use this application to decide food safety.
+background. They are not localized defect detections. Storage advice comes from the bundled,
+versioned knowledge base; it is not a live USDA lookup or a remaining-shelf-life
+estimate for this particular item. Do not use this application to decide food safety.
 
 Photos are not written by the API. Report metadata is kept in browser/device local
 storage with a clear-history action. Web JSON downloads and print-to-PDF are available;

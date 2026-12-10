@@ -51,6 +51,45 @@ def test_layer_imports_only_allowed_packages(layer):
     assert violations == []
 
 
+def test_domain_has_no_framework_imports():
+    for source in layer_sources("domain"):
+        tree = ast.parse(source.read_text(encoding="utf-8"))
+        roots = {
+            name.split(".")[0]
+            for node in ast.walk(tree)
+            for name in (
+                [node.module]
+                if isinstance(node, ast.ImportFrom) and node.module
+                else [alias.name for alias in node.names]
+                if isinstance(node, ast.Import)
+                else []
+            )
+        }
+        assert not roots & {"langgraph", "langchain_core", "fastapi", "cv2"}, source
+
+
+def test_pipeline_is_an_explicit_langgraph_graph(tmp_path):
+    from freshlife.core.bootstrap import build_pipeline
+
+    pipeline = build_pipeline(load_settings(model_path=tmp_path / "missing.joblib"))
+    graph = pipeline.graph.get_graph()
+    assert {
+        "inspect",
+        "produce_gate",
+        "quality",
+        "plan",
+        "preprocess",
+        "classify",
+        "verify",
+        "select",
+        "explain",
+        "advise",
+        "finalize",
+    } <= set(graph.nodes)
+    edges = {(edge.source, edge.target) for edge in graph.edges}
+    assert ("verify", "plan") in edges and ("produce_gate", "__end__") in edges
+
+
 def test_core_layers_never_read_global_settings():
     for layer in ("domain", "application", "infrastructure"):
         for source in layer_sources(layer):
@@ -88,7 +127,7 @@ def test_inspection_plans_through_the_planner_port():
     seen: list[ImageQuality] = []
 
     class RecordingPlanner:
-        def invoke(self, quality: ImageQuality, /) -> AnalysisPlan:
+        def invoke(self, quality: ImageQuality, /, tried=()) -> AnalysisPlan:
             seen.append(quality)
             return AnalysisPlan(reason="test plan", provider="test")
 

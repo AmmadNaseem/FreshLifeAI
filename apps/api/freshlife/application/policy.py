@@ -8,4 +8,5 @@ class AssessmentPolicy:
     model_mode: str
     confidence_threshold: float
     margin_threshold: float
+    max_attempts: int
     verify_flip: bool = True

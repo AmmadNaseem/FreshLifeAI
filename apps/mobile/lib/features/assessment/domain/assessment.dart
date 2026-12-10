@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'assessment.freezed.dart';
@@ -94,16 +97,174 @@ abstract class DecisionExplanation with _$DecisionExplanation {
       _$DecisionExplanationFromJson(json);
 }
 
+/// What to do with the item, given its predicted freshness.
+enum AdviceAction {
+  @JsonValue('store')
+  store('Store'),
+  @JsonValue('use_soon')
+  useSoon('Use soon'),
+  @JsonValue('discard')
+  discard('Discard safely');
+
+  const AdviceAction(this.label);
+
+  final String label;
+}
+
+@freezed
+abstract class Citation with _$Citation {
+  const factory Citation({
+    @Default('') String id,
+    @Default('') String title,
+    @Default('') String url,
+  }) = _Citation;
+
+  factory Citation.fromJson(Map<String, dynamic> json) =>
+      _$CitationFromJson(json);
+}
+
+@freezed
+abstract class ShelfLife with _$ShelfLife {
+  const factory ShelfLife({
+    @Default('') String place,
+    @Default('') String duration,
+    String? note,
+    @Default('') String source,
+  }) = _ShelfLife;
+
+  factory ShelfLife.fromJson(Map<String, dynamic> json) =>
+      _$ShelfLifeFromJson(json);
+}
+
+/// Storage advice. Every field after [sourceUrl] comes from the cited
+/// knowledge base and is absent in reports saved by older versions.
 @freezed
 abstract class StorageGuidance with _$StorageGuidance {
+  const StorageGuidance._();
+
   const factory StorageGuidance({
     required String advice,
     String? source,
     String? sourceUrl,
+    String? produce,
+    String? freshness,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    AdviceAction? action,
+    String? freshnessGuidance,
+    String? location,
+    @Default(<ShelfLife>[]) List<ShelfLife> shelfLife,
+    String? idealTemperature,
+    String? ethylene,
+    String? keepApart,
+    @Default(<String>[]) List<String> safety,
+    @Default(<Citation>[]) List<Citation> citations,
+    @Default('template') String phrasedBy,
+    String? knowledgeVersion,
   }) = _StorageGuidance;
+
+  /// True for advice built from the knowledge base, with its citations.
+  bool get grounded => citations.isNotEmpty;
 
   factory StorageGuidance.fromJson(Map<String, dynamic> json) =>
       _$StorageGuidanceFromJson(json);
+}
+
+/// A discoloured area; the box is given as fractions of the overlay size.
+@freezed
+abstract class SpoilageRegion with _$SpoilageRegion {
+  const factory SpoilageRegion({
+    @Default(0) double x,
+    @Default(0) double y,
+    @Default(0) double width,
+    @Default(0) double height,
+    @Default(0) double areaPercent,
+    @Default(0) double modelEvidence,
+  }) = _SpoilageRegion;
+
+  factory SpoilageRegion.fromJson(Map<String, dynamic> json) =>
+      _$SpoilageRegionFromJson(json);
+}
+
+/// Occlusion-sensitivity heatmap with colour-defect outlines.
+///
+/// The heatmap shows where covering the produce lowered the classifier's
+/// probability of Semi-fresh or Rotten; the area is a colour estimate.
+@freezed
+abstract class SpoilageMap with _$SpoilageMap {
+  const SpoilageMap._();
+
+  const factory SpoilageMap({
+    @Default('') String method,
+    @Default('Semi-fresh or Rotten') String target,
+    required String overlay,
+    @Default(0) int width,
+    @Default(0) int height,
+    @Default(0) double baselineScore,
+    @Default(0) double peakEvidence,
+
+    /// Null when the produce could not be separated from the background.
+    double? affectedAreaPercent,
+    @Default(<SpoilageRegion>[]) List<SpoilageRegion> regions,
+    @Default('') String legend,
+    @Default(<String>[]) List<String> notes,
+  }) = _SpoilageMap;
+
+  factory SpoilageMap.fromJson(Map<String, dynamic> json) =>
+      _$SpoilageMapFromJson(json);
+
+  /// The overlay's JPEG bytes from its data URL, or null when it is malformed.
+  Uint8List? get overlayBytes {
+    final comma = overlay.indexOf(',');
+    if (comma < 0) return null;
+    try {
+      return base64Decode(overlay.substring(comma + 1));
+    } on FormatException {
+      return null;
+    }
+  }
+}
+
+/// Outcome of one agent attempt.
+enum AgentOutcome {
+  @JsonValue('verified')
+  verified('verified'),
+  @JsonValue('uncertain')
+  uncertain('uncertain'),
+  @JsonValue('model_unavailable')
+  modelUnavailable('model unavailable');
+
+  const AgentOutcome(this.label);
+
+  final String label;
+}
+
+/// One plan, preprocess, classify and verify pass of the assessment agent.
+@freezed
+abstract class AgentStep with _$AgentStep {
+  const AgentStep._();
+
+  const factory AgentStep({
+    @Default(1) int attempt,
+    @Default(AnalysisPlan()) AnalysisPlan plan,
+    Prediction? prediction,
+    @JsonKey(unknownEnumValue: AgentOutcome.uncertain)
+    @Default(AgentOutcome.uncertain)
+    AgentOutcome outcome,
+    @Default(<String>[]) List<String> failedChecks,
+    @Default(false) bool selected,
+  }) = _AgentStep;
+
+  factory AgentStep.fromJson(Map<String, dynamic> json) =>
+      _$AgentStepFromJson(json);
+
+  /// Readable preprocessing, such as "denoise + contrast boost".
+  String get planLabel {
+    final steps = [
+      if (plan.denoise) 'denoise',
+      if (plan.enhanceContrast) 'contrast boost',
+    ];
+    return steps.isEmpty ? 'no preprocessing' : steps.join(' + ');
+  }
 }
 
 /// A produce quality report returned by `POST /api/v1/assessments`.
@@ -129,6 +290,8 @@ abstract class Assessment with _$Assessment {
     @Default(<String>[]) List<String> notes,
     String? modelMode,
     DecisionExplanation? explanation,
+    SpoilageMap? spoilageMap,
+    @Default(<AgentStep>[]) List<AgentStep> agentTrace,
   }) = _Assessment;
 
   factory Assessment.fromJson(Map<String, dynamic> json) =>

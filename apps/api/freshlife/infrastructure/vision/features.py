@@ -24,18 +24,35 @@ def dino_for(settings: Settings):
     return load_dino(settings.dino_model, settings.dino_revision, token)
 
 
-def extract_features(image: np.ndarray, settings: Settings) -> np.ndarray:
-    parts = []
-    if settings.feature_mode in {"classical", "hybrid"}:
-        parts.append(classical_features(image, settings.image_size))
-    if settings.feature_mode in {"dino", "hybrid"}:
-        import torch
-        from PIL import Image
+def dino_embeddings(images: list[np.ndarray], settings: Settings) -> np.ndarray:
+    """L2-normalised CLS embeddings, run in batches of FRESHLIFE_DINO_BATCH_SIZE."""
+    import torch
+    from PIL import Image
 
-        processor, model, device = dino_for(settings)
-        rgb = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+    processor, model, device = dino_for(settings)
+    batches = []
+    for start in range(0, len(images), settings.dino_batch_size):
+        rgb = [
+            Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+            for image in images[start : start + settings.dino_batch_size]
+        ]
         inputs = processor(images=rgb, return_tensors="pt").to(device)
         with torch.inference_mode():
-            embedding = model(**inputs).last_hidden_state[:, 0].cpu().numpy().flatten()
-        parts.append(embedding / max(float(np.linalg.norm(embedding)), 1e-8))
-    return np.concatenate(parts).astype(np.float32)
+            batches.append(model(**inputs).last_hidden_state[:, 0].cpu().numpy())
+    embeddings = np.concatenate(batches)
+    norms = np.maximum(np.linalg.norm(embeddings, axis=1, keepdims=True), 1e-8)
+    return embeddings / norms
+
+
+def extract_feature_batch(images: list[np.ndarray], settings: Settings) -> np.ndarray:
+    """One feature row per image; deep features are computed in batches."""
+    parts = []
+    if settings.feature_mode in {"classical", "hybrid"}:
+        parts.append(np.stack([classical_features(image, settings.image_size) for image in images]))
+    if settings.feature_mode in {"dino", "hybrid"}:
+        parts.append(dino_embeddings(images, settings))
+    return np.concatenate(parts, axis=1).astype(np.float32)
+
+
+def extract_features(image: np.ndarray, settings: Settings) -> np.ndarray:
+    return extract_feature_batch([image], settings)[0]

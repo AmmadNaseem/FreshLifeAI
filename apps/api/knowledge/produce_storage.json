@@ -1,0 +1,138 @@
+{
+  "version": "2026.12.1",
+  "description": "Storage, shelf-life and safety facts for every produce class the FreshLife classifier knows. Every fact names its source. Shelf-life values are copied from the USDA FSIS FoodKeeper data set (data version 128); storage temperatures and ethylene groups from FAO's table of recommended storage temperatures (after McGregor 1989, USDA Agriculture Handbook 668); rotten-produce handling from USDA FSIS 'Molds on Food'.",
+  "sources": {
+    "foodkeeper": {
+      "title": "USDA FSIS FoodKeeper data, version 128 (2018-09-06)",
+      "url": "https://www.foodsafety.gov/keep-food-safe/foodkeeper-app",
+      "data_url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json"
+    },
+    "fao_storage": {
+      "title": "FAO, Storage of horticultural crops: recommended storage temperatures (after McGregor 1989, USDA Agriculture Handbook 668)",
+      "url": "https://www.fao.org/4/x5403e/x5403e09.htm",
+      "data_url": null
+    },
+    "fsis_molds": {
+      "title": "USDA FSIS, Molds on Food: Are They Dangerous?",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/molds-food-are-they-dangerous",
+      "data_url": null
+    }
+  },
+  "freshness": {
+    "Fresh": {
+      "action": "store",
+      "guidance": "Store it as described below; the shelf-life windows apply from purchase."
+    },
+    "Semi-fresh": {
+      "action": "use_soon",
+      "guidance": "It shows visible ripening or early decline, so use it first and plan on the short end of each storage window."
+    },
+    "Rotten": {
+      "action": "discard",
+      "guidance": "Do not store or eat it. Follow the safety and disposal steps below."
+    }
+  },
+  "rotten_safety": {
+    "source": "fsis_molds",
+    "steps": [
+      "Discard soft, high-moisture produce with mold or rot: it can be contaminated below the surface.",
+      "Do not sniff the moldy item; this can cause respiratory trouble.",
+      "Wrap it in a small paper bag or plastic wrap and put it in a covered trash can that children and animals can't get into.",
+      "Clean the refrigerator or pantry spot where it was stored, and check nearby items it touched, since mold spreads quickly in produce."
+    ]
+  },
+  "items": {
+    "Banana": {
+      "foodkeeper": {"id": 251, "name": "Bananas", "category": "Produce / Fresh Fruits"},
+      "storage_location": "Counter (pantry) until ripe; the refrigerator only for ripe fruit.",
+      "shelf_life": [
+        {"place": "pantry", "duration": "Until ripe", "note": "Ripe is when this item is tender, fully developed and ready to eat.", "source": "foodkeeper"},
+        {"place": "refrigerator", "duration": "3 days", "note": "Timeline for refrigerator applies to ripe fruit; skin will blacken.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "2-3 months", "note": null, "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 13, "max_c": 14, "humidity": "90-95% RH", "note": "Green bananas; chilling-sensitive.", "source": "fao_storage"},
+      "ethylene": {"role": "producer", "note": "Listed among high ethylene producers.", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep away from ethylene-sensitive produce such as cucumbers and eggplant.", "source": "fao_storage"}
+    },
+    "Bittermelon": {
+      "foodkeeper": null,
+      "storage_location": "A cool spot near 12-13 °C; FoodKeeper has no entry for bitter melon.",
+      "shelf_life": [
+        {"place": "cool storage (12-13 °C)", "duration": "2-3 weeks", "note": "Commercial storage life at the recommended temperature.", "source": "fao_storage"}
+      ],
+      "ideal_temperature": {"min_c": 12, "max_c": 13, "humidity": "85-90% RH", "note": "Chilling-sensitive.", "source": "fao_storage"},
+      "ethylene": {"role": "compatibility group 6", "note": "Stored with chilling-sensitive group 6 produce, many of which produce ethylene.", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep away from high ethylene producers such as ripening bananas.", "source": "fao_storage"}
+    },
+    "Cucumber": {
+      "foodkeeper": {"id": 283, "name": "Cucumbers", "category": "Produce / Fresh Vegetables"},
+      "storage_location": "Refrigerator.",
+      "shelf_life": [
+        {"place": "refrigerator", "duration": "4-6 days", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "Not recommended", "note": null, "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 10, "max_c": 13, "humidity": "95% RH", "note": "Chilling-sensitive.", "source": "fao_storage"},
+      "ethylene": {"role": "sensitive", "note": "Ethylene-sensitive (compatibility group 5).", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep away from ethylene producers such as ripening bananas.", "source": "fao_storage"}
+    },
+    "Eggplant": {
+      "foodkeeper": {"id": 284, "name": "Eggplant", "category": "Produce / Fresh Vegetables"},
+      "storage_location": "Refrigerator; only 1 day in the pantry.",
+      "shelf_life": [
+        {"place": "pantry", "duration": "1 day", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "refrigerator", "duration": "4-7 days", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "6-8 months", "note": "From the date of purchase.", "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 12, "max_c": 12, "humidity": "90-95% RH", "note": "Chilling-sensitive.", "source": "fao_storage"},
+      "ethylene": {"role": "sensitive", "note": "Ethylene-sensitive (compatibility group 5).", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep away from ethylene producers such as ripening bananas.", "source": "fao_storage"}
+    },
+    "Orange": {
+      "foodkeeper": {"id": 256, "name": "Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)", "category": "Produce / Fresh Fruits"},
+      "storage_location": "Pantry for up to 10 days, or the refrigerator for longer.",
+      "shelf_life": [
+        {"place": "pantry", "duration": "10 days", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "refrigerator", "duration": "10-21 days", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "Not recommended", "note": null, "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 3, "max_c": 9, "humidity": "85-90% RH", "note": "California/Arizona oranges; Florida/Texas oranges 0-1 °C.", "source": "fao_storage"},
+      "ethylene": {"role": "compatibility group 1", "note": "Florida/Texas oranges are in group 1; biphenyl-treated citrus can transfer odors to other produce.", "source": "fao_storage"},
+      "keep_apart": {"note": "Store apart from produce that absorbs odors.", "source": "fao_storage"}
+    },
+    "Papaya": {
+      "foodkeeper": {"id": 265, "name": "Papaya, mango, feijoa, passionfruit, casaha melon", "category": "Produce / Fresh Fruits"},
+      "storage_location": "Pantry for a few days, or the refrigerator.",
+      "shelf_life": [
+        {"place": "pantry", "duration": "3-5 days", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "refrigerator", "duration": "1 week", "note": "From the date of purchase.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "6-8 months", "note": null, "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 7, "max_c": 13, "humidity": "85-90% RH", "note": "Chilling-sensitive.", "source": "fao_storage"},
+      "ethylene": {"role": "compatibility group 6", "note": "Stored with chilling-sensitive group 6 produce, many of which produce ethylene.", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep away from ethylene-sensitive produce such as cucumbers and eggplant.", "source": "fao_storage"}
+    },
+    "Pineapple": {
+      "foodkeeper": {"id": 267, "name": "Pineapple", "category": "Produce / Fresh Fruits"},
+      "storage_location": "Pantry until ripe, then the refrigerator.",
+      "shelf_life": [
+        {"place": "pantry", "duration": "Until ripe, then 1-2 days", "note": "Ripe is when this item is tender, fully developed and ready to eat.", "source": "foodkeeper"},
+        {"place": "refrigerator", "duration": "5-7 days", "note": "Timeline for refrigerator applies to ripe fruit.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "10-12 months", "note": null, "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 7, "max_c": 13, "humidity": "85-90% RH", "note": "Chilling-sensitive.", "source": "fao_storage"},
+      "ethylene": {"role": "compatibility group 6", "note": "Stored with chilling-sensitive group 6 produce, many of which produce ethylene.", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep away from ethylene-sensitive produce such as cucumbers and eggplant.", "source": "fao_storage"}
+    },
+    "Tomato": {
+      "foodkeeper": {"id": 306, "name": "Tomatoes", "category": "Produce / Fresh Vegetables"},
+      "storage_location": "Pantry; refrigeration may affect flavor, and USDA recommends pantry storage.",
+      "shelf_life": [
+        {"place": "pantry", "duration": "Until ripe, then 7 days", "note": "Refrigeration may affect flavor; USDA recommends pantry storage.", "source": "foodkeeper"},
+        {"place": "freezer", "duration": "2 months", "note": "From the date of purchase.", "source": "foodkeeper"}
+      ],
+      "ideal_temperature": {"min_c": 13, "max_c": 15, "humidity": "90-95% RH", "note": "Firm-ripe tomatoes; mature-green tomatoes 18-22 °C.", "source": "fao_storage"},
+      "ethylene": {"role": "group 6 / sensitive when green", "note": "Mature-green tomatoes are ethylene-sensitive.", "source": "fao_storage"},
+      "keep_apart": {"note": "Keep green tomatoes away from high ethylene producers such as ripening bananas.", "source": "fao_storage"}
+    }
+  }
+}

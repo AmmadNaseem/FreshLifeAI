@@ -73,3 +73,62 @@ def test_provider_selects_its_configured_model_endpoint_and_key(monkeypatch, pro
     assert result["base_url"] == getattr(config, f"{provider}_base_url")
     assert result["timeout"] == config.llm_timeout_seconds
     assert result["max_retries"] == config.llm_max_retries
+
+
+def test_planner_prompt_lists_tried_plans(monkeypatch):
+    from freshlife.domain.models import AnalysisPlan
+
+    prompts = []
+
+    class RecordingModel:
+        def with_structured_output(self, schema, **options):
+            def answer(value):
+                prompts.append(value.to_string())
+                return AnalysisPlan(denoise=True, enhance_contrast=True, reason="retry")
+
+            return RunnableLambda(answer)
+
+    monkeypatch.setattr(planner, "build_chat_model", lambda settings: RecordingModel())
+    built = planner.build_planner(load_settings(_env_file=None, planner_provider="groq"))
+    tried = [AnalysisPlan(reason="first")]
+    result = built.invoke(quality(), tried=tried)
+    assert result.provider == "groq"
+    assert "'denoise': False" in prompts[0] and "Already tried" in prompts[0]
+
+
+def test_advice_writer_uses_the_structured_output_chain(monkeypatch):
+    from freshlife.domain.models import StorageGuidance
+    from freshlife.infrastructure.agents import advice_writer
+
+    seen = []
+
+    class FakeModel:
+        def with_structured_output(self, schema, **options):
+            def answer(value):
+                seen.append(value.to_string())
+                return schema(advice="Refrigerate it.")
+
+            return RunnableLambda(answer)
+
+    monkeypatch.setattr(advice_writer, "build_chat_model", lambda settings: FakeModel())
+    writer = advice_writer.build_advice_writer(
+        load_settings(_env_file=None, planner_provider="groq", advice_writer="llm")
+    )
+    guidance = StorageGuidance(advice="", source="s", source_url="u", location="Refrigerator.")
+    assert writer.phrase(guidance) == "Refrigerate it."
+    assert writer.name == "groq"
+    assert "Refrigerator." in seen[0] and "source_url" not in seen[0]
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"planner_provider": "groq", "advice_writer": "template"},
+        {"planner_provider": "rules", "advice_writer": "llm"},
+        {"planner_provider": "groq", "advice_writer": "llm"},  # no key in the environment
+    ],
+)
+def test_advice_writer_falls_back_to_template(values):
+    from freshlife.infrastructure.agents.advice_writer import build_advice_writer
+
+    assert build_advice_writer(load_settings(_env_file=None, **values)) is None

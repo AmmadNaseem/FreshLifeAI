@@ -1,21 +1,39 @@
 import logging
+from collections.abc import Sequence
 
 from langchain_core.runnables import Runnable, RunnableLambda
 from langchain_core.tools import StructuredTool
 
 from freshlife.core.config import Settings
 from freshlife.domain.models import AnalysisPlan, ImageQuality
+from freshlife.domain.planning import next_untried
 from freshlife.infrastructure.agents.prompts import PLANNER_PROMPT
 
 logger = logging.getLogger(__name__)
 
 
-def rule_plan(quality: ImageQuality, settings: Settings) -> AnalysisPlan:
-    return AnalysisPlan(
+RETRY_REASON = (
+    "The previous preprocessing gave an uncertain result; try the closest untried variant."
+)
+
+
+def rule_plan(
+    quality: ImageQuality, settings: Settings, tried: Sequence[AnalysisPlan] = ()
+) -> AnalysisPlan:
+    plan = AnalysisPlan(
         denoise=quality.noise > settings.noise_threshold,
         enhance_contrast=quality.brightness < settings.contrast_brightness_threshold,
         reason="Select bounded preprocessing from measured lighting and noise.",
     )
+    return (next_untried(plan, tried, RETRY_REASON) or plan) if tried else plan
+
+
+class PlanRequest(dict):
+    """Input of the planner runnables: the measurements and the plans already tried."""
+
+    @classmethod
+    def of(cls, quality: ImageQuality, tried: Sequence[AnalysisPlan]) -> "PlanRequest":
+        return cls(quality=quality, tried=list(tried))
 
 
 class RulePlanner:
@@ -24,18 +42,18 @@ class RulePlanner:
     def __init__(self, settings: Settings):
         self.settings = settings
 
-    def invoke(self, quality: ImageQuality, /) -> AnalysisPlan:
-        return rule_plan(quality, self.settings)
+    def invoke(self, quality: ImageQuality, /, tried: Sequence[AnalysisPlan] = ()) -> AnalysisPlan:
+        return rule_plan(quality, self.settings, tried)
 
 
 class RunnablePlanner:
     """Planner adapter over a LangChain runnable chain."""
 
-    def __init__(self, runnable: Runnable[ImageQuality, AnalysisPlan]):
+    def __init__(self, runnable: Runnable[PlanRequest, AnalysisPlan]):
         self.runnable = runnable
 
-    def invoke(self, quality: ImageQuality, /) -> AnalysisPlan:
-        return self.runnable.invoke(quality)
+    def invoke(self, quality: ImageQuality, /, tried: Sequence[AnalysisPlan] = ()) -> AnalysisPlan:
+        return self.runnable.invoke(PlanRequest.of(quality, tried))
 
 
 def build_chat_model(settings: Settings):
@@ -66,20 +84,29 @@ def build_chat_model(settings: Settings):
 
 def build_planner(settings: Settings) -> RunnablePlanner:
     tool = StructuredTool.from_function(
-        func=lambda quality: rule_plan(ImageQuality.model_validate(quality), settings),
+        func=lambda quality, tried: rule_plan(
+            ImageQuality.model_validate(quality),
+            settings,
+            [AnalysisPlan.model_validate(plan) for plan in tried],
+        ),
         name="select_preprocessing",
-        description="Select safe preprocessing using measured image quality.",
+        description="Select safe preprocessing using measured image quality and tried plans.",
     )
 
-    def rules(quality: ImageQuality) -> AnalysisPlan:
-        return tool.invoke({"quality": quality.model_dump()})
+    def rules(request: PlanRequest) -> AnalysisPlan:
+        return tool.invoke(
+            {
+                "quality": request["quality"].model_dump(),
+                "tried": [plan.model_dump() for plan in request["tried"]],
+            }
+        )
 
     if settings.planner_provider == "rules":
         return RunnablePlanner(RunnableLambda(rules))
 
-    def fallback(quality: ImageQuality) -> AnalysisPlan:
+    def fallback(request: PlanRequest) -> AnalysisPlan:
         logger.warning("planner_fallback provider=%s", settings.planner_provider)
-        plan = rule_plan(quality, settings)
+        plan = rule_plan(request["quality"], settings, request["tried"])
         return plan.model_copy(
             update={
                 "provider": "rules_fallback",
@@ -97,8 +124,14 @@ def build_planner(settings: Settings) -> RunnablePlanner:
             raise
         return RunnablePlanner(RunnableLambda(fallback))
 
-    def prompt_input(quality: ImageQuality) -> dict[str, str]:
-        return {"quality": quality.model_dump_json()}
+    def prompt_input(request: PlanRequest) -> dict[str, str]:
+        tried = [
+            plan.model_dump(include={"denoise", "enhance_contrast"}) for plan in request["tried"]
+        ]
+        return {
+            "quality": request["quality"].model_dump_json(),
+            "tried": str(tried) if tried else "none",
+        }
 
     def label_provider(plan: AnalysisPlan) -> AnalysisPlan:
         return plan.model_copy(update={"provider": settings.planner_provider})

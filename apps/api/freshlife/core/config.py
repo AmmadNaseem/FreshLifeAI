@@ -90,6 +90,27 @@ class Settings(BaseSettings):
     course_preview_size: int = Field(ge=128, le=512)
     course_max_keypoints: int = Field(ge=10, le=500)
     course_frequency_sigma: float = Field(gt=0, le=128)
+    # Spoilage map: occlusion sensitivity over the classifier plus LAB defect outlines.
+    spoilage_map_enabled: bool
+    spoilage_map_size: int = Field(ge=64, le=1024)
+    spoilage_map_grid: int = Field(ge=2, le=16)
+    spoilage_map_window: int = Field(ge=1, le=8)
+    spoilage_map_heat_scale: float = Field(gt=0, le=20)
+    spoilage_map_alpha: float = Field(gt=0, le=1)
+    spoilage_map_outline_fill: float = Field(ge=0, le=1)
+    spoilage_map_jpeg_quality: int = Field(ge=1, le=100)
+    spoilage_map_background_distance: float = Field(gt=0)
+    spoilage_map_shadow_lightness: float = Field(gt=0)
+    spoilage_map_lightness_drop: float = Field(gt=0)
+    spoilage_map_color_distance: float = Field(gt=0)
+    spoilage_map_texture_threshold: float = Field(gt=0)
+    spoilage_map_min_region_fraction: float = Field(gt=0, lt=1)
+    spoilage_map_max_regions: int = Field(ge=1, le=50)
+    # LangGraph agent: total plan-classify-verify passes when verification is uncertain.
+    agent_max_attempts: int = Field(ge=1, le=4)
+    # Versioned, cited storage knowledge base, and who phrases the advice from it.
+    knowledge_path: Path
+    advice_writer: Literal["template", "llm"]
 
     @field_validator("local_host")
     @classmethod
@@ -98,7 +119,7 @@ class Settings(BaseSettings):
             raise ValueError("FRESHLIFE_LOCAL_HOST must be a loopback address, such as 127.0.0.1.")
         return value
 
-    @field_validator("model_path", "dataset_path")
+    @field_validator("model_path", "dataset_path", "knowledge_path")
     @classmethod
     def resolve_project_path(cls, value: Path) -> Path:
         return value if value.is_absolute() else ROOT / value

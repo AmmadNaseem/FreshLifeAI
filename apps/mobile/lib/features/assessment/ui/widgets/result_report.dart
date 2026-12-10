@@ -4,16 +4,21 @@ import 'package:flutter/services.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/studio_card.dart';
 import '../../domain/assessment.dart';
+import 'spoilage_map_card.dart';
 
 class ResultReport extends StatelessWidget {
   final Assessment report;
   final VoidCallback? onRetake;
   final VoidCallback? onGallery;
+
+  /// The uploaded photo, for the spoilage map's Photo / Heatmap toggle.
+  final Uint8List? preview;
   const ResultReport({
     super.key,
     required this.report,
     this.onRetake,
     this.onGallery,
+    this.preview,
   });
 
   Future<void> _copy(BuildContext context) async {
@@ -23,7 +28,10 @@ class ResultReport extends StatelessWidget {
         '${report.explanationSummary ?? ''}\n'
         '${report.verificationChecks.map((check) => '${check.title}: ${check.passed ? 'Passed' : 'Needs review'}. ${check.detail}').join('\n')}\n'
         '${report.nextStep ?? ''}\n${report.modelBasis ?? ''}\n'
-        '${report.storageAdvice ?? ''}\n${report.notes.join('\n')}';
+        '${report.storageAdvice ?? ''}\n'
+        '${report.storage?.citations.map((c) => '${c.title}: ${c.url}').join('\n') ?? ''}\n'
+        '${report.agentTrace.map((step) => 'Attempt ${step.attempt} (${step.planLabel}): ${step.outcome.label}').join('\n')}\n'
+        '${report.notes.join('\n')}';
     await Clipboard.setData(ClipboardData(text: text));
     if (context.mounted) {
       ScaffoldMessenger.of(context)
@@ -161,6 +169,10 @@ class ResultReport extends StatelessWidget {
             ),
           ),
         ],
+        if (report.spoilageMap case final map?) ...[
+          const SizedBox(height: 16),
+          SpoilageMapCard(map: map, preview: preview),
+        ],
         if (report.prediction != null) ...[
           const SizedBox(height: 16),
           StudioCard(
@@ -187,7 +199,7 @@ class ResultReport extends StatelessWidget {
                         Text(basis, style: const TextStyle(height: 1.6)),
                         const SizedBox(height: 12),
                         const Text(
-                          'These features do not identify which pixels caused this prediction. Brown-pixel measurements are separate observations, not a model explanation.',
+                          'These features do not identify which pixels caused this prediction; the spoilage map, when shown, does that by covering areas and re-classifying. Brown-pixel measurements are separate observations, not a model explanation.',
                           style: TextStyle(color: AppTheme.muted, height: 1.5),
                         ),
                       ],
@@ -249,22 +261,55 @@ class ResultReport extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Text(
-                report.storageAdvice ??
-                    'Storage advice is available after a reliable assessment.',
-                style: const TextStyle(height: 1.7),
-              ),
-              if (report.storageAdvice != null)
-                const Padding(
-                  padding: EdgeInsets.only(top: 12),
-                  child: Text(
-                    'General handling guidance · consult USDA FoodKeeper for item-specific advice.',
-                    style: TextStyle(color: AppTheme.muted, fontSize: 12),
+              if (report.storage case final storage?) ...[
+                if (storage.action case final action?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Chip(
+                      label: Text(action.label),
+                      backgroundColor: _actionColor(action),
+                    ),
                   ),
+                Text(storage.advice, style: const TextStyle(height: 1.7)),
+                if (storage.grounded)
+                  ..._groundedAdvice(storage)
+                else
+                  const Padding(
+                    padding: EdgeInsets.only(top: 12),
+                    child: Text(
+                      'General handling guidance · consult USDA FoodKeeper for item-specific advice.',
+                      style: TextStyle(color: AppTheme.muted, fontSize: 12),
+                    ),
+                  ),
+              ] else
+                const Text(
+                  'Storage advice is available after a reliable assessment.',
+                  style: TextStyle(height: 1.7),
                 ),
             ],
           ),
         ),
+        if (report.agentTrace.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          StudioCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'What the agent tried',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'When a result is uncertain, the agent re-plans with different '
+                  'preprocessing and classifies again.',
+                  style: TextStyle(color: AppTheme.muted, height: 1.5),
+                ),
+                ...report.agentTrace.map(_agentStep),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         ExpansionTile(
           title: const Text('Analysis steps & limitations'),
@@ -290,6 +335,100 @@ class ResultReport extends StatelessWidget {
       ],
     );
   }
+
+  static Color _actionColor(AdviceAction action) => switch (action) {
+    AdviceAction.store => AppTheme.lime.withValues(alpha: 0.25),
+    AdviceAction.useSoon => const Color(0xffffcf88).withValues(alpha: 0.35),
+    AdviceAction.discard => const Color(0xffff8a7a).withValues(alpha: 0.35),
+  };
+
+  List<Widget> _groundedAdvice(StorageGuidance storage) => [
+    const SizedBox(height: 8),
+    if (storage.location case final location?) _measurement('Where', location),
+    ...storage.shelfLife.map(
+      (item) => _measurement(_capitalize(item.place), item.duration),
+    ),
+    if (storage.idealTemperature case final temperature?)
+      _measurement('Ideal storage', temperature),
+    if (storage.ethylene case final ethylene?)
+      _measurement('Ethylene', ethylene),
+    if (storage.keepApart case final keepApart?)
+      _measurement('Keep apart', keepApart),
+    ...storage.safety.indexed.map(
+      (entry) => Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          '${entry.$1 + 1}. ${entry.$2}',
+          style: const TextStyle(height: 1.5),
+        ),
+      ),
+    ),
+    const SizedBox(height: 12),
+    const Text('Sources', style: TextStyle(fontWeight: FontWeight.w600)),
+    ...storage.citations.map(
+      (citation) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: SelectableText(
+          '${citation.title}\n${citation.url}',
+          style: const TextStyle(
+            color: AppTheme.muted,
+            fontSize: 12,
+            height: 1.5,
+          ),
+        ),
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        'Knowledge base ${storage.knowledgeVersion ?? ''} · wording: '
+        '${storage.phrasedBy == 'template' ? 'template' : '${storage.phrasedBy} (LLM)'}',
+        style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+      ),
+    ),
+  ];
+
+  static String _capitalize(String value) =>
+      value.isEmpty ? value : value[0].toUpperCase() + value.substring(1);
+
+  Widget _agentStep(AgentStep step) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          step.outcome == AgentOutcome.verified
+              ? Icons.check_circle_outline
+              : Icons.replay,
+          color: step.selected ? AppTheme.lime : AppTheme.muted,
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Attempt ${step.attempt} · ${step.planLabel} · ${step.outcome.label}'
+                '${step.selected ? ' · reported' : ''}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              if (step.prediction case final prediction?)
+                Text(
+                  '${prediction.produce} · ${prediction.freshness} · '
+                  '${(prediction.confidence * 100).toStringAsFixed(1)}% confidence',
+                  style: const TextStyle(height: 1.5),
+                ),
+              if (step.failedChecks.isNotEmpty)
+                Text(
+                  'Needs review: ${step.failedChecks.map((id) => id.replaceAll('_', ' ')).join(', ')}',
+                  style: const TextStyle(color: AppTheme.muted, height: 1.5),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget _verificationCheck(DecisionCheck check) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),

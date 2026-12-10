@@ -5,7 +5,7 @@ import numpy as np
 
 from freshlife.core.config import Settings
 from freshlife.domain.models import Prediction
-from freshlife.infrastructure.vision.features import extract_features
+from freshlife.infrastructure.vision.features import extract_feature_batch, extract_features
 
 
 class Classifier:
@@ -51,6 +51,15 @@ class Classifier:
             alternatives={str(model.classes_[i]): float(values[i]) for i in order[:3]},
             basis=self.feature_basis(),
         )
+
+    def spoilage_scores(self, images: list[np.ndarray]) -> np.ndarray:
+        """P(Semi-fresh or Rotten) for each image, summed over every produce class."""
+        if self.bundle is None:
+            raise RuntimeError("No classifier artifact is loaded.")
+        model = self.bundle["model"]
+        spoiled = np.array([not str(label).endswith("|Fresh") for label in model.classes_])
+        values = model.predict_proba(extract_feature_batch(images, self.settings))
+        return values[:, spoiled].sum(axis=1)
 
     def feature_basis(self) -> str:
         mode = self.settings.feature_mode

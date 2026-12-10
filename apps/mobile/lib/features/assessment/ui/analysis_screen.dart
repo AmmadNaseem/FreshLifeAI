@@ -147,6 +147,7 @@ class AnalysisScreen extends ConsumerWidget {
                 if (analysis.report case final report?)
                   ResultReport(
                     report: report,
+                    preview: analysis.preview,
                     onRetake: () => context.pop(ImageSource.camera),
                     onGallery: () => context.pop(ImageSource.gallery),
                   ),

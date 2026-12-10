@@ -1,6 +1,6 @@
 """Small interfaces owned by the use case, implemented by adapters."""
 
-from collections.abc import Callable
+from collections.abc import Sequence
 from typing import Protocol
 
 import numpy as np
@@ -11,8 +11,10 @@ from freshlife.domain.models import (
     ImageQuality,
     Inspection,
     InspectionVisuals,
+    KnowledgeEntry,
     Prediction,
     ProduceCheck,
+    SpoilageMap,
     StorageGuidance,
 )
 
@@ -29,10 +31,24 @@ class ProduceGate(Protocol):
 
 
 class Planner(Protocol):
-    def invoke(self, quality: ImageQuality, /) -> AnalysisPlan: ...
+    def invoke(
+        self, quality: ImageQuality, /, tried: Sequence[AnalysisPlan] = ()
+    ) -> AnalysisPlan: ...
 
 
-StorageProvider = Callable[[str], StorageGuidance]
+class StorageKnowledge(Protocol):
+    """Versioned, cited storage facts for each produce class."""
+
+    def lookup(self, produce: str) -> KnowledgeEntry | None: ...
+
+
+class AdviceWriter(Protocol):
+    """Rewords knowledge-base facts into readable advice; must not add facts."""
+
+    @property
+    def name(self) -> str: ...
+
+    def phrase(self, guidance: StorageGuidance) -> str: ...
 
 
 class ImageProcessor(Protocol):
@@ -53,3 +69,18 @@ class InspectionRenderer(Protocol):
 
 class CourseLabRunner(Protocol):
     def run(self, content: bytes, second: bytes | None = None) -> CourseLab: ...
+
+
+class SpoilageScorer(Protocol):
+    """Scores images by the classifier's probability that the produce is not Fresh."""
+
+    @property
+    def ready(self) -> bool: ...
+
+    def spoilage_scores(self, images: list[np.ndarray]) -> np.ndarray: ...
+
+
+class SpoilageExplainer(Protocol):
+    def explain(
+        self, original: np.ndarray, processed: np.ndarray, prediction: Prediction
+    ) -> SpoilageMap | None: ...

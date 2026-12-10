@@ -48,10 +48,126 @@ class DecisionExplanation(BaseModel):
     mirrored_prediction: Prediction | None = None
 
 
+class Citation(BaseModel):
+    id: str
+    title: str
+    url: str
+
+
+class ShelfLife(BaseModel):
+    place: str
+    duration: str
+    note: str | None = None
+    source: str
+
+
+class TemperatureRange(BaseModel):
+    min_c: float
+    max_c: float
+    humidity: str | None = None
+    note: str | None = None
+    source: str
+
+
+class SourcedNote(BaseModel):
+    note: str
+    source: str
+
+
+class FoodKeeperEntry(BaseModel):
+    id: int
+    name: str
+    category: str
+
+
+class ProduceFacts(BaseModel):
+    """One knowledge-base entry: every value names the source it was copied from."""
+
+    produce: str
+    foodkeeper: FoodKeeperEntry | None = None
+    storage_location: str
+    shelf_life: list[ShelfLife]
+    ideal_temperature: TemperatureRange | None = None
+    ethylene: SourcedNote | None = None
+    keep_apart: SourcedNote | None = None
+
+
+AdviceAction = Literal["store", "use_soon", "discard"]
+
+
+class FreshnessRule(BaseModel):
+    action: AdviceAction
+    guidance: str
+
+
+class KnowledgeEntry(BaseModel):
+    """Everything the knowledge base knows that applies to one produce class."""
+
+    version: str
+    facts: ProduceFacts
+    freshness: dict[str, FreshnessRule]
+    rotten_safety: list[str]
+    rotten_safety_source: str
+    citations: dict[str, Citation]
+
+
 class StorageGuidance(BaseModel):
+    # Original fields, kept for older clients: advice is the readable summary.
     advice: str
     source: str
     source_url: str
+    # Item- and freshness-specific facts from the versioned knowledge base.
+    produce: str | None = None
+    freshness: str | None = None
+    action: AdviceAction | None = None
+    freshness_guidance: str | None = None
+    location: str | None = None
+    shelf_life: list[ShelfLife] = Field(default_factory=list)
+    ideal_temperature: str | None = None
+    ethylene: str | None = None
+    keep_apart: str | None = None
+    safety: list[str] = Field(default_factory=list)
+    citations: list[Citation] = Field(default_factory=list)
+    phrased_by: str = "template"
+    knowledge_version: str | None = None
+
+
+class AgentStep(BaseModel):
+    """One pass of the agent's plan, preprocess, classify and verify loop."""
+
+    attempt: int = Field(ge=1)
+    plan: AnalysisPlan
+    prediction: Prediction | None = None
+    outcome: Literal["verified", "uncertain", "model_unavailable"]
+    failed_checks: list[str] = Field(default_factory=list)
+    selected: bool = False
+
+
+class SpoilageRegion(BaseModel):
+    """A discoloured area; box coordinates are fractions of the overlay size."""
+
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    width: float = Field(ge=0, le=1)
+    height: float = Field(ge=0, le=1)
+    area_percent: float = Field(ge=0, le=100)
+    model_evidence: float = Field(ge=0, le=1)
+
+
+class SpoilageMap(BaseModel):
+    """Where the classifier finds spoilage evidence, and how much area looks discoloured."""
+
+    method: str
+    target: str
+    overlay: str
+    width: int
+    height: int
+    baseline_score: float = Field(ge=0, le=1)
+    peak_evidence: float = Field(ge=0, le=1)
+    affected_area_percent: float | None = Field(default=None, ge=0, le=100)
+    regions: list[SpoilageRegion] = Field(default_factory=list)
+    legend: str
+    notes: list[str] = Field(default_factory=list)
 
 
 class Assessment(BaseModel):
@@ -67,6 +183,8 @@ class Assessment(BaseModel):
     notes: list[str] = Field(default_factory=list)
     model_mode: str
     explanation: DecisionExplanation | None = None
+    spoilage_map: SpoilageMap | None = None
+    agent_trace: list[AgentStep] = Field(default_factory=list)
 
 
 class Comparison(BaseModel):

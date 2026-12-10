@@ -29,9 +29,19 @@
   <div class="alert" role="alert"><fl-icon name="warning" />{{ state.error() }}</div>
 }
 @if (state.busy()) {
-  <div class="processing-banner" role="status">
-    <span class="spinner"></span>
-    <div>
+  <div class="processing-banner" role="status" aria-live="polite">
+    <div class="pb-grid" aria-hidden="true"></div>
+    <div class="pb-sweep" aria-hidden="true"></div>
+    <div class="pb-core" aria-hidden="true">
+      <span class="pb-ring"></span>
+      <span class="pb-ring pb-ring-inner"></span>
+      <span class="pb-orbit"><i></i></span>
+      <span class="pb-dot"></span>
+    </div>
+    <div class="pb-body">
+      <span class="pb-eyebrow">{{
+        state.stage() === 'upload' ? 'VISION STUDIO · QUALITY SCAN' : 'VISION STUDIO · PIPELINE'
+      }}</span>
       <strong>{{
         state.stage() === 'upload' ? 'Inspecting your image' : 'Running the vision pipeline'
       }}</strong>
@@ -42,8 +52,19 @@
             : 'Extracting features, classifying produce and checking prediction consistency.'
         }}
       </p>
+      <ol class="pb-steps" aria-hidden="true">
+        @for (
+          step of state.stage() === 'upload'
+            ? ['Focus', 'Illumination', 'Noise']
+            : ['Features', 'Classify', 'Verify', 'Spoilage map'];
+          track step
+        ) {
+          <li [style.--i]="$index">{{ step }}</li>
+        }
+      </ol>
+      <div class="pb-track" aria-hidden="true"><span></span></div>
     </div>
-    <span class="mono">PROCESSING</span>
+    <span class="pb-status"><i aria-hidden="true"></i>PROCESSING</span>
   </div>
 }
 @if (state.stage() === 'upload') {

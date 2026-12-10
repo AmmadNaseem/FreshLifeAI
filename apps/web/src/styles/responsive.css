@@ -557,12 +557,17 @@
   }
   .processing-banner {
     padding: 17px;
-    gap: 12px;
+    gap: 14px;
+    align-items: flex-start;
   }
   .processing-banner p {
     font-size: 0.875rem;
   }
-  .processing-banner > .mono {
+  .pb-core {
+    width: 44px;
+    height: 44px;
+  }
+  .processing-banner > .pb-status {
     display: none;
   }
   .quality-layout {

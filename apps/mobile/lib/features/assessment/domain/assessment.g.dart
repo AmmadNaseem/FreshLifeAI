@@ -108,11 +108,67 @@ Map<String, dynamic> _$DecisionExplanationToJson(
   'mirrored_prediction': instance.mirroredPrediction?.toJson(),
 };
 
+_Citation _$CitationFromJson(Map<String, dynamic> json) => _Citation(
+  id: json['id'] as String? ?? '',
+  title: json['title'] as String? ?? '',
+  url: json['url'] as String? ?? '',
+);
+
+Map<String, dynamic> _$CitationToJson(_Citation instance) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'url': instance.url,
+};
+
+_ShelfLife _$ShelfLifeFromJson(Map<String, dynamic> json) => _ShelfLife(
+  place: json['place'] as String? ?? '',
+  duration: json['duration'] as String? ?? '',
+  note: json['note'] as String?,
+  source: json['source'] as String? ?? '',
+);
+
+Map<String, dynamic> _$ShelfLifeToJson(_ShelfLife instance) =>
+    <String, dynamic>{
+      'place': instance.place,
+      'duration': instance.duration,
+      'note': instance.note,
+      'source': instance.source,
+    };
+
 _StorageGuidance _$StorageGuidanceFromJson(Map<String, dynamic> json) =>
     _StorageGuidance(
       advice: json['advice'] as String,
       source: json['source'] as String?,
       sourceUrl: json['source_url'] as String?,
+      produce: json['produce'] as String?,
+      freshness: json['freshness'] as String?,
+      action: $enumDecodeNullable(
+        _$AdviceActionEnumMap,
+        json['action'],
+        unknownValue: JsonKey.nullForUndefinedEnumValue,
+      ),
+      freshnessGuidance: json['freshness_guidance'] as String?,
+      location: json['location'] as String?,
+      shelfLife:
+          (json['shelf_life'] as List<dynamic>?)
+              ?.map((e) => ShelfLife.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <ShelfLife>[],
+      idealTemperature: json['ideal_temperature'] as String?,
+      ethylene: json['ethylene'] as String?,
+      keepApart: json['keep_apart'] as String?,
+      safety:
+          (json['safety'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      citations:
+          (json['citations'] as List<dynamic>?)
+              ?.map((e) => Citation.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <Citation>[],
+      phrasedBy: json['phrased_by'] as String? ?? 'template',
+      knowledgeVersion: json['knowledge_version'] as String?,
     );
 
 Map<String, dynamic> _$StorageGuidanceToJson(_StorageGuidance instance) =>
@@ -120,7 +176,120 @@ Map<String, dynamic> _$StorageGuidanceToJson(_StorageGuidance instance) =>
       'advice': instance.advice,
       'source': instance.source,
       'source_url': instance.sourceUrl,
+      'produce': instance.produce,
+      'freshness': instance.freshness,
+      'action': _$AdviceActionEnumMap[instance.action],
+      'freshness_guidance': instance.freshnessGuidance,
+      'location': instance.location,
+      'shelf_life': instance.shelfLife.map((e) => e.toJson()).toList(),
+      'ideal_temperature': instance.idealTemperature,
+      'ethylene': instance.ethylene,
+      'keep_apart': instance.keepApart,
+      'safety': instance.safety,
+      'citations': instance.citations.map((e) => e.toJson()).toList(),
+      'phrased_by': instance.phrasedBy,
+      'knowledge_version': instance.knowledgeVersion,
     };
+
+const _$AdviceActionEnumMap = {
+  AdviceAction.store: 'store',
+  AdviceAction.useSoon: 'use_soon',
+  AdviceAction.discard: 'discard',
+};
+
+_SpoilageRegion _$SpoilageRegionFromJson(Map<String, dynamic> json) =>
+    _SpoilageRegion(
+      x: (json['x'] as num?)?.toDouble() ?? 0,
+      y: (json['y'] as num?)?.toDouble() ?? 0,
+      width: (json['width'] as num?)?.toDouble() ?? 0,
+      height: (json['height'] as num?)?.toDouble() ?? 0,
+      areaPercent: (json['area_percent'] as num?)?.toDouble() ?? 0,
+      modelEvidence: (json['model_evidence'] as num?)?.toDouble() ?? 0,
+    );
+
+Map<String, dynamic> _$SpoilageRegionToJson(_SpoilageRegion instance) =>
+    <String, dynamic>{
+      'x': instance.x,
+      'y': instance.y,
+      'width': instance.width,
+      'height': instance.height,
+      'area_percent': instance.areaPercent,
+      'model_evidence': instance.modelEvidence,
+    };
+
+_SpoilageMap _$SpoilageMapFromJson(Map<String, dynamic> json) => _SpoilageMap(
+  method: json['method'] as String? ?? '',
+  target: json['target'] as String? ?? 'Semi-fresh or Rotten',
+  overlay: json['overlay'] as String,
+  width: (json['width'] as num?)?.toInt() ?? 0,
+  height: (json['height'] as num?)?.toInt() ?? 0,
+  baselineScore: (json['baseline_score'] as num?)?.toDouble() ?? 0,
+  peakEvidence: (json['peak_evidence'] as num?)?.toDouble() ?? 0,
+  affectedAreaPercent: (json['affected_area_percent'] as num?)?.toDouble(),
+  regions:
+      (json['regions'] as List<dynamic>?)
+          ?.map((e) => SpoilageRegion.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <SpoilageRegion>[],
+  legend: json['legend'] as String? ?? '',
+  notes:
+      (json['notes'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+);
+
+Map<String, dynamic> _$SpoilageMapToJson(_SpoilageMap instance) =>
+    <String, dynamic>{
+      'method': instance.method,
+      'target': instance.target,
+      'overlay': instance.overlay,
+      'width': instance.width,
+      'height': instance.height,
+      'baseline_score': instance.baselineScore,
+      'peak_evidence': instance.peakEvidence,
+      'affected_area_percent': instance.affectedAreaPercent,
+      'regions': instance.regions.map((e) => e.toJson()).toList(),
+      'legend': instance.legend,
+      'notes': instance.notes,
+    };
+
+_AgentStep _$AgentStepFromJson(Map<String, dynamic> json) => _AgentStep(
+  attempt: (json['attempt'] as num?)?.toInt() ?? 1,
+  plan: json['plan'] == null
+      ? const AnalysisPlan()
+      : AnalysisPlan.fromJson(json['plan'] as Map<String, dynamic>),
+  prediction: json['prediction'] == null
+      ? null
+      : Prediction.fromJson(json['prediction'] as Map<String, dynamic>),
+  outcome:
+      $enumDecodeNullable(
+        _$AgentOutcomeEnumMap,
+        json['outcome'],
+        unknownValue: AgentOutcome.uncertain,
+      ) ??
+      AgentOutcome.uncertain,
+  failedChecks:
+      (json['failed_checks'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  selected: json['selected'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$AgentStepToJson(_AgentStep instance) =>
+    <String, dynamic>{
+      'attempt': instance.attempt,
+      'plan': instance.plan.toJson(),
+      'prediction': instance.prediction?.toJson(),
+      'outcome': _$AgentOutcomeEnumMap[instance.outcome]!,
+      'failed_checks': instance.failedChecks,
+      'selected': instance.selected,
+    };
+
+const _$AgentOutcomeEnumMap = {
+  AgentOutcome.verified: 'verified',
+  AgentOutcome.uncertain: 'uncertain',
+  AgentOutcome.modelUnavailable: 'model_unavailable',
+};
 
 _Assessment _$AssessmentFromJson(Map<String, dynamic> json) => _Assessment(
   id: json['id'] as String? ?? '',
@@ -163,6 +332,14 @@ _Assessment _$AssessmentFromJson(Map<String, dynamic> json) => _Assessment(
       : DecisionExplanation.fromJson(
           json['explanation'] as Map<String, dynamic>,
         ),
+  spoilageMap: json['spoilage_map'] == null
+      ? null
+      : SpoilageMap.fromJson(json['spoilage_map'] as Map<String, dynamic>),
+  agentTrace:
+      (json['agent_trace'] as List<dynamic>?)
+          ?.map((e) => AgentStep.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <AgentStep>[],
 );
 
 Map<String, dynamic> _$AssessmentToJson(_Assessment instance) =>
@@ -179,6 +356,8 @@ Map<String, dynamic> _$AssessmentToJson(_Assessment instance) =>
       'notes': instance.notes,
       'model_mode': instance.modelMode,
       'explanation': instance.explanation?.toJson(),
+      'spoilage_map': instance.spoilageMap?.toJson(),
+      'agent_trace': instance.agentTrace.map((e) => e.toJson()).toList(),
     };
 
 const _$AssessmentStatusEnumMap = {
