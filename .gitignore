@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .env
 notebooks/training.env
+notebooks/tuning.env
 **/.ipynb_checkpoints/
 apps/web/public/config.json
 node_modules/

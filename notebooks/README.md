@@ -60,3 +60,42 @@ It does not modify the active API `.env`. For later deployment, copy all four
 values from `deployment.env` into the root `.env` and restart the backend. Both
 clients then use the same backend model without rebuilding. Preserve the pinned
 backbone revision. Only load joblib files produced locally or from trusted sources.
+
+## Appended tuning experiment
+
+The additional experiment starts at cell index 22, after all original learning
+cells. It preserves their source, outputs, and original model artifacts. Run only
+the extension in a fresh kernel with:
+
+```powershell
+.venv\Scripts\python.exe scripts/run_training_notebook.py --start-cell 22
+```
+
+Copy `tuning.env.example` to `tuning.env` for search overrides. The default search
+uses nine reproducible C/gamma candidates per variant, three stratified
+group-disjoint training folds, and three parallel workers. Hybrid candidates
+cover classical feature weights 0.05, 0.2 and 1.0, applied after block-wise
+standardization, with DINO weight fixed at 1.0. This is a bounded search rather
+than an exhaustive grid. Scaling and calibration never use validation/test data.
+
+Each completed candidate is saved under `artifacts/comparison-dinov2-small/tuning/`.
+Each variant's CV winner is calibrated and saved as `<mode>.joblib` before
+evaluation. Compatible checkpoints resume automatically. The extension compares
+all original/tuned variants by validation macro-F1 and saves a separate
+`best.joblib`, `comparison.json`, `comparison.csv`, charts, confusion matrices,
+and `deployment.env`. An original model remains the champion if tuning does not
+improve validation performance. Test scores never determine the winner.
+
+The final cells reload every tuned bundle through the backend classifier and
+upload a held-out image to an isolated FastAPI instance using the champion.
+The live API `.env` is unchanged. Since prior test results have been inspected,
+these incremental comparisons are exploratory; independent phone photos are
+needed for a fresh final evaluation.
+
+Completed tuning selected **hybrid C=100, gamma=0.001, classical weight=0.2,
+DINO weight=1.0**. Validation macro-F1 improved to **0.9503**; held-out test
+accuracy was **95.12%** and test macro-F1 **0.9505**. The original hybrid scored
+91.12% test accuracy and the original DINOv2 model 94.87%. Classical and DINOv2
+searches retained C=10/gamma=scale and reproduced their original scores.
+The selected bundle is `tuning/best.joblib`; its isolated API upload check
+returned a verified report. It has not replaced the active backend model.
