@@ -8,6 +8,35 @@ including Android 12+ launch screens and iOS assets. See
 and fully close/reopen the app to see native icon or splash changes; hot reload
 does not update them.
 
+## Architecture
+
+The app follows Flutter's recommended MVVM architecture, organised feature-first:
+
+```text
+lib/
+  app/            FreshLifeApp, go_router routes, start-up session (splash / welcome / workspace)
+  core/           config, theme, HTTP transport (ApiClient, ApiFailure), preferences
+  shared/widgets/ reusable presentation widgets
+  features/<name>/
+    data/         repositories (and services) – the source of truth
+    domain/       immutable freezed models for every API response
+    ui/           ViewModel (Riverpod Notifier) + View (widgets that only render state)
+```
+
+Features: `workspace` (tab shell and Home), `assessment` (single-photo analysis and
+report), `comparison`, `history`, `connection` (Settings / server address),
+`onboarding`, `course_lab` and `capture` (live camera and gallery picker).
+Riverpod provides dependency injection: tests override `apiClientProvider`,
+`serverProbeFactoryProvider` or a repository provider instead of passing objects
+through constructors.
+
+Models and view states use `freezed`/`json_serializable`. The generated
+`*.freezed.dart` and `*.g.dart` files are checked in; after changing a model run:
+
+```powershell
+dart run build_runner build
+```
+
 See [the project README](../../README.md) for API setup, model training and configuration.
 
 See [environment and mobile workflow](../../Docs/environment-and-mobile.md) for the

@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,9 +29,9 @@ void main() {
       if (Platform.isWindows) {
         final font = FontLoader('Roboto')
           ..addFont(
-            File(
-              'C:/Windows/Fonts/segoeui.ttf',
-            ).readAsBytes().then((bytes) => ByteData.sublistView(bytes)),
+            File('C:/Windows/Fonts/segoeui.ttf')
+                .readAsBytes()
+                .then((bytes) => ByteData.sublistView(bytes)),
           );
         await font.load();
       }
@@ -39,7 +41,9 @@ void main() {
     });
     final boundaryKey = GlobalKey();
     await tester.pumpWidget(
-      RepaintBoundary(key: boundaryKey, child: const FreshLifeApp()),
+      ProviderScope(
+        child: RepaintBoundary(key: boundaryKey, child: const FreshLifeApp()),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.runAsync(
@@ -60,9 +64,8 @@ void main() {
         if (bytes == null) throw StateError('Preview could not be encoded.');
         final directory = Directory('build/previews')
           ..createSync(recursive: true);
-        await File(
-          '${directory.path}/$name.png',
-        ).writeAsBytes(bytes.buffer.asUint8List());
+        await File('${directory.path}/$name.png')
+            .writeAsBytes(bytes.buffer.asUint8List());
         image.dispose();
       });
     }

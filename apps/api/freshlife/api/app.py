@@ -25,7 +25,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         application.state.settings = config
         produce_gate = build_gate(config)
         application.state.pipeline = build_pipeline(config, produce_gate)
-        application.state.model_ready = application.state.pipeline.classifier.ready
         application.state.inspector = build_inspector(config, produce_gate)
         application.state.course_lab = build_course_lab(config)
         application.state.inference_slots = asyncio.Semaphore(config.inference_concurrency)

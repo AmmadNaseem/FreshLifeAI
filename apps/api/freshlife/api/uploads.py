@@ -7,18 +7,27 @@ from typing import TypeVar
 from fastapi import HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
+from freshlife.api.dependencies import get_app_settings, get_inference_slots
 from freshlife.application.produce import NotProduceError
 
 T = TypeVar("T")
 logger = logging.getLogger(__name__)
 
 
+async def read_limited(
+    file: UploadFile, limit: int, detail: str = "Image exceeds the upload limit."
+) -> bytes:
+    content = await file.read(limit + 1)
+    if len(content) > limit:
+        raise HTTPException(status_code=413, detail=detail)
+    return content
+
+
 async def process_upload(file: UploadFile, request: Request, operation: Callable[[bytes], T]) -> T:
+    """Read, bound and analyze one upload, then close it exactly once."""
     try:
-        content = await file.read(request.app.state.settings.max_upload_bytes + 1)
-        if len(content) > request.app.state.settings.max_upload_bytes:
-            raise HTTPException(status_code=413, detail="Image exceeds the upload limit.")
-        async with request.app.state.inference_slots:
+        content = await read_limited(file, get_app_settings(request).max_upload_bytes)
+        async with get_inference_slots(request):
             return await run_in_threadpool(operation, content)
     except NotProduceError as error:
         # Clients use the header to offer "choose another photo" instead of "retry".

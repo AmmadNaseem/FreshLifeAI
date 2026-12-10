@@ -1,19 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/produce_screen.dart';
-import 'core/config/app_config.dart';
-import 'core/theme/app_theme.dart';
+import 'app/app.dart';
 
-void main() => runApp(const FreshLifeApp());
+export 'app/app.dart' show FreshLifeApp;
 
-class FreshLifeApp extends StatelessWidget {
-  const FreshLifeApp({super.key});
-
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: AppConfig.appName,
-    debugShowCheckedModeBanner: false,
-    theme: AppTheme.theme,
-    home: const ProduceScreen(),
-  );
-}
+void main() => runApp(const ProviderScope(child: FreshLifeApp()));

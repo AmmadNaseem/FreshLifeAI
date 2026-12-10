@@ -313,6 +313,12 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 17px;
 }
+.lab-output {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 16px;
+}
 .visualization-grid figure {
   margin: 0;
   border: 1px solid #e1e7d8;

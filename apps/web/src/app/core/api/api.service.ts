@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Assessment, Comparison, Health, Inspection } from '../models/assessment';
+import { LabResult } from '../models/course-lab';
 import { RuntimeConfigService } from '../services/runtime-config.service';
 
 @Injectable({ providedIn: 'root' })
@@ -29,5 +30,12 @@ export class ApiService {
     data.append('first', first);
     data.append('second', second);
     return this.http.post<Comparison>(`${this.config.apiBaseUrl}/comparisons`, data);
+  }
+
+  courseLab(file: File, second?: File | null) {
+    const data = new FormData();
+    data.append('file', file);
+    if (second) data.append('second', second);
+    return this.http.post<LabResult>(`${this.config.apiBaseUrl}/course-lab`, data);
   }
 }

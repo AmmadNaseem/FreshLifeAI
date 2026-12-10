@@ -16,6 +16,7 @@ import { ReportCardComponent } from '../../shared/components/report-card.compone
     UploadComponent,
     ReportCardComponent,
   ],
+  providers: [AnalysisStore],
   templateUrl: './analysis.component.html',
 })
 export class AnalysisComponent {

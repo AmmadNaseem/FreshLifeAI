@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/core/theme/app_theme.dart';
-import 'package:freshlife_mobile/models/assessment.dart';
-import 'package:freshlife_mobile/widgets/result_report.dart';
+import 'package:freshlife_mobile/features/assessment/domain/assessment.dart';
+import 'package:freshlife_mobile/features/assessment/ui/widgets/result_report.dart';
 
 void main() {
   testWidgets('Uncertain report shows the failed check at enlarged text size', (
@@ -12,7 +12,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final report = Assessment({
+    final report = Assessment.fromJson({
       'id': 'explanation-test',
       'status': 'uncertain',
       'prediction': {
@@ -31,14 +31,12 @@ void main() {
           {
             'title': 'Original-image confidence',
             'passed': true,
-            'detail':
-                'Original-image confidence is 74.4%; at least 65.0% is required.',
+            'detail': 'Original-image confidence is 74.4%; at least 65.0% is required.',
           },
           {
             'title': 'Mirrored-image confidence',
             'passed': false,
-            'detail':
-                'Mirrored-image confidence is 58.0%; at least 65.0% is required.',
+            'detail': 'Mirrored-image confidence is 58.0%; at least 65.0% is required.',
           },
         ],
       },
@@ -68,7 +66,7 @@ void main() {
   });
 
   test('Older saved reports do not invent verification checks', () {
-    const report = Assessment({'id': 'legacy', 'status': 'uncertain'});
+    final report = Assessment.fromJson({'id': 'legacy', 'status': 'uncertain'});
     expect(report.verificationChecks, isEmpty);
     expect(report.explanationSummary, isNull);
     expect(report.modelBasis, isNull);

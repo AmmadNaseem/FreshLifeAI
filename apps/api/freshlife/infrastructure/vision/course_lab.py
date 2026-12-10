@@ -14,6 +14,16 @@ def display(values: np.ndarray) -> np.ndarray:
     return cv2.normalize(values, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
 
 
+class OpenCVCourseLab:
+    """CourseLabRunner adapter bound to injected settings."""
+
+    def __init__(self, settings: Settings):
+        self.settings = settings
+
+    def run(self, content: bytes, second: bytes | None = None) -> CourseLab:
+        return run_lab(content, self.settings, second)
+
+
 def run_lab(content: bytes, settings: Settings, second: bytes | None = None) -> CourseLab:
     original = decode_image(content, settings)
     size = settings.course_preview_size

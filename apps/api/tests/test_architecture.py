@@ -2,17 +2,72 @@ import ast
 from pathlib import Path
 
 import numpy as np
+import pytest
 from fastapi.testclient import TestClient
 from test_pipeline import image_bytes
 
 from freshlife.api.app import create_app
+from freshlife.application.inspection import InspectionService
+from freshlife.core.bootstrap import build_inspector
 from freshlife.core.config import Settings
-from freshlife.infrastructure.vision.inspector import OpenCVInspector
+from freshlife.domain.models import AnalysisPlan, ImageQuality
+from freshlife.infrastructure.vision.inspector import OpenCVInspectionRenderer
+from freshlife.infrastructure.vision.processor import OpenCVProcessor
+
+ROOT = Path(__file__).parents[1] / "freshlife"
+
+# Each layer may import only the freshlife packages listed for it.
+ALLOWED_IMPORTS = {
+    "domain": ("freshlife.domain",),
+    "application": ("freshlife.domain", "freshlife.application"),
+    "infrastructure": ("freshlife.domain", "freshlife.infrastructure", "freshlife.core.config"),
+    "api": ("freshlife.domain", "freshlife.application", "freshlife.api", "freshlife.core"),
+}
+
+
+def modules_imported(source: Path) -> list[str]:
+    names = []
+    for node in ast.walk(ast.parse(source.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            names.append(node.module)
+        elif isinstance(node, ast.Import):
+            names.extend(alias.name for alias in node.names)
+    return [name for name in names if name.split(".")[0] == "freshlife"]
+
+
+def layer_sources(layer: str) -> list[Path]:
+    return sorted((ROOT / layer).rglob("*.py"))
+
+
+@pytest.mark.parametrize("layer", sorted(ALLOWED_IMPORTS))
+def test_layer_imports_only_allowed_packages(layer):
+    allowed = ALLOWED_IMPORTS[layer]
+    violations = [
+        f"{source.relative_to(ROOT)} imports {name}"
+        for source in layer_sources(layer)
+        for name in modules_imported(source)
+        if not any(name == prefix or name.startswith(prefix + ".") for prefix in allowed)
+    ]
+    assert violations == []
+
+
+def test_core_layers_never_read_global_settings():
+    for layer in ("domain", "application", "infrastructure"):
+        for source in layer_sources(layer):
+            assert "get_settings" not in source.read_text(encoding="utf-8"), source
+
+
+def test_only_providers_touch_application_state():
+    owners = {ROOT / "api/app.py", ROOT / "api/dependencies.py"}
+    for source in layer_sources("api"):
+        if source not in owners:
+            assert "app.state" not in source.read_text(encoding="utf-8"), source
 
 
 def test_inspection_returns_real_previews():
-    result = OpenCVInspector(Settings()).inspect(image_bytes())
+    result = build_inspector(Settings()).inspect(image_bytes())
     assert result.quality.acceptable
+    assert result.plan.provider == "rules"
     assert set(result.visualizations) == {
         "preprocessed",
         "hsv",
@@ -29,6 +84,23 @@ def test_inspection_returns_real_previews():
     )
 
 
+def test_inspection_plans_through_the_planner_port():
+    seen: list[ImageQuality] = []
+
+    class RecordingPlanner:
+        def invoke(self, quality: ImageQuality, /) -> AnalysisPlan:
+            seen.append(quality)
+            return AnalysisPlan(reason="test plan", provider="test")
+
+    settings = Settings()
+    service = InspectionService(
+        OpenCVProcessor(settings), RecordingPlanner(), OpenCVInspectionRenderer(), "classical"
+    )
+    result = service.inspect(image_bytes())
+    assert seen == [result.quality]
+    assert result.plan.provider == "test"
+
+
 def test_inspection_route_and_upload_limit(tmp_path):
     app = create_app(Settings(model_path=tmp_path / "missing.joblib", max_upload_bytes=100_000))
     with TestClient(app) as client:
@@ -43,15 +115,10 @@ def test_inspection_route_and_upload_limit(tmp_path):
         assert oversized.status_code == 413
 
 
-def test_application_does_not_import_implementations():
-    root = Path(__file__).parents[1] / "freshlife"
-    for layer in ("application", "domain"):
-        for source in (root / layer).rglob("*.py"):
-            imports = [
-                node.module or ""
-                for node in ast.walk(ast.parse(source.read_text()))
-                if isinstance(node, ast.ImportFrom)
-            ]
-            assert not any(
-                name.startswith(("freshlife.infrastructure", "freshlife.api")) for name in imports
-            )
+def test_health_reports_model_readiness_through_the_pipeline(tmp_path):
+    app = create_app(Settings(model_path=tmp_path / "missing.joblib"))
+    with TestClient(app) as client:
+        body = client.get("/api/v1/health").json()
+    assert body["status"] == "ok"
+    assert body["model_ready"] is False
+    assert {"feature_mode", "app_name", "planner_provider", "planner_configured"} <= body.keys()

@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:freshlife_mobile/screens/course_lab_screen.dart';
-import 'package:freshlife_mobile/services/api_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freshlife_mobile/core/network/api_client.dart';
+import 'package:freshlife_mobile/features/course_lab/data/course_lab_repository.dart';
+import 'package:freshlife_mobile/features/course_lab/ui/course_lab_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
@@ -26,7 +29,7 @@ void main() {
       client: MockClient((request) async => http.Response('{}', 200)),
     );
     addTearDown(api.close);
-    await api.courseLab(
+    await CourseLabRepository(api).explore(
       XFile.fromData(
         File('test_assets/produce.jpg').readAsBytesSync(),
         path: 'produce.jpg',
@@ -72,7 +75,12 @@ void main() {
         }),
       );
       addTearDown(api.close);
-      await tester.pumpWidget(MaterialApp(home: CourseLabScreen(api: api)));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [apiClientProvider.overrideWithValue(api)],
+          child: const MaterialApp(home: CourseLabScreen()),
+        ),
+      );
       await tester.tap(find.text('Gallery').first);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Explore techniques'));

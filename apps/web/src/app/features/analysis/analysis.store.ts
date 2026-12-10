@@ -9,7 +9,8 @@ import { HistoryService } from '../../core/services/history.service';
 export type AnalysisStage =
   'upload' | 'quality' | 'planner' | 'classical' | 'dino' | 'results' | 'verification';
 
-@Injectable({ providedIn: 'root' })
+/** Analysis page state. Provided by AnalysisComponent, so it resets on every visit. */
+@Injectable()
 export class AnalysisStore {
   private readonly api = inject(ApiService);
   private readonly history = inject(HistoryService);

@@ -1,7 +1,12 @@
-from fastapi import APIRouter, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Request, UploadFile
 
-from freshlife.api.dependencies import InspectorDependency, PipelineDependency
-from freshlife.api.uploads import process_upload
+from freshlife.api.dependencies import (
+    CourseLabDependency,
+    InspectorDependency,
+    PipelineDependency,
+    SettingsDependency,
+)
+from freshlife.api.uploads import process_upload, read_limited
 from freshlife.application.pipeline import compare
 from freshlife.domain.models import Assessment, Comparison, CourseLab, Inspection
 
@@ -9,30 +14,32 @@ router = APIRouter(prefix="/api/v1")
 
 
 @router.post("/course-lab", response_model=CourseLab, tags=["analysis"])
-async def course_lab(file: UploadFile, request: Request, second: UploadFile | None = None):
-    try:
-        later = None
-        if second is not None:
-            later = await second.read(request.app.state.settings.max_upload_bytes + 1)
-            if len(later) > request.app.state.settings.max_upload_bytes:
-                raise HTTPException(
-                    status_code=413, detail="Second image exceeds the upload limit."
-                )
-        return await process_upload(
-            file, request, lambda content: request.app.state.course_lab(content, second=later)
-        )
-    finally:
-        await file.close()
-        if second is not None:
+async def course_lab(
+    file: UploadFile,
+    request: Request,
+    lab: CourseLabDependency,
+    settings: SettingsDependency,
+    second: UploadFile | None = None,
+):
+    later = None
+    if second is not None:
+        try:
+            later = await read_limited(
+                second, settings.max_upload_bytes, "Second image exceeds the upload limit."
+            )
+        except BaseException:
+            await file.close()
+            raise
+        finally:
             await second.close()
+    return await process_upload(file, request, lambda content: lab.run(content, second=later))
 
 
 @router.get("/health", tags=["system"])
-def health(request: Request):
-    settings = request.app.state.settings
+def health(settings: SettingsDependency, pipeline: PipelineDependency):
     return {
         "status": "ok",
-        "model_ready": request.app.state.model_ready,
+        "model_ready": pipeline.model_ready,
         "feature_mode": settings.feature_mode,
         "app_name": settings.app_name,
         "planner_provider": settings.planner_provider,
@@ -57,8 +64,8 @@ async def comparison(
 ):
     try:
         a = await process_upload(first, request, pipeline.run)
-        b = await process_upload(second, request, pipeline.run)
-        return compare(a, b)
-    finally:
-        await first.close()
+    except BaseException:
         await second.close()
+        raise
+    b = await process_upload(second, request, pipeline.run)
+    return compare(a, b)

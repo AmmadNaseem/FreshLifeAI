@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:freshlife_mobile/services/api_client.dart';
+import 'package:freshlife_mobile/core/network/api_client.dart';
+import 'package:freshlife_mobile/features/assessment/data/assessment_repository.dart';
+import 'package:freshlife_mobile/features/assessment/domain/assessment.dart';
+import 'package:freshlife_mobile/features/connection/data/server_repository.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image_picker/image_picker.dart';
@@ -52,8 +55,8 @@ void main() {
       }),
     );
     addTearDown(client.close);
-    final result = await client.assess(image());
-    expect(result.status, 'verified');
+    final result = await AssessmentRepository(client).assess(image());
+    expect(result.status, AssessmentStatus.verified);
     expect(result.produce, 'Banana');
   });
 
@@ -70,7 +73,7 @@ void main() {
       );
       addTearDown(client.close);
       await expectLater(
-        client.assess(image()),
+        AssessmentRepository(client).assess(image()),
         throwsA(
           isA<ApiFailure>().having(
             (failure) => failure.message,
@@ -96,7 +99,7 @@ void main() {
     );
     addTearDown(client.close);
     await expectLater(
-      client.assess(image()),
+      AssessmentRepository(client).assess(image()),
       throwsA(
         isA<ApiFailure>()
             .having((failure) => failure.message, 'message', message)
@@ -113,7 +116,7 @@ void main() {
     );
     addTearDown(client.close);
     await expectLater(
-      client.assess(image()),
+      AssessmentRepository(client).assess(image()),
       throwsA(
         isA<ApiFailure>().having(
           (failure) => failure.message,
@@ -132,7 +135,7 @@ void main() {
     );
     addTearDown(client.close);
     await expectLater(
-      client.assess(image()),
+      AssessmentRepository(client).assess(image()),
       throwsA(
         isA<ApiFailure>().having(
           (failure) => failure.message,
@@ -153,7 +156,8 @@ void main() {
     );
     addTearDown(client.close);
     await expectLater(
-      client.assess(XFile.fromData(Uint8List(0), name: 'empty.jpg')),
+      AssessmentRepository(client)
+          .assess(XFile.fromData(Uint8List(0), name: 'empty.jpg')),
       throwsA(isA<ApiFailure>()),
     );
     expect(requests, 0);
@@ -167,7 +171,7 @@ void main() {
     );
     addTearDown(client.close);
     await expectLater(
-      client.health(),
+      ServerRepository.checkHealth(client),
       throwsA(
         isA<ApiFailure>().having(
           (failure) => failure.message,

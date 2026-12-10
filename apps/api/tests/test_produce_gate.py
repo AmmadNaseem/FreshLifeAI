@@ -5,10 +5,9 @@ from test_pipeline import image_bytes
 
 from freshlife.api.app import create_app
 from freshlife.application.produce import NOT_PRODUCE_MESSAGE, NotProduceError
-from freshlife.core.bootstrap import build_pipeline
+from freshlife.core.bootstrap import build_inspector, build_pipeline
 from freshlife.core.config import Settings
 from freshlife.domain.models import ProduceCheck
-from freshlife.infrastructure.vision.inspector import OpenCVInspector
 from freshlife.infrastructure.vision.produce_gate import OTHER, PRODUCE, build_produce_gate, decide
 
 
@@ -46,7 +45,7 @@ def test_accepted_image_continues(tmp_path):
 
 def test_inspection_rejects_non_produce(tmp_path):
     with pytest.raises(NotProduceError):
-        OpenCVInspector(settings(tmp_path), FakeGate(False)).inspect(image_bytes())
+        build_inspector(settings(tmp_path), FakeGate(False)).inspect(image_bytes())
 
 
 @pytest.mark.parametrize("endpoint", ["assessments", "inspections"])

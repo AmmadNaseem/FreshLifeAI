@@ -76,6 +76,13 @@ class Comparison(BaseModel):
     reason: str
 
 
+class InspectionVisuals(BaseModel):
+    """Rendered previews of a preprocessed image; internal to the inspection use case."""
+
+    visualizations: dict[str, str]
+    histogram: dict[str, list[float]]
+
+
 class Inspection(BaseModel):
     quality: ImageQuality
     plan: AnalysisPlan

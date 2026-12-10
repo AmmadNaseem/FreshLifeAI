@@ -1,8 +1,9 @@
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freshlife_mobile/core/theme/app_theme.dart';
-import 'package:freshlife_mobile/widgets/brand_splash.dart';
+import 'package:freshlife_mobile/shared/widgets/brand_splash.dart';
 import 'package:image/image.dart' as image;
 
 void main() {

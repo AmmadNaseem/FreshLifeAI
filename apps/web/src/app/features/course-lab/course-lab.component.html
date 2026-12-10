@@ -1,0 +1,78 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">CLASSICAL VISION / COURSE LAB</span>
+    <h1>See how computer vision works.</h1>
+    <p>Explore the techniques taught in class, their purpose, and real outputs from your images.</p>
+  </div>
+</div>
+<p class="info-message">
+  These demonstrations explain image processing. They do not add untrained features to the freshness
+  classifier. For optical flow, use two nearby frames of the same scene in time order.
+</p>
+<div class="comparison-inputs">
+  @for (label of frames; track label; let i = $index) {
+    <section class="panel">
+      <h2>{{ label }}</h2>
+      <fl-upload
+        [id]="'course-' + i"
+        [preview]="state.previews()[i]"
+        [disabled]="state.busy()"
+        (selected)="state.select($event, i)"
+      />
+    </section>
+  }
+</div>
+<div class="panel-bottom">
+  <button
+    type="button"
+    class="btn btn-primary"
+    [disabled]="!state.files()[0] || state.busy()"
+    (click)="state.run()"
+  >
+    {{ state.busy() ? 'Computing visual outputs…' : 'Explore techniques' }}
+  </button>
+  <button
+    type="button"
+    class="btn btn-outline"
+    [disabled]="state.busy() || !state.files()[1]"
+    (click)="state.clearSecond()"
+  >
+    Remove later frame
+  </button>
+</div>
+@if (state.error(); as error) {
+  <p role="alert" class="error-message">{{ error }}</p>
+}
+@if (state.result(); as lab) {
+  <p role="status">{{ lab.techniques.length }} technique outputs returned.</p>
+  <div class="visualization-grid">
+    @for (item of lab.techniques; track item.id) {
+      <article class="panel">
+        <h2>{{ item.title }}</h2>
+        <p><strong>Purpose:</strong> {{ item.purpose }}</p>
+        @if (item.image) {
+          <img
+            class="lab-output"
+            [src]="item.image"
+            [alt]="item.title + ': ' + item.interpretation"
+          />
+        }
+        <p>{{ item.interpretation }}</p>
+        @for (metric of item.metrics | keyvalue; track metric.key) {
+          <p>
+            <strong>{{ metric.key.replaceAll('_', ' ') }}:</strong> {{ metric.value }}
+          </p>
+        }
+        @if (item.status !== 'complete') {
+          <p class="status-pill">{{ item.status.replaceAll('_', ' ') }}</p>
+        }
+      </article>
+    }
+  </div>
+  <section class="panel">
+    <h2>Interpretation limits</h2>
+    @for (note of lab.notes; track note) {
+      <p>{{ note }}</p>
+    }
+  </section>
+}

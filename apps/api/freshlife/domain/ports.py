@@ -7,8 +7,10 @@ import numpy as np
 
 from freshlife.domain.models import (
     AnalysisPlan,
+    CourseLab,
     ImageQuality,
     Inspection,
+    InspectionVisuals,
     Prediction,
     ProduceCheck,
     StorageGuidance,
@@ -27,7 +29,7 @@ class ProduceGate(Protocol):
 
 
 class Planner(Protocol):
-    def invoke(self, quality: ImageQuality) -> AnalysisPlan: ...
+    def invoke(self, quality: ImageQuality, /) -> AnalysisPlan: ...
 
 
 StorageProvider = Callable[[str], StorageGuidance]
@@ -43,3 +45,11 @@ class ImageProcessor(Protocol):
 
 class ImageInspector(Protocol):
     def inspect(self, content: bytes) -> Inspection: ...
+
+
+class InspectionRenderer(Protocol):
+    def render(self, image: np.ndarray) -> InspectionVisuals: ...
+
+
+class CourseLabRunner(Protocol):
+    def run(self, content: bytes, second: bytes | None = None) -> CourseLab: ...

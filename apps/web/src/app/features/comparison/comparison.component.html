@@ -6,8 +6,8 @@
   </div>
   <span class="tag"><fl-icon name="compare" [size]="15" /> Quality comparison</span>
 </div>
-@if (error()) {
-  <div class="alert" role="alert">{{ error() }}</div>
+@if (state.error(); as error) {
+  <div class="alert" role="alert">{{ error }}</div>
 }
 <div class="comparison-inputs">
   @for (index of [0, 1]; track index) {
@@ -18,9 +18,9 @@
       </div>
       <fl-upload
         [id]="'comparison-' + index"
-        [preview]="previews()[index]"
-        [disabled]="busy()"
-        (selected)="select($event, index)"
+        [preview]="state.previews()[index]"
+        [disabled]="state.busy()"
+        (selected)="state.select($event, index)"
       />
     </section>
   }
@@ -30,13 +30,13 @@
   <button
     type="button"
     class="btn btn-primary"
-    [disabled]="!files[0] || !files[1] || busy()"
-    (click)="compare()"
+    [disabled]="!state.ready()"
+    (click)="state.compare()"
   >
-    {{ busy() ? 'Comparing your produce…' : 'Compare quality' }}<fl-icon name="arrow" />
+    {{ state.busy() ? 'Comparing your produce…' : 'Compare quality' }}<fl-icon name="arrow" />
   </button>
 </div>
-@if (result(); as result) {
+@if (state.result(); as result) {
   <div class="comparison-verdict" aria-live="polite">
     <fl-icon name="compare" [size]="30" />
     <div>
@@ -56,9 +56,9 @@
     </div>
   </div>
   <div class="comparison-reports">
-    <fl-report-card [report]="result.first" [preview]="previews()[0]" /><fl-report-card
+    <fl-report-card [report]="result.first" [preview]="state.previews()[0]" /><fl-report-card
       [report]="result.second"
-      [preview]="previews()[1]"
+      [preview]="state.previews()[1]"
     />
   </div>
 }

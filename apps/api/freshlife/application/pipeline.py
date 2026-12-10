@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from langchain_core.runnables import RunnableLambda
 
+from freshlife.application.policy import AssessmentPolicy
 from freshlife.application.produce import ensure_produce
 from freshlife.application.verification import (
     decision_explanation,
@@ -12,7 +13,6 @@ from freshlife.application.verification import (
     prediction_checks,
     quality_check,
 )
-from freshlife.core.config import Settings
 from freshlife.domain.models import Assessment, Comparison
 from freshlife.domain.ports import (
     ImageProcessor,
@@ -41,14 +41,14 @@ def log_stage(report: Assessment, stage: str) -> None:
 class FreshLifePipeline:
     def __init__(
         self,
-        settings: Settings,
+        policy: AssessmentPolicy,
         classifier: Predictor,
         planner: Planner,
         storage: StorageProvider,
         processor: ImageProcessor,
         produce_gate: ProduceGate | None = None,
     ):
-        self.settings = settings
+        self.policy = policy
         self.classifier = classifier
         self.planner = planner
         self.storage = storage
@@ -59,6 +59,10 @@ class FreshLifePipeline:
             | RunnableLambda(self.analyze)
             | RunnableLambda(self.verify)
         )
+
+    @property
+    def model_ready(self) -> bool:
+        return self.classifier.ready
 
     def inspect(self, content: bytes) -> dict:
         image = self.processor.decode(content)
@@ -72,7 +76,7 @@ class FreshLifePipeline:
             quality=quality,
             stages=(["Fruit or vegetable check"] if self.produce_gate else [])
             + ["Image quality check"],
-            model_mode=self.settings.feature_mode,
+            model_mode=self.policy.model_mode,
         )
         log_stage(report, "image_quality")
         return {"image": image, "report": report}
@@ -103,11 +107,11 @@ class FreshLifePipeline:
         checks = [quality_check(report)]
         second = None
         if prediction:
-            checks.extend(prediction_checks(prediction, self.settings, "original"))
+            checks.extend(prediction_checks(prediction, self.policy, "original"))
             reliable = all(check.passed for check in checks)
-            if reliable and self.settings.verify_flip:
+            if reliable and self.policy.verify_flip:
                 second = self.classifier.predict(self.processor.mirror(state["processed"]))
-                checks.extend(mirrored_checks(prediction, second, self.settings))
+                checks.extend(mirrored_checks(prediction, second, self.policy))
                 reliable = all(check.passed for check in checks)
                 report.stages.append("Mirrored-image consistency check")
             report.status = "verified" if reliable else "uncertain"

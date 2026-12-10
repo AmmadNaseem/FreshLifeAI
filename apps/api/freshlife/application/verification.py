@@ -1,6 +1,6 @@
 """Measured decision checks, without inventing feature or pixel attribution."""
 
-from freshlife.core.config import Settings
+from freshlife.application.policy import AssessmentPolicy
 from freshlife.domain.models import Assessment, DecisionCheck, DecisionExplanation, Prediction
 
 
@@ -16,30 +16,30 @@ def quality_check(report: Assessment) -> DecisionCheck:
 
 
 def prediction_checks(
-    prediction: Prediction, settings: Settings, prefix: str
+    prediction: Prediction, policy: AssessmentPolicy, prefix: str
 ) -> list[DecisionCheck]:
     name = "Original" if prefix == "original" else "Mirrored"
     return [
         DecisionCheck(
             id=f"{prefix}_confidence",
             title=f"{name}-image confidence",
-            passed=prediction.confidence >= settings.confidence_threshold,
+            passed=prediction.confidence >= policy.confidence_threshold,
             detail=f"{name}-image confidence is {prediction.confidence:.1%}; "
-            f"at least {settings.confidence_threshold:.1%} is required.",
+            f"at least {policy.confidence_threshold:.1%} is required.",
         ),
         DecisionCheck(
             id=f"{prefix}_margin",
             title=f"{name}-image separation from runner-up",
-            passed=prediction.margin >= settings.margin_threshold,
+            passed=prediction.margin >= policy.margin_threshold,
             detail=f"The {name.lower()} prediction leads its runner-up by "
             f"{prediction.margin * 100:.1f} percentage points; "
-            f"at least {settings.margin_threshold * 100:.1f} are required.",
+            f"at least {policy.margin_threshold * 100:.1f} are required.",
         ),
     ]
 
 
 def mirrored_checks(
-    original: Prediction, mirrored: Prediction | None, settings: Settings
+    original: Prediction, mirrored: Prediction | None, policy: AssessmentPolicy
 ) -> list[DecisionCheck]:
     if mirrored is None:
         return [
@@ -59,7 +59,7 @@ def mirrored_checks(
             f"Mirrored: {mirrored.produce}, {mirrored.freshness}. "
             "A horizontal flip should keep the predicted category unchanged.",
         ),
-        *prediction_checks(mirrored, settings, "mirrored"),
+        *prediction_checks(mirrored, policy, "mirrored"),
     ]
 
 

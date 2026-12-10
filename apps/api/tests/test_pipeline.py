@@ -1,4 +1,5 @@
 import io
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -122,7 +123,7 @@ def test_mirror_uncertainty_explains_exact_failed_threshold(
 
 
 def test_skipped_mirror_is_not_reported_as_passed(pipeline, monkeypatch):
-    pipeline.settings.verify_flip = False
+    pipeline.policy = replace(pipeline.policy, verify_flip=False)
     prediction = Prediction(
         produce="Banana", freshness="Fresh", confidence=0.9, margin=0.7, alternatives={}
     )

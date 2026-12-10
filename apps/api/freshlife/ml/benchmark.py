@@ -161,7 +161,8 @@ def deep_features(settings, manifest):
     import torch
     from PIL import Image
 
-    processor, model, device = load_dino(settings.dino_model, settings.dino_revision)
+    token = settings.hf_token.get_secret_value() if settings.hf_token else None
+    processor, model, device = load_dino(settings.dino_model, settings.dino_revision, token)
     checkpoint = DIRECTORY / "dino.partial.npy"
     progress = DIRECTORY / "dino.progress.json"
     completed = 0
