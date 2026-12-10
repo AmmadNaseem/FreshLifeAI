@@ -1,7 +1,6 @@
 import {
   Component,
   ElementRef,
-  HostListener,
   OnDestroy,
   inject,
   input,
@@ -14,11 +13,11 @@ import { IconComponent } from './icon.component';
 
 @Component({
   selector: 'fl-camera-capture',
-  standalone: true,
   imports: [IconComponent],
   providers: [BrowserCameraService],
   templateUrl: './camera-capture.component.html',
   styleUrl: './camera-capture.component.css',
+  host: { '(document:visibilitychange)': 'onVisibilityChange()' },
 })
 export class CameraCaptureComponent implements OnDestroy {
   readonly id = input('camera');
@@ -82,7 +81,6 @@ export class CameraCaptureComponent implements OnDestroy {
     this.dialog().nativeElement.close();
   }
 
-  @HostListener('document:visibilitychange')
   onVisibilityChange(): void {
     if (document.hidden && this.dialog().nativeElement.open) this.close();
   }

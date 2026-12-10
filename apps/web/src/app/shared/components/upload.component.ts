@@ -5,7 +5,6 @@ import { CameraCaptureComponent } from './camera-capture.component';
 
 @Component({
   selector: 'fl-upload',
-  standalone: true,
   imports: [IconComponent, CameraCaptureComponent],
   template: `
     <div class="upload-surface" (dragover)="$event.preventDefault()" (drop)="drop($event)">

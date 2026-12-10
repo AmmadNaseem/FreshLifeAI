@@ -23,7 +23,6 @@ interface LabResult {
 
 @Component({
   selector: 'fl-course-lab',
-  standalone: true,
   imports: [UploadComponent, KeyValuePipe],
   template: `
     <div class="page-heading">

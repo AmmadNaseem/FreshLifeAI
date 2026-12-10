@@ -4,7 +4,6 @@ import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'fl-landing',
-  standalone: true,
   imports: [RouterLink, IconComponent],
   templateUrl: './landing.component.html',
 })

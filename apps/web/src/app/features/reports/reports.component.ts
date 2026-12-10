@@ -8,7 +8,6 @@ import { ReportCardComponent } from '../../shared/components/report-card.compone
 
 @Component({
   selector: 'fl-reports',
-  standalone: true,
   imports: [RouterLink, DatePipe, IconComponent, ReportCardComponent],
   templateUrl: './reports.component.html',
 })

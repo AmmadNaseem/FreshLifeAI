@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from langchain_core.runnables import RunnableLambda
 
+from freshlife.application.produce import ensure_produce
 from freshlife.application.verification import (
     decision_explanation,
     mirrored_checks,
@@ -13,7 +14,13 @@ from freshlife.application.verification import (
 )
 from freshlife.core.config import Settings
 from freshlife.domain.models import Assessment, Comparison
-from freshlife.domain.ports import ImageProcessor, Planner, Predictor, StorageProvider
+from freshlife.domain.ports import (
+    ImageProcessor,
+    Planner,
+    Predictor,
+    ProduceGate,
+    StorageProvider,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -39,12 +46,14 @@ class FreshLifePipeline:
         planner: Planner,
         storage: StorageProvider,
         processor: ImageProcessor,
+        produce_gate: ProduceGate | None = None,
     ):
         self.settings = settings
         self.classifier = classifier
         self.planner = planner
         self.storage = storage
         self.processor = processor
+        self.produce_gate = produce_gate
         self.chain = (
             RunnableLambda(self.inspect)
             | RunnableLambda(self.analyze)
@@ -53,13 +62,16 @@ class FreshLifePipeline:
 
     def inspect(self, content: bytes) -> dict:
         image = self.processor.decode(content)
+        # Stop here, before planning or classification, if the photo is not produce.
+        ensure_produce(self.produce_gate, image)
         quality = self.processor.quality(image)
         report = Assessment(
             id=str(uuid4()),
             created_at=datetime.now(UTC),
             status="retake",
             quality=quality,
-            stages=["Image quality check"],
+            stages=(["Fruit or vegetable check"] if self.produce_gate else [])
+            + ["Image quality check"],
             model_mode=self.settings.feature_mode,
         )
         log_stage(report, "image_quality")

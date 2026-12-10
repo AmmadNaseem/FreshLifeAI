@@ -6,7 +6,6 @@ import { IconComponent } from './icon.component';
 
 @Component({
   selector: 'fl-report-card',
-  standalone: true,
   imports: [DatePipe, DecimalPipe, KeyValuePipe, PercentPipe, IconComponent],
   templateUrl: './report-card.component.html',
   styleUrl: './report-card.component.css',

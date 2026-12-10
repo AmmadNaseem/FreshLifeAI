@@ -8,7 +8,6 @@ import { ReportCardComponent } from '../../shared/components/report-card.compone
 
 @Component({
   selector: 'fl-analysis',
-  standalone: true,
   imports: [
     DecimalPipe,
     KeyValuePipe,

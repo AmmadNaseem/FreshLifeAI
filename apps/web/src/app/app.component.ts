@@ -4,7 +4,6 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [RouterOutlet],
   template:
     '<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to main content</a><router-outlet />',

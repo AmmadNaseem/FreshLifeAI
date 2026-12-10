@@ -24,7 +24,6 @@ export type IconName = keyof typeof paths;
 
 @Component({
   selector: 'fl-icon',
-  standalone: true,
   template:
     '<svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="path" /></svg>',
 })

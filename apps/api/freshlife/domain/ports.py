@@ -10,6 +10,7 @@ from freshlife.domain.models import (
     ImageQuality,
     Inspection,
     Prediction,
+    ProduceCheck,
     StorageGuidance,
 )
 
@@ -19,6 +20,10 @@ class Predictor(Protocol):
     def ready(self) -> bool: ...
 
     def predict(self, image: np.ndarray) -> Prediction | None: ...
+
+
+class ProduceGate(Protocol):
+    def check(self, image: np.ndarray) -> ProduceCheck: ...
 
 
 class Planner(Protocol):

@@ -12,6 +12,12 @@ class ImageQuality(BaseModel):
     issues: list[str] = Field(default_factory=list)
 
 
+class ProduceCheck(BaseModel):
+    is_produce: bool
+    score: float = Field(ge=0, le=1)
+    label: str
+
+
 class AnalysisPlan(BaseModel):
     denoise: bool = False
     enhance_contrast: bool = False

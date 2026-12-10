@@ -11,7 +11,6 @@ import { ReportCardComponent } from '../../shared/components/report-card.compone
 
 @Component({
   selector: 'fl-comparison',
-  standalone: true,
   imports: [UploadComponent, IconComponent, ReportCardComponent],
   templateUrl: './comparison.component.html',
 })

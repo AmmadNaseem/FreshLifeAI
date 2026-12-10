@@ -3,7 +3,7 @@
 import errno
 import json
 import socket
-from collections.abc import Iterator, Sequence
+from collections.abc import Generator, Sequence
 from contextlib import ExitStack, contextmanager
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
@@ -35,7 +35,7 @@ def backend_is_running(hosts: Sequence[str], port: int, app_name: str) -> bool:
 
 
 @contextmanager
-def listener_sockets(hosts: Sequence[str], port: int) -> Iterator[list[socket.socket]]:
+def listener_sockets(hosts: Sequence[str], port: int) -> Generator[list[socket.socket]]:
     with ExitStack() as resources:
         listeners = []
         for host in dict.fromkeys(hosts):

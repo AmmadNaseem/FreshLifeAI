@@ -6,7 +6,6 @@ import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'fl-history',
-  standalone: true,
   imports: [RouterLink, DatePipe, IconComponent],
   templateUrl: './history.component.html',
 })

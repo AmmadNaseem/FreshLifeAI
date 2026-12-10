@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     confidence_threshold: float = Field(default=0.65, ge=0, le=1)
     margin_threshold: float = Field(default=0.12, ge=0, le=1)
     verify_flip: bool = True
+    # Zero-shot check that rejects uploads that are not a fruit or vegetable.
+    produce_gate: Literal["clip", "off"] = "clip"
+    produce_gate_model: str = "openai/clip-vit-base-patch32"
+    produce_gate_threshold: float = Field(default=0.5, ge=0, le=1)
+    produce_gate_fail_open: bool = True
     max_upload_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
     max_pixels: int = Field(default=20_000_000, gt=0)
     inference_concurrency: int = Field(default=2, ge=1, le=32)

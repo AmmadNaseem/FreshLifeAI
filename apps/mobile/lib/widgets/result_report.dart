@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../core/theme/app_theme.dart';
 import '../models/assessment.dart';
@@ -179,17 +179,20 @@ class ResultReport extends StatelessWidget {
                   ),
                 ),
                 if (report.modelBasis case final String basis)
-                  ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    title: const Text('What the model uses'),
-                    children: [
-                      Text(basis, style: const TextStyle(height: 1.6)),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'These features do not identify which pixels caused this prediction. Brown-pixel measurements are separate observations, not a model explanation.',
-                        style: TextStyle(color: AppTheme.muted, height: 1.5),
-                      ),
-                    ],
+                  Material(
+                    type: MaterialType.transparency,
+                    child: ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: const Text('What the model uses'),
+                      children: [
+                        Text(basis, style: const TextStyle(height: 1.6)),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'These features do not identify which pixels caused this prediction. Brown-pixel measurements are separate observations, not a model explanation.',
+                          style: TextStyle(color: AppTheme.muted, height: 1.5),
+                        ),
+                      ],
+                    ),
                   ),
               ],
             ),

@@ -7,7 +7,6 @@ import { IconComponent } from '../../shared/components/icon.component';
 
 @Component({
   selector: 'fl-dashboard',
-  standalone: true,
   imports: [RouterLink, IconComponent, DatePipe, DecimalPipe],
   templateUrl: './dashboard.component.html',
 })

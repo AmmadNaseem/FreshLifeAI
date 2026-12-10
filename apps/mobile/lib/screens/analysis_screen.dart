@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import '../controllers/freshlife_controller.dart';
 import '../core/config/app_config.dart';
@@ -26,6 +26,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   Uint8List? _preview;
   Assessment? _report;
   String? _error;
+  bool _notProduce = false;
   bool _busy = true;
   @override
   void initState() {
@@ -37,6 +38,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _notProduce = false;
     });
     try {
       final bytes = await widget.photo.readAsBytes();
@@ -52,7 +54,12 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
       setState(() => _report = report);
       await widget.controller.remember([report]);
     } on ApiFailure catch (error) {
-      if (mounted) setState(() => _error = error.message);
+      if (mounted) {
+        setState(() {
+          _error = error.message;
+          _notProduce = error.notProduce;
+        });
+      }
     } on Exception {
       if (mounted) {
         setState(
@@ -143,8 +150,10 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Icon(
-                        Icons.cloud_off_outlined,
+                      Icon(
+                        _notProduce
+                            ? Icons.no_food_outlined
+                            : Icons.cloud_off_outlined,
                         color: AppTheme.lime,
                         size: 40,
                       ),
@@ -154,14 +163,28 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         child: Text(error, style: const TextStyle(height: 1.6)),
                       ),
                       const SizedBox(height: 18),
-                      FilledButton(
-                        onPressed: _analyze,
-                        child: const Text('Retry upload'),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('Back to workspace'),
-                      ),
+                      if (_notProduce) ...[
+                        FilledButton.icon(
+                          onPressed: () =>
+                              Navigator.pop(context, ImageSource.camera),
+                          icon: const Icon(Icons.photo_camera_outlined),
+                          label: const Text('Take another photo'),
+                        ),
+                        TextButton(
+                          onPressed: () =>
+                              Navigator.pop(context, ImageSource.gallery),
+                          child: const Text('Choose from gallery'),
+                        ),
+                      ] else ...[
+                        FilledButton(
+                          onPressed: _analyze,
+                          child: const Text('Retry upload'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Back to workspace'),
+                        ),
+                      ],
                     ],
                   ),
                 ),

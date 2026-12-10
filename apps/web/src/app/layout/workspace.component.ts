@@ -5,7 +5,6 @@ import { SystemService } from '../core/services/system.service';
 
 @Component({
   selector: 'fl-workspace',
-  standalone: true,
   imports: [RouterLink, RouterLinkActive, RouterOutlet, IconComponent],
   templateUrl: './workspace.component.html',
 })

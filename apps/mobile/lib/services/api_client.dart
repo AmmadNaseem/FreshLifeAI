@@ -9,7 +9,10 @@ import '../core/config/app_config.dart';
 
 class ApiFailure implements Exception {
   final String message;
-  const ApiFailure(this.message);
+
+  /// True when the server rejected the photo because it is not a fruit or vegetable.
+  final bool notProduce;
+  const ApiFailure(this.message, {this.notProduce = false});
   @override
   String toString() => message;
 }
@@ -80,6 +83,7 @@ class ApiClient {
         body['detail'] is String
             ? body['detail'] as String
             : 'The image could not be processed (HTTP ${response.statusCode}). Please try another photo.',
+        notProduce: response.headers['x-freshlife-error'] == 'not_produce',
       );
     }
     return body;

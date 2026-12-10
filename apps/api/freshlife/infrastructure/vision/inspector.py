@@ -4,8 +4,10 @@ import cv2
 import numpy as np
 from skimage.feature import local_binary_pattern
 
+from freshlife.application.produce import ensure_produce
 from freshlife.core.config import Settings
 from freshlife.domain.models import Inspection
+from freshlife.domain.ports import ProduceGate
 from freshlife.infrastructure.agents.planner import rule_plan
 from freshlife.infrastructure.vision.processing import assess_quality, decode_image, preprocess
 
@@ -18,11 +20,13 @@ def encode_preview(image: np.ndarray) -> str:
 
 
 class OpenCVInspector:
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, produce_gate: ProduceGate | None = None):
         self.settings = settings
+        self.produce_gate = produce_gate
 
     def inspect(self, content: bytes) -> Inspection:
         original = decode_image(content, self.settings)
+        ensure_produce(self.produce_gate, original)
         quality = assess_quality(original, self.settings)
         plan = rule_plan(quality, self.settings)
         image = cv2.resize(preprocess(original, plan), (256, 256))

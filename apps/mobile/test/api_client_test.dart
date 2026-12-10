@@ -82,6 +82,29 @@ void main() {
     },
   );
 
+  test('Non-produce photo is flagged so the app asks for a new photo', () async {
+    const message =
+        "Sorry, this doesn't look like a fruit or vegetable. Please upload a clear photo of a fruit or vegetable.";
+    final client = ApiClient(
+      client: MockClient(
+        (request) async => http.Response(
+          jsonEncode({'detail': message}),
+          422,
+          headers: {'x-freshlife-error': 'not_produce'},
+        ),
+      ),
+    );
+    addTearDown(client.close);
+    await expectLater(
+      client.assess(image()),
+      throwsA(
+        isA<ApiFailure>()
+            .having((failure) => failure.message, 'message', message)
+            .having((failure) => failure.notProduce, 'notProduce', isTrue),
+      ),
+    );
+  });
+
   test('Unreachable server identifies connection settings', () async {
     final client = ApiClient(
       client: MockClient(
