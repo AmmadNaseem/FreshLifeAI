@@ -39,8 +39,8 @@ dart run build_runner build
 
 See [the project README](../../README.md) for API setup, model training and configuration.
 
-See [environment and mobile workflow](../../Docs/environment-and-mobile.md) for the
-new storyboard screens and Gemini/Groq setup. Export public configuration from the
+See [the project manual](../../Docs/FreshLifeAI-Manual.md) (sections 1.9 and 3.4) for the
+mobile workflow, screens and Gemini/Groq setup. Export public configuration from the
 project root before running Flutter. Provider keys belong only in the root `.env`.
 
 ```powershell
@@ -54,7 +54,7 @@ join the laptop's Windows hotspot, and use the hotspot address
 This is the default in new builds; the address is saved after **Test & save**.
 An updated APK must be installed to see new UI changes. Daily image uploads require
 only Wi-Fi; USB is not required for backend connectivity.
-See [portable hotspot testing](../../docs/hotspot-testing.md) for the one-time setup.
+See [phone on the laptop hotspot](../../Docs/FreshLifeAI-Manual.md#110-phone-on-the-laptop-hotspot-no-cable) for the one-time setup.
 
 For optional USB testing, enter `http://127.0.0.1:8000` in Settings and run
 `adb reverse tcp:8000 tcp:8000`. For an emulator, enter `http://10.0.2.2:8000`, or pass

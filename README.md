@@ -15,9 +15,8 @@ FreshLifeAI/
 │   ├── web/src/app/         # Angular core/, layout/, shared/, and lazy-loaded features/
 │   └── mobile/lib/          # Flutter screens, API client and typed report adapter
 ├── artifacts/              # Trusted local model artifacts and evaluation metrics
-├── docs/                   # Architecture and operating notes
 ├── AgriFreshNETDataset/     # Existing local dataset, excluded from version control
-├── Docs/                   # Existing proposal and presentation
+├── Docs/                   # Project manual (md/docx/pdf), proposal, slides, literature
 └── Screens Flow/           # Existing design references
 ```
 
@@ -75,9 +74,9 @@ and restarting the API updates installed apps without a rebuild. Every build-tim
 listed in `apps/mobile/.env.example`; the app refuses to start when a key is missing, so always pass `--dart-define-from-file=.env` (also in IDE run
 configurations: Android Studio → Run → Edit Configurations → Additional run args).
 The app's **Settings → Server connection** tests and saves the server address without rebuilding.
-See [environment configuration and the mobile storyboard](Docs/environment-and-mobile.md).
+See [the project manual](Docs/FreshLifeAI-Manual.md) for environment configuration and the mobile app.
 Build the updated Samsung APK with `.\scripts\Build-Mobile.ps1` from the project root.
-See [hotspot testing and daily startup](docs/hotspot-testing.md).
+See [hotspot testing and daily startup](Docs/FreshLifeAI-Manual.md#110-phone-on-the-laptop-hotspot-no-cable).
 `10.0.2.2` points to the host from an Android emulator; enter its URL in Settings.
 For Wi-Fi on a physical device, start
 the API on `0.0.0.0` in your trusted development network and pass the computer's LAN
@@ -97,7 +96,7 @@ analysis in a dedicated photo/report screen. See [mobile connection instructions
 
 The web and mobile apps include a **Classical vision course lab** covering the taught
 enhancement, filtering, edge, corner, SIFT, HOG and two-frame optical-flow techniques.
-See [course alignment, purposes and visual outputs](Docs/classical-vision-course.md).
+See [course alignment, purposes and visual outputs](Docs/FreshLifeAI-Manual.md#44-classical-vision-course-lab).
 
 The default baseline uses HSV histograms, uniform LBP texture and HOG gradients,
 with standardized SVM features and group-separated sigmoid calibration. Training
@@ -219,9 +218,11 @@ Photos are not written by the API. Report metadata is kept in browser/device loc
 storage with a clear-history action. Web JSON downloads and print-to-PDF are available;
 mobile reports can be copied as readable text. There is no shared user account or cloud history.
 
-See [architecture and deployment notes](docs/architecture.md) for scaling boundaries.
+See [architecture and technologies](Docs/FreshLifeAI-Manual.md#3-architecture-and-technologies) for the API, web and mobile structure.
 
-See [validation results and environment limitations](docs/validation.md) for the
-completed checks and full-data classical baseline results.
+See [model results and validation](Docs/FreshLifeAI-Manual.md#5-model-results-and-validation) for the
+completed checks and model comparison.
 
-See [project structure and SOLID boundaries](docs/project-structure.md) for module ownership and the storyboard flow.
+The full manual (how to run everything, problem, architecture, end-to-end flow, results and
+troubleshooting) is [Docs/FreshLifeAI-Manual.md](Docs/FreshLifeAI-Manual.md), also exported as
+[Word](Docs/FreshLifeAI-Manual.docx) and [PDF](Docs/FreshLifeAI-Manual.pdf).
