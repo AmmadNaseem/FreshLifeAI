@@ -74,7 +74,10 @@ def _chain(settings: Settings, provider: str, model_name: str) -> Runnable | Non
             "image_url": image_url(image, settings.vision_image_size, settings.vision_jpeg_quality)
         }
 
-    def report(answer: VisionAnswer) -> VisionReport:
+    def report(answer: VisionAnswer | None) -> VisionReport:
+        # A small local model sometimes returns no tool call: fail so the fallback runs.
+        if answer is None:
+            raise ValueError(f"{label} returned no structured answer")
         return VisionReport(**answer.model_dump(), model=label)
 
     return (
