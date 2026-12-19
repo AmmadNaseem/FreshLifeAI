@@ -123,6 +123,28 @@ deep features only; `--mode classical` enables the classical baseline. Train eac
 mode to separate artifact paths for ablation comparison. Model loading never accepts
 an artifact path from an HTTP request. Only install trusted joblib artifacts.
 
+## Merged public dataset
+
+`scripts/build_merged_dataset.py` downloads public fresh/rotten fruit and vegetable
+datasets (AgriFreshNET, FruitQ, FruitNet, the Mendeley fresh/rotten fruits set, VegQual
+and three Kaggle sets), maps their labels to `<Freshness> <Produce>` folders
+(Fresh, Semi fresh, Rotten), removes exact and near-duplicate pictures across sources,
+leaves out classes below `FRESHLIFE_MERGE_MIN_IMAGES_PER_CLASS`, and writes
+`manifest.csv` (source, licence, group, split), `summary.json` and `SOURCES.md` next to
+the class folders. Sources and label words live in `scripts/merged_dataset/sources.json`;
+settings are the `FRESHLIFE_MERGE_*` keys in `.env.example`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install kagglehub   # only for the Kaggle sources
+.\.venv\Scripts\python.exe scripts\build_merged_dataset.py --list
+.\.venv\Scripts\python.exe scripts\build_merged_dataset.py            # download + merge
+.\.venv\Scripts\python.exe scripts\build_merged_dataset.py --offline  # re-merge only
+.\.venv\Scripts\python.exe -m pytest scripts\tests
+```
+
+Kaggle sources are skipped unless `KAGGLE_USERNAME` and `KAGGLE_KEY` are set in `.env`.
+Check each licence in `SOURCES.md` before sharing the merged images.
+
 ## LangGraph agent
 
 `POST /api/v1/assessments` runs an explicit LangGraph `StateGraph`

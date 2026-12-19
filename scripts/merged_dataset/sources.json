@@ -1,0 +1,110 @@
+{
+  "produce": {
+    "Apple": ["apple", "apples"],
+    "Avocado": ["avocado", "avocados"],
+    "Banana": ["banana", "bananas"],
+    "Bell pepper": ["bell pepper", "bellpepper", "capsicum", "pepper", "peppers"],
+    "Bitter melon": ["bitter melon", "bittermelon", "bitter gourd", "bittergourd", "karela"],
+    "Carrot": ["carrot", "carrots"],
+    "Cucumber": ["cucumber", "cucumbers"],
+    "Eggplant": ["eggplant", "brinjal", "aubergine"],
+    "Grape": ["grape", "grapes"],
+    "Guava": ["guava", "guavas"],
+    "Jujube": ["jujube", "jujubes"],
+    "Lime": ["lime", "limes"],
+    "Mango": ["mango", "mangoes", "mangos"],
+    "Okra": ["okra", "ladyfinger", "lady finger"],
+    "Onion": ["onion", "onions"],
+    "Orange": ["orange", "oranges"],
+    "Papaya": ["papaya", "papayas"],
+    "Peach": ["peach", "peaches"],
+    "Pear": ["pear", "pears"],
+    "Persimmon": ["persimmon", "kaki"],
+    "Pineapple": ["pineapple", "pineapples"],
+    "Pointed gourd": ["pointed gourd", "pointedgourd", "potol", "parwal"],
+    "Pomegranate": ["pomegranate", "pomegranates"],
+    "Potato": ["potato", "potatoes", "potatos"],
+    "Strawberry": ["strawberry", "strawberries"],
+    "Tomato": ["tomato", "tomatoes", "tomatos"],
+    "Watermelon": ["watermelon", "watermelons"]
+  },
+  "freshness": {
+    "Semi-fresh": ["semi fresh", "semifresh", "semi_fresh", "semi-fresh", "mild", "medium"],
+    "Rotten": ["rotten", "bad", "stale", "defected", "defective", "spoiled", "spoilt", "damaged"],
+    "Fresh": ["fresh", "good"]
+  },
+  "skip_tokens": ["augment", "augmented", "mixed", "formalin", "__macosx"],
+  "sources": [
+    {
+      "id": "agrifreshnet",
+      "type": "local",
+      "path": "AgriFreshNETDataset",
+      "title": "AgriFreshNET Freshness and Shelf-Life Image Dataset",
+      "url": "https://data.mendeley.com/datasets/42m5tb7yv9/1",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "fruitq",
+      "type": "zenodo",
+      "record": "7224690",
+      "files": ["FruQ-multi.zip"],
+      "title": "Fruit Quality Datasets (FruQ-DB / FruitQ), Abayomi-Alli et al.",
+      "url": "https://doi.org/10.5281/zenodo.7224690",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "fresh_rotten_8",
+      "type": "mendeley",
+      "dataset": "bdd69gyhv8",
+      "version": 1,
+      "files": ["Original Image.zip"],
+      "title": "Fresh and Rotten Fruits Dataset for Machine-Based Evaluation of Fruit Quality, Sultana et al.",
+      "url": "https://doi.org/10.17632/bdd69gyhv8.1",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "fruitnet",
+      "type": "mendeley",
+      "dataset": "b6fftwbr2v",
+      "version": 3,
+      "files": ["FruitNetDataset.zip"],
+      "title": "FruitNet: Indian Fruits Dataset with quality (Good, Bad & Mixed), Meshram and Patil",
+      "url": "https://doi.org/10.17632/b6fftwbr2v.3",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "vegqual",
+      "type": "figshare",
+      "article": "30596084",
+      "files": ["VegQual_latest.zip"],
+      "yolo": true,
+      "title": "VegQual: A Multiclass Dataset for Real-Time Detection of Fresh and Defective Vegetables (Scientific Data, 2026)",
+      "url": "https://doi.org/10.6084/m9.figshare.30596084.v4",
+      "licence": "CC BY 4.0 (stated in the Scientific Data article)"
+    },
+    {
+      "id": "fresh_stale_fv",
+      "type": "kaggle",
+      "slug": "raghavrpotdar/fresh-and-stale-images-of-fruits-and-vegetables",
+      "title": "Fresh and Stale Images of Fruits and Vegetables, Potdar",
+      "url": "https://www.kaggle.com/datasets/raghavrpotdar/fresh-and-stale-images-of-fruits-and-vegetables",
+      "licence": "As listed on the Kaggle page; check before redistributing"
+    },
+    {
+      "id": "fv_freshness_10",
+      "type": "kaggle",
+      "slug": "muhriddinmuxiddinov/fruits-and-vegetables-dataset",
+      "title": "Fruits and Vegetables dataset (freshness), Mukhiddinov et al.",
+      "url": "https://www.kaggle.com/datasets/muhriddinmuxiddinov/fruits-and-vegetables-dataset",
+      "licence": "As listed on the Kaggle page; check before redistributing"
+    },
+    {
+      "id": "fresh_rotten_3",
+      "type": "kaggle",
+      "slug": "sriramr/fruits-fresh-and-rotten-for-classification",
+      "title": "Fruits fresh and rotten for classification, Sriram Reddy Kalluri",
+      "url": "https://www.kaggle.com/datasets/sriramr/fruits-fresh-and-rotten-for-classification",
+      "licence": "As listed on the Kaggle page; check before redistributing"
+    }
+  ]
+}
