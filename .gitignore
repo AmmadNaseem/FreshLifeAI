@@ -21,3 +21,4 @@ AgriFreshNETDataset/
 .idea/
 *.iml
 Datasets
+deploy/hostinger/.staging/
