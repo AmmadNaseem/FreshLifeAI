@@ -95,7 +95,7 @@ def prepare(settings):
                 continue
             seen.add(digest)
             quality = assess_quality(image, settings)
-            image = preprocess(image, rule_plan(quality, settings))
+            image = preprocess(image, rule_plan(quality, settings), settings)
             values.append(classical_features(image, settings.image_size))
             mirrors.append(classical_features(cv2.flip(image, 1), settings.image_size))
             rows.append(
@@ -137,7 +137,11 @@ def feature_settings(settings):
             "image_size",
             "noise_threshold",
             "contrast_brightness_threshold",
-            "blur_threshold",
+            "quality_size",
+            "min_detail_threshold",
+            "blur_effect_threshold",
+            "blur_effect_unrecoverable",
+            "sharpen_methods",
             "min_brightness",
             "max_brightness",
             "seed",
@@ -198,7 +202,9 @@ def deep_features(settings, manifest):
         if hashlib.sha256(content).hexdigest() != row["sha256"]:
             raise ValueError("Dataset changed after the split was frozen.")
         image = decode_image(content, settings)
-        image = preprocess(image, rule_plan(assess_quality(image, settings), settings))
+        image = preprocess(
+            image, rule_plan(assess_quality(image, settings), settings), settings
+        )
         for offset, frame in enumerate((image, cv2.flip(image, 1))):
             if index * 2 + offset < completed:
                 continue

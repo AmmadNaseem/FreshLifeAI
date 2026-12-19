@@ -1,0 +1,31 @@
+{
+  "source": "fsis_molds",
+  "title": "USDA FSIS, Molds on Food: Are They Dangerous?",
+  "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/molds-food-are-they-dangerous",
+  "retrieved": "2026-12-10",
+  "rules": [
+    {
+      "food": "Fruits and vegetables, firm (such as cabbage, bell peppers, carrots)",
+      "texture": "firm",
+      "handling": "Use. Cut off at least 1 inch (2.5 cm) around and below the mold spot, keeping the knife out of the mold itself so it does not cross-contaminate other parts of the produce.",
+      "reason": "Small mold spots can be cut off firm fruits and vegetables with low moisture content; it is difficult for mold to penetrate dense foods."
+    },
+    {
+      "food": "Fruits and vegetables, soft (such as cucumbers, peaches, tomatoes)",
+      "texture": "soft",
+      "handling": "Discard.",
+      "reason": "Soft fruits and vegetables with high moisture content can be contaminated below the surface."
+    }
+  ],
+  "steps": [
+    "Do not sniff the moldy item; this can cause respiratory trouble.",
+    "If food is covered with mold, discard it: put it into a small paper bag or wrap it in plastic and dispose of it in a covered trash can that children and animals can't get into.",
+    "Clean the refrigerator or pantry at the spot where the food was stored.",
+    "Check nearby items the moldy food might have touched."
+  ],
+  "prevention": [
+    "Use plastic wrap to cover foods you want to stay moist, such as fresh or cut fruits and vegetables.",
+    "Don't leave perishables out of the refrigerator more than 2 hours.",
+    "Buying small amounts and using food quickly can help prevent mold growth."
+  ]
+}

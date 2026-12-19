@@ -77,7 +77,7 @@ def collect(settings: Settings, max_per_class: int):
                 continue
             seen[digest] = group
             quality = assess_quality(image, settings)
-            image = preprocess(image, rule_plan(quality, settings))
+            image = preprocess(image, rule_plan(quality, settings), settings)
             features.append(extract_features(image, settings))
             labels.append(label)
             groups.append(group)
@@ -146,6 +146,7 @@ def train(settings: Settings, max_per_class: int) -> dict:
             "image_size": settings.image_size,
             "dino_model": settings.dino_model,
             "dino_revision": settings.dino_revision,
+            "model_input_crop": settings.model_input_crop,
         },
         settings.model_path,
     )

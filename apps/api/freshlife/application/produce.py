@@ -21,9 +21,9 @@ class NotProduceError(ValueError):
         super().__init__(message)
 
 
-def ensure_produce(gate: ProduceGate | None, image: np.ndarray) -> None:
+def is_produce(gate: ProduceGate | None, image: np.ndarray) -> bool:
     if gate is None:
-        return
+        return True
     result = gate.check(image)
     logger.info(
         "produce_gate is_produce=%s score=%.3f label=%s",
@@ -31,5 +31,9 @@ def ensure_produce(gate: ProduceGate | None, image: np.ndarray) -> None:
         result.score,
         result.label,
     )
-    if not result.is_produce:
+    return result.is_produce
+
+
+def ensure_produce(gate: ProduceGate | None, image: np.ndarray) -> None:
+    if not is_produce(gate, image):
         raise NotProduceError()

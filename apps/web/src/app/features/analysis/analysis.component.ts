@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { DecimalPipe, KeyValuePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AnalysisStage, AnalysisStore } from './analysis.store';
+import { sharpenLabels } from '../../core/models/assessment';
 import { IconComponent } from '../../shared/components/icon.component';
 import { UploadComponent } from '../../shared/components/upload.component';
 import { ReportCardComponent } from '../../shared/components/report-card.component';
@@ -21,6 +22,7 @@ import { ReportCardComponent } from '../../shared/components/report-card.compone
 })
 export class AnalysisComponent {
   readonly state = inject(AnalysisStore);
+  readonly sharpenLabels = sharpenLabels;
   readonly stages: { id: AnalysisStage; label: string }[] = [
     { id: 'upload', label: 'Upload image' },
     { id: 'quality', label: 'Quality check' },

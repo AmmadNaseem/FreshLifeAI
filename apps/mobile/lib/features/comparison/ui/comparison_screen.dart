@@ -137,9 +137,9 @@ class ComparisonScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 20),
-          ResultReport(report: result.first),
+          ResultReport(report: result.first, preview: comparison.previews[0]),
           const SizedBox(height: 20),
-          ResultReport(report: result.second),
+          ResultReport(report: result.second, preview: comparison.previews[1]),
         ],
       ],
     );

@@ -35,7 +35,7 @@ export class HistoryService {
           return (
             typeof report.id === 'string' &&
             typeof report.created_at === 'string' &&
-            ['verified', 'uncertain', 'retake', 'model_unavailable'].includes(
+            ['verified', 'estimated', 'uncertain', 'retake', 'model_unavailable'].includes(
               report.status ?? '',
             ) &&
             typeof report.quality?.acceptable === 'boolean' &&

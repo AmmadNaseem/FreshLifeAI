@@ -1,0 +1,818 @@
+{
+  "version": "2026.12.1",
+  "description": "Produce names for CLIP zero-shot identification and name matching. 'supported' names the trained classifier class, or null for produce outside the trained model. 'prompts' are the freshness phrasings combined with each name.",
+  "freshness_prompts": {
+    "Fresh": [
+      "a photo of a fresh {name}.",
+      "a photo of a ripe, healthy {name}."
+    ],
+    "Semi-fresh": [
+      "a photo of an overripe {name} that is starting to go bad.",
+      "a photo of a wrinkled, bruised {name}."
+    ],
+    "Rotten": [
+      "a photo of a rotten {name}.",
+      "a photo of a moldy, decaying {name}."
+    ]
+  },
+  "items": [
+    {
+      "name": "banana",
+      "synonyms": [
+        "bananas"
+      ],
+      "supported": "Banana",
+      "kind": "fruit"
+    },
+    {
+      "name": "bitter melon",
+      "synonyms": [
+        "bitter gourd",
+        "karela",
+        "bittermelon"
+      ],
+      "supported": "Bittermelon",
+      "kind": "vegetable"
+    },
+    {
+      "name": "cucumber",
+      "synonyms": [
+        "cucumbers"
+      ],
+      "supported": "Cucumber",
+      "kind": "vegetable"
+    },
+    {
+      "name": "eggplant",
+      "synonyms": [
+        "aubergine",
+        "brinjal"
+      ],
+      "supported": "Eggplant",
+      "kind": "vegetable"
+    },
+    {
+      "name": "orange",
+      "synonyms": [
+        "oranges",
+        "kinnow"
+      ],
+      "supported": "Orange",
+      "kind": "fruit"
+    },
+    {
+      "name": "papaya",
+      "synonyms": [
+        "papayas"
+      ],
+      "supported": "Papaya",
+      "kind": "fruit"
+    },
+    {
+      "name": "pineapple",
+      "synonyms": [
+        "pineapples"
+      ],
+      "supported": "Pineapple",
+      "kind": "fruit"
+    },
+    {
+      "name": "tomato",
+      "synonyms": [
+        "tomatoes"
+      ],
+      "supported": "Tomato",
+      "kind": "vegetable"
+    },
+    {
+      "name": "apple",
+      "synonyms": [
+        "apples"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "apricot",
+      "synonyms": [
+        "apricots"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "avocado",
+      "synonyms": [
+        "avocados"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "blackberry",
+      "synonyms": [
+        "blackberries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "blueberry",
+      "synonyms": [
+        "blueberries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "cantaloupe",
+      "synonyms": [
+        "muskmelon"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "cherry",
+      "synonyms": [
+        "cherries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "coconut",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "cranberry",
+      "synonyms": [
+        "cranberries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "custard apple",
+      "synonyms": [
+        "sugar apple",
+        "sharifa"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "date",
+      "synonyms": [
+        "dates"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "dragon fruit",
+      "synonyms": [
+        "pitaya"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "durian",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "fig",
+      "synonyms": [
+        "figs"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "gooseberry",
+      "synonyms": [
+        "amla"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "grape",
+      "synonyms": [
+        "grapes"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "grapefruit",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "guava",
+      "synonyms": [
+        "guavas"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "honeydew melon",
+      "synonyms": [
+        "honeydew"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "jackfruit",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "jujube",
+      "synonyms": [
+        "ber"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "kiwi",
+      "synonyms": [
+        "kiwifruit",
+        "kiwi fruit"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "kumquat",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "lemon",
+      "synonyms": [
+        "lemons"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "lime",
+      "synonyms": [
+        "limes"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "longan",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "loquat",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "lychee",
+      "synonyms": [
+        "litchi",
+        "lychees"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "mandarin",
+      "synonyms": [
+        "tangerine",
+        "clementine",
+        "mandarine"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "mango",
+      "synonyms": [
+        "mangoes"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "mangosteen",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "melon",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "mulberry",
+      "synonyms": [
+        "mulberries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "nectarine",
+      "synonyms": [
+        "nectarines"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "olive",
+      "synonyms": [
+        "olives"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "passion fruit",
+      "synonyms": [
+        "passionfruit"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "peach",
+      "synonyms": [
+        "peaches"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "pear",
+      "synonyms": [
+        "pears"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "persimmon",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "physalis",
+      "synonyms": [
+        "cape gooseberry"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "plum",
+      "synonyms": [
+        "plums"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "pomegranate",
+      "synonyms": [
+        "pomegranates"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "pomelo",
+      "synonyms": [
+        "pummelo"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "quince",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "rambutan",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "raspberry",
+      "synonyms": [
+        "raspberries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "redcurrant",
+      "synonyms": [
+        "currant"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "star fruit",
+      "synonyms": [
+        "carambola"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "strawberry",
+      "synonyms": [
+        "strawberries"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "tamarillo",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "tamarind",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "watermelon",
+      "synonyms": [],
+      "supported": null,
+      "kind": "fruit"
+    },
+    {
+      "name": "artichoke",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "asparagus",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "beetroot",
+      "synonyms": [
+        "beet",
+        "beets"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "bell pepper",
+      "synonyms": [
+        "capsicum",
+        "sweet pepper",
+        "pepper"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "bok choy",
+      "synonyms": [
+        "pak choi"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "bottle gourd",
+      "synonyms": [
+        "lauki",
+        "calabash"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "broccoli",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "brussels sprouts",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "cabbage",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "carrot",
+      "synonyms": [
+        "carrots"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "cauliflower",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "celery",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "chayote",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "chili pepper",
+      "synonyms": [
+        "chilli",
+        "green chili",
+        "hot pepper"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "collard greens",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "corn",
+      "synonyms": [
+        "sweet corn",
+        "maize",
+        "corn cob"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "daikon",
+      "synonyms": [
+        "mooli",
+        "white radish"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "fennel",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "garlic",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "ginger",
+      "synonyms": [
+        "ginger root"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "green beans",
+      "synonyms": [
+        "string beans",
+        "snap beans"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "jalapeno",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "kale",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "kohlrabi",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "leek",
+      "synonyms": [
+        "leeks"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "lettuce",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "mushroom",
+      "synonyms": [
+        "mushrooms"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "okra",
+      "synonyms": [
+        "lady finger",
+        "bhindi"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "onion",
+      "synonyms": [
+        "onions",
+        "red onion",
+        "white onion"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "parsnip",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "peas",
+      "synonyms": [
+        "green peas",
+        "snow peas"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "potato",
+      "synonyms": [
+        "potatoes"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "pumpkin",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "radish",
+      "synonyms": [
+        "radishes"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "ridge gourd",
+      "synonyms": [
+        "turai",
+        "luffa"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "shallot",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "spinach",
+      "synonyms": [],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "spring onion",
+      "synonyms": [
+        "scallion",
+        "green onion"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "squash",
+      "synonyms": [
+        "butternut squash"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "sweet potato",
+      "synonyms": [
+        "yam"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "taro",
+      "synonyms": [
+        "arbi"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "tinda",
+      "synonyms": [
+        "round gourd"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "turnip",
+      "synonyms": [
+        "shalgam"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "zucchini",
+      "synonyms": [
+        "courgette",
+        "summer squash"
+      ],
+      "supported": null,
+      "kind": "vegetable"
+    },
+    {
+      "name": "plantain",
+      "synonyms": [
+        "cooking banana"
+      ],
+      "supported": null,
+      "kind": "fruit"
+    }
+  ]
+}

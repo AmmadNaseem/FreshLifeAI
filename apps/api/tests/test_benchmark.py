@@ -78,7 +78,7 @@ def test_deep_features_resume_after_interrupted_batch(tmp_path, monkeypatch):
     monkeypatch.setattr(benchmark, "decode_image", lambda *_: np.zeros((8, 8, 3), np.uint8))
     monkeypatch.setattr(benchmark, "assess_quality", lambda *_: None)
     monkeypatch.setattr(benchmark, "rule_plan", lambda *_: None)
-    monkeypatch.setattr(benchmark, "preprocess", lambda image, _: image)
+    monkeypatch.setattr(benchmark, "preprocess", lambda image, *_: image)
 
     class Inputs(dict):
         def to(self, _):

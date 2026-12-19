@@ -1,5 +1,6 @@
 import io
 from dataclasses import replace
+from itertools import cycle
 
 import numpy as np
 import pytest
@@ -75,7 +76,8 @@ def test_comparison_abstains(pipeline):
 
 
 def test_inconsistent_prediction_abstains(pipeline, monkeypatch):
-    predictions = iter(
+    # Every attempt the agent makes sees the same disagreement.
+    predictions = cycle(
         [
             Prediction(
                 produce="Banana", freshness="Fresh", confidence=0.95, margin=0.7, alternatives={}
@@ -110,7 +112,7 @@ def test_mirror_uncertainty_explains_exact_failed_threshold(
         produce="Banana", freshness="Semi-fresh", confidence=0.744, margin=0.507, alternatives={}
     )
     mirrored = original.model_copy(update={"confidence": confidence, "margin": margin})
-    predictions = iter([original, mirrored])
+    predictions = cycle([original, mirrored])
     monkeypatch.setattr(pipeline.classifier, "predict", lambda _: next(predictions))
     result = pipeline.run(image_bytes())
     assert result.status == "uncertain"
@@ -138,7 +140,7 @@ def test_unavailable_mirror_is_explained(pipeline, monkeypatch):
     prediction = Prediction(
         produce="Banana", freshness="Fresh", confidence=0.9, margin=0.7, alternatives={}
     )
-    predictions = iter([prediction, None])
+    predictions = cycle([prediction, None])
     monkeypatch.setattr(pipeline.classifier, "predict", lambda _: next(predictions))
     result = pipeline.run(image_bytes())
     assert result.status == "uncertain"

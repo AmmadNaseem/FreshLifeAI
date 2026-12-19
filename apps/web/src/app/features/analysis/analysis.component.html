@@ -29,9 +29,19 @@
   <div class="alert" role="alert"><fl-icon name="warning" />{{ state.error() }}</div>
 }
 @if (state.busy()) {
-  <div class="processing-banner" role="status">
-    <span class="spinner"></span>
-    <div>
+  <div class="processing-banner" role="status" aria-live="polite">
+    <div class="pb-grid" aria-hidden="true"></div>
+    <div class="pb-sweep" aria-hidden="true"></div>
+    <div class="pb-core" aria-hidden="true">
+      <span class="pb-ring"></span>
+      <span class="pb-ring pb-ring-inner"></span>
+      <span class="pb-orbit"><i></i></span>
+      <span class="pb-dot"></span>
+    </div>
+    <div class="pb-body">
+      <span class="pb-eyebrow">{{
+        state.stage() === 'upload' ? 'VISION STUDIO · QUALITY SCAN' : 'VISION STUDIO · PIPELINE'
+      }}</span>
       <strong>{{
         state.stage() === 'upload' ? 'Inspecting your image' : 'Running the vision pipeline'
       }}</strong>
@@ -42,8 +52,19 @@
             : 'Extracting features, classifying produce and checking prediction consistency.'
         }}
       </p>
+      <ol class="pb-steps" aria-hidden="true">
+        @for (
+          step of state.stage() === 'upload'
+            ? ['Focus', 'Illumination', 'Noise']
+            : ['Features', 'Classify', 'Verify', 'Spoilage map'];
+          track step
+        ) {
+          <li [style.--i]="$index">{{ step }}</li>
+        }
+      </ol>
+      <div class="pb-track" aria-hidden="true"><span></span></div>
     </div>
-    <span class="mono">PROCESSING</span>
+    <span class="pb-status"><i aria-hidden="true"></i>PROCESSING</span>
   </div>
 }
 @if (state.stage() === 'upload') {
@@ -145,6 +166,12 @@
             <span><fl-icon name="scan" /> Focus / Laplacian variance</span
             ><strong>{{ inspection.quality.blur_score | number: '1.0-1' }}</strong>
           </div>
+          @if (inspection.quality.blur_effect != null) {
+            <div>
+              <span><fl-icon name="scan" /> Blur effect (0 sharp, 1 blurred)</span
+              ><strong>{{ inspection.quality.blur_effect | number: '1.2-2' }}</strong>
+            </div>
+          }
           <div>
             <span><fl-icon name="sun" /> Illumination / 255</span
             ><strong>{{ inspection.quality.brightness | number: '1.0-1' }}</strong>
@@ -157,13 +184,21 @@
             <fl-icon [name]="inspection.quality.acceptable ? 'check' : 'warning'" />
             <p>
               {{
-                inspection.quality.acceptable
-                  ? 'Your image is suitable for the next step.'
-                  : inspection.quality.issues.join(' ')
+                !inspection.quality.acceptable
+                  ? inspection.quality.issues.join(' ')
+                  : inspection.quality.corrections?.length
+                    ? (inspection.quality.corrections ?? []).join(' ')
+                    : 'Your image is suitable for the next step.'
               }}
             </p>
           </div>
-          <p class="subtle">Measurements assess image suitability, not produce freshness.</p>
+          <p class="subtle">
+            Measurements assess image suitability, not produce freshness{{
+              inspection.quality.measured_on === 'foreground'
+                ? ', and are taken on the produce, not the background.'
+                : '.'
+            }}
+          </p>
         </div>
       </div>
       <div class="panel-bottom">
@@ -206,6 +241,22 @@
           <div>
             <fl-icon name="check" /> Noise reduction
             <span>{{ inspection.plan.denoise ? 'Median filter selected' : 'Not required' }}</span>
+          </div>
+          <div>
+            <fl-icon name="check" /> Sharpening
+            <span>{{
+              (inspection.plan.sharpen ?? 'none') === 'none'
+                ? 'Not required'
+                : sharpenLabels[inspection.plan.sharpen!] + ' selected'
+            }}</span>
+          </div>
+          <div>
+            <fl-icon name="check" /> Exposure correction
+            <span>{{
+              (inspection.plan.exposure ?? 'none') === 'none'
+                ? 'Not required'
+                : 'Gamma ' + inspection.plan.exposure + ' selected'
+            }}</span>
           </div>
           <div><fl-icon name="check" /> Color & texture analysis <span>HSV · Lab · LBP</span></div>
           <div><fl-icon name="check" /> Shape analysis <span>HOG · Canny</span></div>
@@ -324,7 +375,21 @@
   (state.stage() === 'results' || state.stage() === 'verification') && state.report();
   as report
 ) {
-  @if (report.status !== 'verified') {
+  @if (report.status === 'estimated') {
+    <div class="recovery-panel estimate-banner">
+      <fl-icon name="leaf" [size]="28" />
+      <div>
+        <h3>Estimated: this item is outside the trained model.</h3>
+        <p>{{ report.explanation?.summary }}</p>
+        @if (report.explanation; as explanation) {
+          <p>{{ explanation.next_step }}</p>
+        }
+      </div>
+      <button type="button" class="btn btn-outline" (click)="state.navigate('upload')">
+        Try another image
+      </button>
+    </div>
+  } @else if (report.status !== 'verified') {
     <div class="recovery-panel">
       <fl-icon name="warning" [size]="28" />
       <div>

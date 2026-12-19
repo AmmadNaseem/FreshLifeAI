@@ -1,0 +1,1154 @@
+{
+  "source": "fao_storage",
+  "title": "FAO, Storage of horticultural crops: recommended storage temperatures (after McGregor 1989, USDA Agriculture Handbook 668)",
+  "url": "https://www.fao.org/4/x5403e/x5403e09.htm",
+  "retrieved": "2026-12-10",
+  "notes": "Commercial storage conditions. Where the web page lost the dash in a range (for example '24 weeks' for 2-4 weeks), storage_life restores it and storage_life_as_printed keeps the page's text.",
+  "ethylene": "Commodities stored together should tolerate the same temperature, relative humidity and level of ethylene. High ethylene producers (such as ripe bananas, apples, cantaloupe) can stimulate changes in ethylene-sensitive commodities (such as lettuce, cucumbers, carrots, potatoes, sweet potatoes), often giving undesirable colour, flavour and texture changes.",
+  "rows": [
+    {
+      "product": "Amaranth",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Anise",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Apples",
+      "temperature_c": "-1-4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-12 months"
+    },
+    {
+      "product": "Apricots",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-3 weeks"
+    },
+    {
+      "product": "Artichokes, globe",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Asian pear",
+      "temperature_c": "1",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "5-6 months"
+    },
+    {
+      "product": "Asparagus",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Atemoya",
+      "temperature_c": "13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4-6 weeks"
+    },
+    {
+      "product": "Avocados, Fuerte, Hass",
+      "temperature_c": "7",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Avocados, Lula, Booth-1",
+      "temperature_c": "4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "4-8 weeks"
+    },
+    {
+      "product": "Avocados, Fuchs, Pollock",
+      "temperature_c": "13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Babaco",
+      "temperature_c": "7",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "1-3 weeks"
+    },
+    {
+      "product": "Bananas, green",
+      "temperature_c": "13-14",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-4 weeks",
+      "storage_life_as_printed": "14 weeks"
+    },
+    {
+      "product": "Barbados cherry",
+      "temperature_c": "0",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "7-8 weeks"
+    },
+    {
+      "product": "Bean sprouts",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "7-9 days"
+    },
+    {
+      "product": "Beans, dry",
+      "temperature_c": "4-10",
+      "relative_humidity_percent": "40-50",
+      "storage_life": "6-10 months"
+    },
+    {
+      "product": "Beans, green or snap",
+      "temperature_c": "4-7",
+      "relative_humidity_percent": "95",
+      "storage_life": "7-10 days"
+    },
+    {
+      "product": "Beans, lima, in pods",
+      "temperature_c": "5-6",
+      "relative_humidity_percent": "95",
+      "storage_life": "5 days"
+    },
+    {
+      "product": "Beets, bunched",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Beets, topped",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "4-6 months"
+    },
+    {
+      "product": "Belgian endive",
+      "temperature_c": "2-3",
+      "relative_humidity_percent": "95-98",
+      "storage_life": "2-4 weeks",
+      "storage_life_as_printed": "24 weeks"
+    },
+    {
+      "product": "Bitter melon",
+      "temperature_c": "12-13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Black sapote",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Blackberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 days"
+    },
+    {
+      "product": "Blood orange",
+      "temperature_c": "4-7",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-8 weeks"
+    },
+    {
+      "product": "Blueberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Bok choy",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Boniato",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4-5 months"
+    },
+    {
+      "product": "Breadfruit",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-6 weeks"
+    },
+    {
+      "product": "Broccoli",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Brussels sprouts",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "3-5 weeks"
+    },
+    {
+      "product": "Cabbage, early",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "3-6 weeks"
+    },
+    {
+      "product": "Cabbage, late",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "5-6 months"
+    },
+    {
+      "product": "Cactus Leaves",
+      "temperature_c": "24",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Cactus Pear",
+      "temperature_c": "24",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Caimito",
+      "temperature_c": "3",
+      "relative_humidity_percent": "90",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Calabaza",
+      "temperature_c": "10-13",
+      "relative_humidity_percent": "50-70",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Calamondin",
+      "temperature_c": "9-10",
+      "relative_humidity_percent": "90",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Canistel",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Cantaloups (3/4-slip)",
+      "temperature_c": "2-5",
+      "relative_humidity_percent": "95",
+      "storage_life": "1-5 days",
+      "storage_life_as_printed": "15 days"
+    },
+    {
+      "product": "Cantaloups (full-slip)",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "95",
+      "storage_life": "5-14 days"
+    },
+    {
+      "product": "Carambola",
+      "temperature_c": "9-10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3-4 weeks"
+    },
+    {
+      "product": "Carrots, bunched",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Carrots, mature",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "7-9 months"
+    },
+    {
+      "product": "Carrots, immature",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "4-6 weeks"
+    },
+    {
+      "product": "Cashew apple",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "5 weeks"
+    },
+    {
+      "product": "Cauliflower",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-98",
+      "storage_life": "3-4 weeks",
+      "storage_life_as_printed": "34 weeks"
+    },
+    {
+      "product": "Celeriac",
+      "temperature_c": "0",
+      "relative_humidity_percent": "97-99",
+      "storage_life": "6-8 months"
+    },
+    {
+      "product": "Celery",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Chard",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Chayote squash",
+      "temperature_c": "7",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4-6 weeks"
+    },
+    {
+      "product": "Cherimoya",
+      "temperature_c": "13",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 weeks"
+    },
+    {
+      "product": "Cherries, sour",
+      "temperature_c": "0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-7 days"
+    },
+    {
+      "product": "Cherries, sweet",
+      "temperature_c": "-1 to -0.5",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Chinese broccoli",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Chinese cabbage",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Chinese long bean",
+      "temperature_c": "4-7",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "7-10 days"
+    },
+    {
+      "product": "Clementine",
+      "temperature_c": "4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 weeks",
+      "storage_life_as_printed": "24 weeks"
+    },
+    {
+      "product": "Coconuts",
+      "temperature_c": "0-1.5",
+      "relative_humidity_percent": "80-85",
+      "storage_life": "1-2 months"
+    },
+    {
+      "product": "Collards",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Corn, sweet",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-98",
+      "storage_life": "5-8 days"
+    },
+    {
+      "product": "Cranberries",
+      "temperature_c": "2-4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 months",
+      "storage_life_as_printed": "24 months"
+    },
+    {
+      "product": "Cucumbers",
+      "temperature_c": "10-13",
+      "relative_humidity_percent": "95",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Currants",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-4 weeks"
+    },
+    {
+      "product": "Custard apples",
+      "temperature_c": "5-7",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4-6 weeks"
+    },
+    {
+      "product": "Daikon",
+      "temperature_c": "0-1",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "4 months"
+    },
+    {
+      "product": "Dates",
+      "temperature_c": "-18 or 0",
+      "relative_humidity_percent": "75",
+      "storage_life": "6-12 months"
+    },
+    {
+      "product": "Dewberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 days"
+    },
+    {
+      "product": "Durian",
+      "temperature_c": "4-6",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "6-8 weeks"
+    },
+    {
+      "product": "Eggplants",
+      "temperature_c": "12",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1 week"
+    },
+    {
+      "product": "Elderberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-2 weeks"
+    },
+    {
+      "product": "Endive and escarole",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Feijoa",
+      "temperature_c": "5-10",
+      "relative_humidity_percent": "90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Figs fresh",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "7-10 days"
+    },
+    {
+      "product": "Garlic",
+      "temperature_c": "0",
+      "relative_humidity_percent": "65-70",
+      "storage_life": "6-7 months"
+    },
+    {
+      "product": "Ginger root",
+      "temperature_c": "13",
+      "relative_humidity_percent": "65",
+      "storage_life": "6 months"
+    },
+    {
+      "product": "Gooseberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-4 weeks",
+      "storage_life_as_printed": "34 weeks"
+    },
+    {
+      "product": "Granadilla",
+      "temperature_c": "10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3-4 weeks"
+    },
+    {
+      "product": "Grapefruit, Calif. & Ariz.",
+      "temperature_c": "14-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "6-8 weeks"
+    },
+    {
+      "product": "Grapefruit, Fla. & Texas",
+      "temperature_c": "10-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "6-8 weeks"
+    },
+    {
+      "product": "Grapes, Vinifera",
+      "temperature_c": "-1 to -0.5",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-6 months"
+    },
+    {
+      "product": "Grapes, American",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "85",
+      "storage_life": "2-8 weeks"
+    },
+    {
+      "product": "Greens, leafy",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Guavas",
+      "temperature_c": "5-10",
+      "relative_humidity_percent": "90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Haricot vert",
+      "temperature_c": "4-7",
+      "relative_humidity_percent": "95",
+      "storage_life": "7-10 days"
+    },
+    {
+      "product": "Horseradish",
+      "temperature_c": "-1-0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "10-12 months"
+    },
+    {
+      "product": "Jaboticaba",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 days"
+    },
+    {
+      "product": "Jackfruit",
+      "temperature_c": "13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-6 weeks"
+    },
+    {
+      "product": "Jaffa orange",
+      "temperature_c": "8-10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "8-12 weeks"
+    },
+    {
+      "product": "Japanese eggplant",
+      "temperature_c": "8-12",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1 week"
+    },
+    {
+      "product": "Jerusalem Artichoke",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "+5 months"
+    },
+    {
+      "product": "Jicama",
+      "temperature_c": "13-18",
+      "relative_humidity_percent": "65-70",
+      "storage_life": "1-2 months"
+    },
+    {
+      "product": "Kale",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Kiwano",
+      "temperature_c": "10-15",
+      "relative_humidity_percent": "90",
+      "storage_life": "6 months"
+    },
+    {
+      "product": "Kiwifruit",
+      "temperature_c": "0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-5 months"
+    },
+    {
+      "product": "Kohlrabi",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Kumquats",
+      "temperature_c": "4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 weeks"
+    },
+    {
+      "product": "Langsat",
+      "temperature_c": "11-14",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Leeks",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Lemons",
+      "temperature_c": "10-13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "1-6 months"
+    },
+    {
+      "product": "Lettuce",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Limes",
+      "temperature_c": "9-10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "6-8 weeks"
+    },
+    {
+      "product": "Lo bok",
+      "temperature_c": "0-1.5",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-4 months",
+      "storage_life_as_printed": "24 months"
+    },
+    {
+      "product": "Loganberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 days"
+    },
+    {
+      "product": "Longan",
+      "temperature_c": "1.5",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-5 weeks"
+    },
+    {
+      "product": "Loquats",
+      "temperature_c": "0",
+      "relative_humidity_percent": "90",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Lychees",
+      "temperature_c": "1.5",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-5 weeks"
+    },
+    {
+      "product": "Malanga",
+      "temperature_c": "7",
+      "relative_humidity_percent": "70-80",
+      "storage_life": "3 months"
+    },
+    {
+      "product": "Mamey",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-6 weeks"
+    },
+    {
+      "product": "Mangoes",
+      "temperature_c": "13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Mangosteen",
+      "temperature_c": "13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-4 weeks"
+    },
+    {
+      "product": "Melons, Casaba",
+      "temperature_c": "10",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Melons, Crenshaw",
+      "temperature_c": "7",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Melons, Honeydew",
+      "temperature_c": "7",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Melons, Persian",
+      "temperature_c": "7",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2 weeks"
+    },
+    {
+      "product": "Mushrooms",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95",
+      "storage_life": "3-4 days",
+      "storage_life_as_printed": "34 days"
+    },
+    {
+      "product": "Nectarines",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 weeks"
+    },
+    {
+      "product": "Okra",
+      "temperature_c": "7-10",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "7-10 days"
+    },
+    {
+      "product": "Olives, fresh",
+      "temperature_c": "5-10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "+6 weeks"
+    },
+    {
+      "product": "Onions, green",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "3-4 weeks",
+      "storage_life_as_printed": "34 weeks"
+    },
+    {
+      "product": "Onions, dry",
+      "temperature_c": "0",
+      "relative_humidity_percent": "65-70",
+      "storage_life": "1-8 months"
+    },
+    {
+      "product": "Onion sets",
+      "temperature_c": "0",
+      "relative_humidity_percent": "65-70",
+      "storage_life": "6-8 months"
+    },
+    {
+      "product": "Oranges, Calif. & Ariz.",
+      "temperature_c": "3-9",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3-8 weeks"
+    },
+    {
+      "product": "Oranges, Fla. & Texas",
+      "temperature_c": "0-1",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "8-12 weeks"
+    },
+    {
+      "product": "Papayas",
+      "temperature_c": "7-13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "1-3 weeks"
+    },
+    {
+      "product": "Passionfruit",
+      "temperature_c": "7-10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3-5 weeks"
+    },
+    {
+      "product": "Parsley",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-2.5 months"
+    },
+    {
+      "product": "Parsnips",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "+6 months"
+    },
+    {
+      "product": "Peaches",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 weeks"
+    },
+    {
+      "product": "Pears",
+      "temperature_c": "-1.5 to -0.5",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-7 months"
+    },
+    {
+      "product": "Peas, green",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-98",
+      "storage_life": "1-2 weeks"
+    },
+    {
+      "product": "Peas, southern",
+      "temperature_c": "+5",
+      "relative_humidity_percent": "95",
+      "storage_life": "6-8 days"
+    },
+    {
+      "product": "Pepino",
+      "temperature_c": "4",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "1 month"
+    },
+    {
+      "product": "Peppers, Chili (dry)",
+      "temperature_c": "0-10",
+      "relative_humidity_percent": "60-70",
+      "storage_life": "6 months"
+    },
+    {
+      "product": "Peppers, sweet",
+      "temperature_c": "7-13",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Persimmons, Japanese",
+      "temperature_c": "-1",
+      "relative_humidity_percent": "90",
+      "storage_life": "3-4 months",
+      "storage_life_as_printed": "34 months"
+    },
+    {
+      "product": "Pineapples",
+      "temperature_c": "7-13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-4 weeks",
+      "storage_life_as_printed": "24 weeks"
+    },
+    {
+      "product": "Plantain",
+      "temperature_c": "13-14",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-5 weeks"
+    },
+    {
+      "product": "Plums and prunes",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-5 weeks"
+    },
+    {
+      "product": "Pomegranates",
+      "temperature_c": "5",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Potatoes, early crop",
+      "temperature_c": "10-16",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Potatoes, late crop",
+      "temperature_c": "4.5-13",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "5-10 months"
+    },
+    {
+      "product": "Pummelo",
+      "temperature_c": "7-9",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "12 weeks"
+    },
+    {
+      "product": "Pumpkins",
+      "temperature_c": "10-13",
+      "relative_humidity_percent": "50-70",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Quinces",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Raddichio",
+      "temperature_c": "0-1",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Radishes, spring",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "3-4 weeks",
+      "storage_life_as_printed": "34 weeks"
+    },
+    {
+      "product": "Radishes, winter",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-4 months",
+      "storage_life_as_printed": "24 months"
+    },
+    {
+      "product": "Rambutan",
+      "temperature_c": "12",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-3 weeks"
+    },
+    {
+      "product": "Raspberries",
+      "temperature_c": "-0.5-0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 days"
+    },
+    {
+      "product": "Rhubarb",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-4 weeks",
+      "storage_life_as_printed": "24 weeks"
+    },
+    {
+      "product": "Rutabagas",
+      "temperature_c": "0",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "+6 months"
+    },
+    {
+      "product": "Salsify",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-98",
+      "storage_life": "2-4 months"
+    },
+    {
+      "product": "Santol",
+      "temperature_c": "7-9",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Sapodilla",
+      "temperature_c": "16-20",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Scorzonera",
+      "temperature_c": "0-1",
+      "relative_humidity_percent": "95-98",
+      "storage_life": "6 months"
+    },
+    {
+      "product": "Seedless cucumbers",
+      "temperature_c": "10-13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Snow peas",
+      "temperature_c": "0-1",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-2 weeks"
+    },
+    {
+      "product": "Soursop",
+      "temperature_c": "13",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "1-2 weeks"
+    },
+    {
+      "product": "Spinach",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Squashes, summer",
+      "temperature_c": "5-10",
+      "relative_humidity_percent": "95",
+      "storage_life": "1-2 weeks"
+    },
+    {
+      "product": "Squashes, winter",
+      "temperature_c": "10",
+      "relative_humidity_percent": "50-70",
+      "storage_life": "2-3 months"
+    },
+    {
+      "product": "Strawberries",
+      "temperature_c": "0",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "5-7 days"
+    },
+    {
+      "product": "Sugar apples",
+      "temperature_c": "7",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4 weeks"
+    },
+    {
+      "product": "Sweetpotatoes",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4-7 months"
+    },
+    {
+      "product": "Tamarillos",
+      "temperature_c": "3-4",
+      "relative_humidity_percent": "85-95",
+      "storage_life": "10 weeks"
+    },
+    {
+      "product": "Tamarinds",
+      "temperature_c": "7",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "3-4 weeks"
+    },
+    {
+      "product": "Tangerines, mandarins, and related citrus fruits",
+      "temperature_c": "4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-4 weeks",
+      "storage_life_as_printed": "24 weeks"
+    },
+    {
+      "product": "Taro root",
+      "temperature_c": "7-10",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "4-5 months"
+    },
+    {
+      "product": "Tomatillos",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "3 weeks"
+    },
+    {
+      "product": "Tomatoes, mature-green",
+      "temperature_c": "18-22",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "1-3 weeks"
+    },
+    {
+      "product": "Tomatoes, firm-ripe",
+      "temperature_c": "13-15",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "4-7 days"
+    },
+    {
+      "product": "Turnips",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95",
+      "storage_life": "4-5 months"
+    },
+    {
+      "product": "Turnip greens",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "10-14 days"
+    },
+    {
+      "product": "Ugli fruit",
+      "temperature_c": "4",
+      "relative_humidity_percent": "90-95",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Waterchestnuts",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "98-100",
+      "storage_life": "1-2 months"
+    },
+    {
+      "product": "Watercress",
+      "temperature_c": "0",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Watermelons",
+      "temperature_c": "10-15",
+      "relative_humidity_percent": "90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "White sapote",
+      "temperature_c": "19-21",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "White asparagus",
+      "temperature_c": "0-2",
+      "relative_humidity_percent": "95-100",
+      "storage_life": "2-3 weeks"
+    },
+    {
+      "product": "Winged bean",
+      "temperature_c": "10",
+      "relative_humidity_percent": "90",
+      "storage_life": "4 weeks"
+    },
+    {
+      "product": "Yams",
+      "temperature_c": "16",
+      "relative_humidity_percent": "70-80",
+      "storage_life": "6-7 months"
+    },
+    {
+      "product": "Yucca root",
+      "temperature_c": "0-5",
+      "relative_humidity_percent": "85-90",
+      "storage_life": "1-2 months"
+    }
+  ],
+  "compatibility_groups": {
+    "1": {
+      "conditions": "0 to 2 °C, 90-95% relative humidity. Many products in this group produce ethylene.",
+      "products": "apples; grapes (without sulfur dioxide); parsnips; apricots; peaches; Asian pears; horseradish; pears; Barbados cherry; kohlrabi; persimmons; beets, topped; leeks; plums; berries (except cranberries); longan; pomegranates; loquat; prunes; cashew apple; lychee; quinces; cherries; mushrooms; radishes; coconuts; nectarines; rutabagas; figs (not with apples); oranges (Florida and Texas); turnips"
+    },
+    "2": {
+      "conditions": "0 to 2 °C, 95-100% relative humidity. Many products in this group are sensitive to ethylene.",
+      "products": "amaranth; corn, sweet; parsley; anise; daikon; parsnips; artichokes; endive; peas; asparagus; escarole; pomegranate; bean sprouts; grapes (without sulfur dioxide); raddichio; beets; radishes; Belgian endive; horseradish; rhubarb; berries (except cranberries); Jerusalem artichoke; rutabagas; kiwifruit; salsify; bok choy; kohlrabi; scorzonera; broccoli; leafy greens; snow peas; brussels sprouts; leeks (not with figs or grapes); spinach; cabbage; turnips; carrots; lettuce; waterchestnut; cauliflower; lo bok; watercress; celeriac; mushrooms; celery; onions, green (not with figs, grapes, mushrooms, rhubarb, or corn); cherries"
+    },
+    "3": {
+      "conditions": "0 to 2 °C, 65-75% relative humidity. Moisture will damage these products.",
+      "products": "garlic; onions, dry"
+    },
+    "4": {
+      "conditions": "4.5 °C, 90-95% relative humidity.",
+      "products": "cactus leaves; lemons; tamarillo; cactus pears; lychees; tangelos; caimito; kumquat; tangerines; cantaloupes; mandarin; ugli fruit; clementine; oranges (Calif. and Arizona); yucca root; cranberries; pepino"
+    },
+    "5": {
+      "conditions": "10 °C, 85-90% relative humidity. Many of these products are sensitive to ethylene. These products also are sensitive to chilling injury.",
+      "products": "beans; kiwano; pummelo; calamondin; malanga; squash, summer (soft shell); chayote; okra; cucumber; olive; tamarind; eggplant; peppers; taro root; haricot vert; potatoes, storage"
+    },
+    "6": {
+      "conditions": "13 to 15 °C, 85-90% relative humidity. Many of these products produce ethylene. These products also are sensitive to chilling injury.",
+      "products": "atemoya; granadilla; papayas; avocados; grapefruit; passionfruit; babaco; guava; pineapple; bananas; jaboticaba; plantain; bitter melon; jackfruit; potatoes, new; black sapote; langsat; pumpkin; boniato; lemons; rambutan; breadfruit; limes; santol; canistel; mamey; soursop; carambola; mangoes; sugar apple; cherimoya; mangosteen; squash, winter (hard shell); coconuts; melons (except cantaloupes); feijoa; tomatillos; ginger root; tomatoes, ripe"
+    },
+    "7": {
+      "conditions": "18 to 21 °C, 85-90% relative humidity.",
+      "products": "jicama; sweetpotatoes; watermelon; pears (for ripening); tomatoes, mature green; white sapote; yams"
+    }
+  }
+}

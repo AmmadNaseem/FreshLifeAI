@@ -22,7 +22,7 @@ class OpenCVProcessor:
         return assess_quality(image, self.settings)
 
     def prepare(self, image: np.ndarray, plan: AnalysisPlan) -> np.ndarray:
-        return preprocess(image, plan)
+        return preprocess(image, plan, self.settings)
 
     def indicators(self, image: np.ndarray) -> dict[str, float]:
         return visual_indicators(image)

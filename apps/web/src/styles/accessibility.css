@@ -46,6 +46,10 @@ small,
   color: #285536;
   background: #e5f2df;
 }
+.status-pill.estimated {
+  color: #3d3a80;
+  background: #ebeafb;
+}
 .alert,
 .error-message {
   color: #71490c;

@@ -267,3 +267,129 @@
 .timeline-row > .status-pill {
   margin-right: 20px;
 }
+.advice-action {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #dfeccb;
+  color: #3d5a24;
+}
+.advice-action[data-action='use_soon'] {
+  background: #fff1d6;
+  color: #7a4d0b;
+}
+.advice-action[data-action='discard'] {
+  background: #fbe3df;
+  color: #8a2a1d;
+}
+.storage-block p.advice-summary {
+  color: #33472a;
+  font-size: 0.95rem;
+}
+.advice-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin: 14px 0;
+  font-size: 0.875rem;
+}
+.advice-facts dt {
+  font-weight: 600;
+  color: #4d6337;
+  text-transform: capitalize;
+}
+.advice-facts dd {
+  margin: 0;
+  color: #55684a;
+}
+.advice-facts dd small {
+  display: block;
+  margin: 2px 0 0;
+  line-height: 1.5;
+  font-size: 0.8rem;
+}
+.advice-safety {
+  margin: 12px 0;
+  padding-left: 1.2rem;
+  font-size: 0.875rem;
+  color: #6b2c22;
+  line-height: 1.6;
+}
+.advice-sources {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+.agent-trace {
+  margin-block: 1.5rem;
+}
+.agent-trace ol {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.agent-trace li {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.agent-trace li.selected {
+  border-color: #a8c47e;
+  background: #f2f7ed;
+}
+.agent-trace li p {
+  margin: 0.3rem 0 0;
+}
+.trace-outcome,
+.trace-selected {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.agent-trace li[data-outcome='uncertain'] .trace-outcome {
+  color: #7a4d0b;
+}
+.agent-trace li[data-outcome='verified'] .trace-outcome {
+  color: #3d5a24;
+}
+.trace-selected {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #dfeccb;
+  color: #3d5a24;
+}
+
+/* Items outside the trained model: estimate panel and labels. */
+.estimate-label {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: #3d3a80;
+  background: #ebeafb;
+}
+.estimate-panel {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid #d9d7f3;
+  border-radius: 14px;
+  background: #f7f6fe;
+}
+.estimate-panel h4 {
+  margin: 14px 0 6px;
+}
+.estimate-storage {
+  margin-top: 16px;
+}
+.agent-trace li[data-outcome='outside_trained_classes'] .trace-outcome {
+  color: #3d3a80;
+  background: #ebeafb;
+}
