@@ -1,5 +1,7 @@
 # FreshLife AI
 
+https://freshlifeai.worldinformia.com/
+
 A produce-quality research application with a FastAPI API, Angular web interface,
 and Flutter Android/iOS client. Existing dataset and design documents remain in place.
 
